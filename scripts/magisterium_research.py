@@ -56,6 +56,24 @@ def add_requests(ledger: dict, today: str, count: int) -> None:
     save_ledger(ledger)
 
 
+def load_api_key() -> str | None:
+    key = os.getenv("MAGISTERIUM_API_KEY")
+    if key and key.strip():
+        return key.strip()
+    env_path = ROOT / ".env"
+    if not env_path.is_file():
+        return None
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        name, value = line.split("=", 1)
+        if name.strip() == "MAGISTERIUM_API_KEY":
+            cleaned = value.strip().strip('"').strip("'")
+            return cleaned or None
+    return None
+
+
 def request_json(url: str, api_key: str, payload: dict) -> dict:
     body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
@@ -64,6 +82,7 @@ def request_json(url: str, api_key: str, payload: dict) -> dict:
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
+            "User-Agent": "dogmasLogica-magisterium-research/1.0",
         },
         method="POST",
     )
@@ -117,7 +136,7 @@ def normalize_result(item: dict) -> dict:
         "title": item.get("title") or item.get("document_title") or item.get("name") or "",
         "author": item.get("author") or item.get("document_author") or "",
         "year": item.get("year") or item.get("document_year") or "",
-        "reference": item.get("reference") or item.get("document_reference") or "",
+        "reference": item.get("reference") or item.get("document_reference") or item.get("ref") or "",
         "source_url": item.get("source_url") or item.get("url") or "",
         "snippet": item.get("snippet") or item.get("text") or item.get("content") or "",
     }
@@ -212,7 +231,7 @@ def main() -> int:
         }, indent=2, ensure_ascii=False))
         return 0
 
-    api_key = os.getenv("MAGISTERIUM_API_KEY")
+    api_key = load_api_key()
     if not api_key:
         print("Defina MAGISTERIUM_API_KEY antes de chamar a API.", file=sys.stderr)
         return 1

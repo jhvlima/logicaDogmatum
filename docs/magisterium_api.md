@@ -67,7 +67,7 @@ citacao_fonte(FonteId, Referencia, TextoCurto).
 status_revisao(FonteId, aprovado_manual).
 ```
 
-Somente fontes com `status_revisao(FonteId, aprovado_manual)` são exportadas para `docs/proofs/*.json`.
+Somente fontes com `status_revisao(FonteId, aprovado_manual)` são exportadas para `data/proofs/*.json`.
 
 ## Política de uso
 
