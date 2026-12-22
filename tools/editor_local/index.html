@@ -1,0 +1,2720 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Editor local · Dogmas da Lógica</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f1ea;
+      --card: #eae5d9;
+      --line: #d4ccb8;
+      --green: #2d4a3e;
+      --green-dark: #1c3329;
+      --gold: #b8860b;
+      --ink: #1a2421;
+      --muted: #52635c;
+      --danger: #7a1818;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+    }
+    header,
+    main {
+      max-width: 1240px;
+      margin: auto;
+      padding: 24px;
+    }
+    h1,
+    h2,
+    h3 {
+      font-family: Georgia, serif;
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-size: 28px;
+    }
+    h3 {
+      font-size: 18px;
+    }
+    p {
+      margin: 8px 0;
+    }
+    code {
+      font-family: ui-monospace, monospace;
+      font-size: 13px;
+      background: rgba(45, 74, 62, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    nav,
+    .actions,
+    .subtabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+    button,
+    a.button {
+      padding: 10px 16px;
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      background: var(--green);
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      text-decoration: none;
+    }
+    button:hover:not(:disabled) {
+      background: var(--green-dark);
+    }
+    button.secondary,
+    a.button {
+      background: transparent;
+      color: var(--green);
+    }
+    button.secondary:hover:not(:disabled),
+    a.button:hover {
+      background: rgba(45, 74, 62, 0.08);
+    }
+    button[aria-selected="true"] {
+      outline: 3px solid var(--gold);
+    }
+    button.pill {
+      padding: 7px 12px;
+      font-size: 14px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    button.pill[aria-pressed="true"] {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+      outline: none;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 14px 0 6px;
+      font-size: 14px;
+    }
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fffefb;
+      color: var(--ink);
+      font: inherit;
+    }
+    input[readonly] {
+      background: #ece8de;
+      color: var(--muted);
+    }
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: 2px solid var(--green);
+    }
+    label.check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 8px;
+      cursor: pointer;
+    }
+    label.check-row input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      accent-color: var(--green);
+      transform: scale(1.15);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 14px 0;
+    }
+    .subcard {
+      background: #f8f6f0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .row-3 {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+    }
+    .row-inline {
+      display: flex;
+      gap: 10px;
+      align-items: end;
+      flex-wrap: wrap;
+    }
+    .row-inline > * {
+      flex: 1 1 220px;
+    }
+    .row-inline > button {
+      flex: 0 0 auto;
+    }
+    .dogma-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-resistente {
+      background: #d8eadf;
+      color: #18442c;
+      border-color: #9dc7ae;
+    }
+    .badge-presente {
+      background: #e1ece8;
+      color: #214a3b;
+      border-color: #b4cfc5;
+    }
+    .badge-incompleto {
+      background: #f4ebd0;
+      color: #6b4e07;
+      border-color: #d8bf78;
+    }
+    .badge-nao_modelado {
+      background: #e5e2d9;
+      color: #4b5551;
+      border-color: #cbc4b3;
+    }
+    .badge-conflito {
+      background: #f5dada;
+      color: #7a1818;
+      border-color: #dc9e9e;
+    }
+    .alert-box {
+      background: #f8e3e3;
+      border-left: 4px solid #a32c2c;
+      color: var(--danger);
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+    .alert-box ul {
+      margin: 4px 0 0 18px;
+      padding: 0;
+    }
+    details.catalog-box {
+      background: #efeae0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 18px 0;
+    }
+    details.catalog-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--green);
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #status {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      padding: 12px;
+      border-left: 4px solid var(--green);
+      background: var(--card);
+    }
+    #status.error {
+      border-color: #a32c2c;
+      color: var(--danger);
+    }
+    #codigo {
+      min-height: 480px;
+      font:
+        14px/1.6 ui-monospace,
+        monospace;
+      tab-size: 4;
+    }
+    select[size] {
+      min-height: 380px;
+    }
+    .remove {
+      font-size: 13px;
+      padding: 7px 12px;
+      background: transparent;
+      color: var(--danger);
+      border-color: var(--danger);
+      margin-top: 12px;
+    }
+    .remove:hover:not(:disabled) {
+      background: rgba(122, 24, 24, 0.08);
+    }
+    @media (max-width: 760px) {
+      .layout,
+      .row,
+      .row-3 {
+        grid-template-columns: 1fr;
+      }
+      header,
+      main {
+        padding: 16px;
+      }
+      select[size] {
+        min-height: 160px;
+        max-height: 220px;
+      }
+    }
+  </style>
+  <header>
+    <p class="muted">DOGMAS DA LÓGICA · SOMENTE NESTE COMPUTADOR</p>
+    <h1>Conteúdo e conhecimento</h1>
+    <p>
+      Escolha um dogma e edite suas partes em formulário estruturado. Depois,
+      revise as alterações no Git e faça o commit como de costume.
+    </p>
+    <nav aria-label="Áreas de edição" role="tablist">
+      <button role="tab" data-tab="conteudo" aria-selected="true">
+        Conteúdo do site
+      </button>
+      <button role="tab" data-tab="prolog" aria-selected="false">
+        Modelagem Prolog
+      </button>
+      <button role="tab" data-tab="catalogo" aria-selected="false">
+        Referências dos livros
+      </button>
+      <button role="tab" data-tab="codigo" aria-selected="false">
+        Código bruto
+      </button>
+      <a class="button" href="/" target="_blank" rel="noopener"
+        >Abrir prévia ↗</a
+      >
+    </nav>
+    <div id="status" role="status" aria-live="polite">Carregando…</div>
+  </header>
+
+  <main>
+    <!-- TAB 1: CONTEÚDO DO SITE -->
+    <section id="conteudo" class="layout">
+      <aside>
+        <label for="busca">Encontrar dogma</label
+        ><input
+          id="busca"
+          type="search"
+          placeholder="Título ou identificador"
+        />
+        <label for="dogmas">Dogmas</label
+        ><select id="dogmas" size="14"></select>
+        <button id="novo" type="button" class="secondary" style="margin-top: 12px">
+          Novo dogma
+        </button>
+      </aside>
+      <div>
+        <h2 id="titulo-ficha">Ficha editorial</h2>
+        <p class="muted">
+          O conteúdo salvo aparece na prévia e será publicado quando você
+          atualizar o site pelo Git. A ficha editorial não altera a modelagem
+          lógica.
+        </p>
+        <form id="ficha">
+          <div class="row">
+            <div>
+              <label for="id">Identificador</label
+              ><input
+                id="id"
+                data-field="id"
+                required
+                pattern="[a-z][a-z0-9_]*"
+              />
+            </div>
+            <div>
+              <label for="categoria">Categoria</label
+              ><input id="categoria" list="categorias" required /><datalist
+                id="categorias"
+              ></datalist>
+            </div>
+          </div>
+          <label for="title">Título no site</label
+          ><input id="title" data-field="title" required />
+          <label for="ref">Referência resumida</label
+          ><input
+            id="ref"
+            data-field="ref"
+            placeholder="Documento, parágrafo ou passagem"
+          />
+          <label for="def">Apresentação</label
+          ><textarea id="def" data-field="def"></textarea>
+          <label for="quote">Citação de abertura</label
+          ><textarea id="quote" data-field="quote"></textarea>
+          <label for="explicacao">Explicação e notas de estudo</label
+          ><textarea
+            id="explicacao"
+            data-field="explicacao"
+            placeholder="Escreva em texto simples; as quebras de linha serão preservadas."
+          ></textarea>
+          <h2 style="margin-top: 28px">Fontes para estudo</h2>
+          <div id="fontes"></div>
+          <button type="button" id="adicionar-fonte" class="secondary">
+            Adicionar fonte
+          </button>
+          <h2 style="margin-top: 28px">Objeções e heresias</h2>
+          <p class="muted">
+            Acrescente contexto e explicações. Para alterar argumentos, vínculos
+            ou resoluções do motor, use a aba Modelagem Prolog.
+          </p>
+          <div id="heresias"></div>
+          <button type="button" id="adicionar-heresia" class="secondary">
+            Adicionar explicação
+          </button>
+          <div class="actions">
+            <button type="submit">Salvar conteúdo</button
+            ><a id="previa-dogma" class="button" target="_blank" rel="noopener"
+              >Ver dogma ↗</a
+            >
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 2: MODELAGEM PROLOG ESTRUTURADA -->
+    <section id="prolog" class="layout" hidden>
+      <aside>
+        <label for="prolog-busca">Encontrar dogma</label>
+        <input
+          id="prolog-busca"
+          type="search"
+          placeholder="Nome ou identificador"
+        />
+        <label for="prolog-filtro">Filtrar por veredito</label>
+        <select id="prolog-filtro">
+          <option value="">Todos os dogmas</option>
+          <option value="definicao_magisterial_resistente">
+            Definição resistente
+          </option>
+          <option value="definicao_magisterial_presente">
+            Definição presente
+          </option>
+          <option value="incompleto">Incompleto</option>
+          <option value="nao_modelado">Não modelado</option>
+          <option value="conflito_nos_dados">Com conflito</option>
+        </select>
+        <label for="prolog-dogmas">Dogmas no Prolog</label>
+        <select id="prolog-dogmas" size="14"></select>
+        <button
+          id="prolog-novo"
+          type="button"
+          class="secondary"
+          style="margin-top: 12px"
+        >
+          Novo dogma no Prolog
+        </button>
+      </aside>
+      <div>
+        <div class="dogma-head">
+          <div>
+            <h2 id="prolog-titulo-dogma">Modelagem do dogma</h2>
+            <p class="muted">
+              Identificador: <code id="prolog-id-badge">—</code> ·
+              <span id="prolog-veredito-badge" class="badge">—</span>
+            </p>
+          </div>
+          <a id="prolog-ver-dossie" class="button" target="_blank" rel="noopener"
+            >Ver dossiê ↗</a
+          >
+        </div>
+
+        <div id="prolog-alertas" class="alert-box" hidden></div>
+
+        <div class="subtabs" id="prolog-partes" role="group" aria-label="Partes do dogma"></div>
+
+        <!-- Parte 1: Identidade e Definição -->
+        <div id="prolog-parte-identidade">
+          <div class="card">
+            <h3>Identidade do dogma</h3>
+            <label for="prolog-id">Identificador (átomo Prolog)</label>
+            <input
+              id="prolog-id"
+              pattern="[a-z][a-z0-9_]*"
+              placeholder="ex: trindade"
+            />
+            <label for="prolog-nome">Nome legível (<code>dogma/2</code>)</label>
+            <input id="prolog-nome" />
+            <label for="prolog-significado">Significado teológico (<code>significado/2</code>)</label>
+            <textarea id="prolog-significado"></textarea>
+          </div>
+
+          <div class="card">
+            <h3>Definição dogmática (<code>definicao_dogmatica/5</code>)</h3>
+            <label class="check-row">
+              <input type="checkbox" id="prolog-tem-definicao" />
+              <span>Possui definição dogmática cadastrada</span>
+            </label>
+            <div id="prolog-definicao-campos" hidden>
+              <label for="prolog-def-texto">Texto da definição</label>
+              <textarea id="prolog-def-texto"></textarea>
+              <div class="row">
+                <div>
+                  <label for="prolog-def-fonte">Fonte magisterial vinculada</label>
+                  <select id="prolog-def-fonte"></select>
+                </div>
+                <div>
+                  <label for="prolog-def-grau">Grau teológico</label>
+                  <select id="prolog-def-grau">
+                    <option value="definicao_solene">definicao_solene</option>
+                    <option value="definitivo">definitivo</option>
+                    <option value="ordinario">ordinario</option>
+                    <option value="a_confirmar">a_confirmar</option>
+                  </select>
+                </div>
+              </div>
+              <label for="prolog-def-conexao">Conexão com a Revelação</label>
+              <textarea id="prolog-def-conexao"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Parte 2: Fontes magisteriais -->
+        <div id="prolog-parte-fontes" hidden>
+          <div class="card">
+            <p class="muted">
+              Vincule fontes aprovadas em <code>fontes_magisteriais.pl</code>.
+              Somente fontes com URL pública e marcação de revisão manual contam
+              como aprovadas pelo motor Prolog.
+            </p>
+            <div class="row-inline">
+              <div>
+                <label for="prolog-vincular-fonte-select">Fonte já cadastrada</label>
+                <select id="prolog-vincular-fonte-select"></select>
+              </div>
+              <button type="button" id="prolog-vincular-fonte" class="secondary">
+                Vincular fonte existente
+              </button>
+              <button type="button" id="prolog-criar-fonte">
+                Criar nova fonte para este dogma
+              </button>
+            </div>
+          </div>
+          <div id="prolog-fontes-lista"></div>
+          <datalist id="prolog-papeis-list">
+            <option value="definicao"></option>
+            <option value="apoio"></option>
+            <option value="contextualizacao"></option>
+          </datalist>
+        </div>
+
+        <!-- Parte 3: Pressupostos -->
+        <div id="prolog-parte-pressupostos" hidden>
+          <div class="card">
+            <h3>Pressupostos essenciais deste dogma</h3>
+            <p class="muted">
+              Marque os pressupostos que tornam este dogma inteligível no modelo.
+            </p>
+            <div id="prolog-pressupostos-check"></div>
+          </div>
+          <details class="catalog-box">
+            <summary>Gerenciar catálogo de pressupostos</summary>
+            <p class="muted">
+              Adicione ou ajuste pressupostos compartilhados em
+              <code>pressupostos.pl</code>.
+            </p>
+            <div id="prolog-pressupostos-catalogo"></div>
+            <button type="button" id="prolog-novo-pressuposto" class="secondary">
+              Adicionar pressuposto ao catálogo
+            </button>
+          </details>
+        </div>
+
+        <!-- Parte 4: Revelações base -->
+        <div id="prolog-parte-revelacoes" hidden>
+          <div class="card">
+            <h3>Revelações explicitadas por este dogma</h3>
+            <div id="prolog-revelacoes-lista"></div>
+            <button type="button" id="prolog-vincular-revelacao" class="secondary">
+              Vincular revelação base
+            </button>
+            <datalist id="prolog-modos-list">
+              <option value="via_unidade_da_revelacao"></option>
+              <option value="via_formula_batismal"></option>
+              <option value="via_cristologia"></option>
+              <option value="via_uniao_hipostatica"></option>
+              <option value="via_testemunho_evangelico"></option>
+            </datalist>
+          </div>
+          <details class="catalog-box">
+            <summary>Gerenciar catálogo de revelações base</summary>
+            <p class="muted">
+              Edite as verdades reveladas de base em <code>revelacao.pl</code>.
+            </p>
+            <div id="prolog-revelacoes-catalogo"></div>
+            <button type="button" id="prolog-nova-revelacao" class="secondary">
+              Adicionar revelação base ao catálogo
+            </button>
+          </details>
+        </div>
+
+        <!-- Parte 5: Sustentações complementares -->
+        <div id="prolog-parte-sustentacoes" hidden>
+          <div class="card">
+            <h3>Fundamento axiomático (<code>fundamento_axiomatico/2</code>)</h3>
+            <textarea
+              id="prolog-fundamento-axiomatico"
+              placeholder="Opcional: texto sintetizando o fundamento axiomático deste dogma"
+            ></textarea>
+          </div>
+          <div class="card">
+            <h3>Passagens bíblicas (<code>suporte/2</code>)</h3>
+            <div id="prolog-suportes-biblicos"></div>
+            <button type="button" id="prolog-add-biblico" class="secondary">
+              Adicionar passagem bíblica
+            </button>
+          </div>
+          <div class="card">
+            <h3>Documentos de apoio (<code>suporte_documento/2</code>)</h3>
+            <div id="prolog-suportes-documentos"></div>
+            <button type="button" id="prolog-add-documento" class="secondary">
+              Adicionar documento
+            </button>
+          </div>
+          <div class="card">
+            <h3>Concílios (<code>concilio/2</code>)</h3>
+            <div id="prolog-concilios"></div>
+            <button type="button" id="prolog-add-concilio" class="secondary">
+              Adicionar concílio
+            </button>
+          </div>
+        </div>
+
+        <!-- Parte 6: Objeções e Heresias -->
+        <div id="prolog-parte-objecoes" hidden>
+          <div id="prolog-objecoes-lista"></div>
+          <button type="button" id="prolog-add-objecao" class="secondary">
+            Adicionar objeção / heresia
+          </button>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="prolog-salvar">Salvar modelagem Prolog</button>
+          <button type="button" id="prolog-exportar" class="secondary">
+            Regenerar provas com Prolog
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: REFERÊNCIAS DOS LIVROS (CATALOGO.JSON) -->
+    <section id="catalogo" class="layout" hidden>
+      <aside>
+        <label for="cat-busca">Encontrar dogma</label>
+        <input
+          id="cat-busca"
+          type="search"
+          placeholder="Título, grupo ou identificador"
+        />
+        <label for="cat-dogmas">Dogmas no catálogo (44)</label>
+        <select id="cat-dogmas" size="14"></select>
+      </aside>
+      <div>
+        <details class="catalog-box" style="margin-top: 0">
+          <summary>Metadados do catálogo</summary>
+          <div class="row">
+            <div>
+              <label for="cat-data">Data da curadoria</label>
+              <input id="cat-data" />
+            </div>
+            <div>
+              <label for="cat-status">Status editorial</label>
+              <input id="cat-status" />
+            </div>
+          </div>
+          <label for="cat-metodo">Método e alcance</label>
+          <textarea id="cat-metodo"></textarea>
+        </details>
+
+        <h2 id="cat-titulo-dogma">Referências do dogma</h2>
+        <div class="card">
+          <div class="row">
+            <div>
+              <label for="cat-id">Identificador</label>
+              <input id="cat-id" readonly />
+            </div>
+            <div>
+              <label for="cat-grupo">Grupo</label>
+              <input id="cat-grupo" required />
+            </div>
+          </div>
+          <label for="cat-titulo">Título da ficha</label>
+          <input id="cat-titulo" required />
+          <label for="cat-proposicao">Proposição estudada</label>
+          <textarea id="cat-proposicao"></textarea>
+          <label for="cat-limite">Contexto / limite para a leitura</label>
+          <textarea id="cat-limite"></textarea>
+        </div>
+
+        <h2 style="margin-top: 24px">Passagens dos livros e textos locais</h2>
+        <p class="muted">
+          Escolha a obra e preencha apenas os campos aplicáveis (página no PDF
+          ou cabeçalho exato no Markdown).
+        </p>
+        <div id="cat-refs-lista"></div>
+        <button type="button" id="cat-add-ref" class="secondary">
+          Adicionar referência
+        </button>
+
+        <div class="actions">
+          <button type="button" id="cat-salvar">Salvar catálogo</button>
+          <button type="button" id="cat-fichas" class="secondary">
+            Regenerar fichas dos livros
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CÓDIGO BRUTO -->
+    <section id="arquivos" hidden>
+      <h2 id="titulo-arquivos">Código bruto</h2>
+      <p id="ajuda-arquivos" class="muted">
+        Edite diretamente arquivos auxiliares (como axiomas, fundamentos,
+        escrituras e hipóteses) ou inspecione o texto cru de JSONs e bases.
+      </p>
+      <label for="arquivo">Arquivo</label>
+      <select id="arquivo"></select>
+      <label for="codigo">Conteúdo do arquivo</label>
+      <textarea id="codigo" spellcheck="false"></textarea>
+      <div class="actions">
+        <button id="salvar-arquivo">Salvar arquivo</button>
+        <button id="exportar" class="secondary">
+          Regenerar provas com Prolog
+        </button>
+        <button id="fichas" class="secondary" hidden>
+          Regenerar fichas dos livros
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const token = "__TOKEN__";
+    const PROLOG_MODEL_FILES = new Set([
+      "bases/nucleo/magisterio_definicoes.pl",
+      "bases/nucleo/definicoes_dogmaticas.pl",
+      "bases/nucleo/fontes_magisteriais.pl",
+      "bases/revelacao/pressupostos.pl",
+      "bases/revelacao/revelacao.pl",
+      "bases/sustentacao/magisterio_suportes.pl",
+      "bases/debate/objecoes.pl",
+    ]);
+    const VEREDITO_LABELS = {
+      definicao_magisterial_resistente: "Definição resistente",
+      definicao_magisterial_presente: "Definição presente",
+      incompleto: "Incompleto",
+      nao_modelado: "Não modelado",
+      conflito_nos_dados: "Com conflito",
+    };
+    const VEREDITO_ICONS = {
+      definicao_magisterial_resistente: "●",
+      definicao_magisterial_presente: "◉",
+      incompleto: "◐",
+      nao_modelado: "○",
+      conflito_nos_dados: "⚠",
+    };
+    const CATALOGO_TIPOS = {
+      afirmacao_explicita: "Afirmação explícita no texto",
+      explicacao_complementar: "Explicação complementar",
+      resumo_local: "Resumo editorial local",
+      excerto_local: "Excerto local a conferir no documento",
+      leitura_indicada: "Leitura indicada pela bibliografia, obra não anexada",
+    };
+    const PROLOG_PARTES = [
+      ["identidade", "Identidade & Definição"],
+      ["fontes", "Fontes magisteriais"],
+      ["pressupostos", "Pressupostos"],
+      ["revelacoes", "Revelações base"],
+      ["sustentacoes", "Sustentações"],
+      ["objecoes", "Objeções & Heresias"],
+    ];
+
+    let content,
+      contentRevision,
+      active,
+      prologData,
+      prologActiveId = "",
+      prologParte = "identidade",
+      catalogoData,
+      catalogoRevision = "",
+      catalogoAux = { cabecalhos: {} },
+      catalogoActiveId = "",
+      files = [],
+      fileName = "",
+      fileRevision = "",
+      tab = "conteudo",
+      dirtyContent = false,
+      dirtyProlog = false,
+      dirtyCatalogo = false,
+      dirtyFile = false;
+
+    const $ = (id) => document.getElementById(id);
+
+    function status(text, error = false) {
+      $("status").textContent = text;
+      $("status").classList.toggle("error", error);
+    }
+
+    async function api(path, data) {
+      const response = await fetch(
+        path,
+        data
+          ? {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "X-Editor-Token": token,
+              },
+              body: JSON.stringify(data),
+            }
+          : {},
+      );
+      const result = await response.json();
+      if (!response.ok) throw Error(result.erro || "Falha na requisição.");
+      return result;
+    }
+
+    async function task(fn) {
+      document.querySelectorAll("button").forEach((b) => (b.disabled = true));
+      try {
+        await fn();
+      } catch (e) {
+        status(e.message, true);
+      } finally {
+        document
+          .querySelectorAll("button")
+          .forEach((b) => (b.disabled = false));
+      }
+    }
+
+    /* =====================================================================
+       ABA 1: CONTEÚDO DO SITE (data/conteudo.json)
+       ===================================================================== */
+    function entries() {
+      return Object.entries(content.categorias).flatMap(([category, items]) =>
+        items.map((item) => ({ category, item })),
+      );
+    }
+    function options() {
+      const filter = $("busca").value.toLocaleLowerCase();
+      $("dogmas").replaceChildren();
+      $("categorias").replaceChildren();
+      for (const [category, items] of Object.entries(content.categorias)) {
+        const hint = document.createElement("option");
+        hint.value = category;
+        $("categorias").append(hint);
+        const group = document.createElement("optgroup");
+        group.label = category;
+        for (const item of items) {
+          if (!`${item.title} ${item.id}`.toLocaleLowerCase().includes(filter))
+            continue;
+          const opt = new Option(item.title, item.id);
+          opt.selected = item === active;
+          group.append(opt);
+        }
+        if (group.children.length) $("dogmas").append(group);
+      }
+    }
+    function markContent() {
+      dirtyContent = true;
+      status("Alterações de conteúdo ainda não salvas.");
+    }
+    function renderCards(field) {
+      const container = $(field);
+      container.replaceChildren();
+      for (const [index, entry] of (active[field] || []).entries()) {
+        const card = document.createElement("div");
+        card.className = "card";
+        const fields =
+          field === "fontes"
+            ? {
+                titulo: "Título da fonte",
+                autor: "Autor / edição",
+                referencia: "Página, parágrafo ou versículos",
+                url: "Link público (https://)",
+                trecho: "Trecho citado",
+                nota: "Contribuição para este dogma",
+              }
+            : {
+                argumento: "Nome da heresia ou identificador do argumento",
+                explicacao: "Contexto e explicação",
+              };
+        for (const [key, title] of Object.entries(fields)) {
+          const id = `${field}-${index}-${key}`;
+          const label = document.createElement("label");
+          label.htmlFor = id;
+          label.textContent = title;
+          const input = document.createElement(
+            ["trecho", "nota", "explicacao"].includes(key)
+              ? "textarea"
+              : "input",
+          );
+          input.id = id;
+          input.value = entry[key] || "";
+          if (key === "url") input.type = "url";
+          if (key === "titulo") input.required = true;
+          input.addEventListener("input", () => {
+            entry[key] = input.value;
+            markContent();
+          });
+          card.append(label, input);
+        }
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "remove";
+        remove.textContent = "Remover esta entrada";
+        remove.onclick = () => {
+          active[field].splice(index, 1);
+          renderCards(field);
+          markContent();
+        };
+        card.append(remove);
+        container.append(card);
+      }
+    }
+    function showContentItem(item) {
+      active = item;
+      const entry = entries().find((e) => e.item === item);
+      $("titulo-ficha").textContent = item.title || "Novo dogma";
+      for (const field of ["id", "title", "ref", "def", "quote", "explicacao"])
+        $(field).value = item[field] || "";
+      $("id").readOnly = !item._novo;
+      $("categoria").value = entry.category;
+      $("previa-dogma").href = `/prova.html#${item.id}`;
+      renderCards("fontes");
+      renderCards("heresias");
+      options();
+    }
+    async function loadContent() {
+      const result = await api("/api/arquivo?path=data%2Fconteudo.json");
+      content = JSON.parse(result.conteudo);
+      contentRevision = result.revisao;
+      dirtyContent = false;
+      showContentItem(entries()[0].item);
+    }
+    $("busca").oninput = options;
+    $("dogmas").onchange = () => {
+      const selected = entries().find((e) => e.item.id === $("dogmas").value);
+      if (selected) showContentItem(selected.item);
+    };
+    document.querySelectorAll("[data-field]").forEach(
+      (input) =>
+        (input.oninput = () => {
+          active[input.dataset.field] = input.value;
+          if (input.id === "id")
+            $("previa-dogma").href = `/prova.html#${input.value}`;
+          markContent();
+        }),
+    );
+    $("categoria").onchange = () => {
+      const category = $("categoria").value.trim();
+      if (!category) return;
+      const old = entries().find((e) => e.item === active).category;
+      content.categorias[old] = content.categorias[old].filter(
+        (item) => item !== active,
+      );
+      if (!Object.hasOwn(content.categorias, category))
+        content.categorias[category] = [];
+      content.categorias[category].push(active);
+      options();
+      markContent();
+    };
+    $("novo").onclick = () => {
+      let number = 1;
+      while (entries().some((e) => e.item.id === `novo_dogma_${number}`))
+        number++;
+      const item = {
+        id: `novo_dogma_${number}`,
+        title: "Novo dogma",
+        ref: "",
+        def: "",
+        quote: "",
+        _novo: true,
+      };
+      const category = $("categoria").value || "Outros dogmas";
+      if (!Object.hasOwn(content.categorias, category))
+        content.categorias[category] = [];
+      content.categorias[category].push(item);
+      $("busca").value = "";
+      showContentItem(item);
+      markContent();
+    };
+    for (const [button, field] of [
+      ["adicionar-fonte", "fontes"],
+      ["adicionar-heresia", "heresias"],
+    ])
+      $(button).onclick = () => {
+        (active[field] ||= []).push({});
+        renderCards(field);
+        markContent();
+      };
+    $("ficha").onsubmit = (e) => {
+      e.preventDefault();
+      task(async () => {
+        const saved = structuredClone(content);
+        for (const items of Object.values(saved.categorias))
+          for (const item of items) delete item._novo;
+        const result = await api("/api/salvar", {
+          path: "data/conteudo.json",
+          conteudo: JSON.stringify(saved),
+          revisao: contentRevision,
+        });
+        contentRevision = result.revisao;
+        for (const e of entries()) delete e.item._novo;
+        dirtyContent = false;
+        $("id").readOnly = true;
+        $("titulo-ficha").textContent = active.title;
+        options();
+        status("Conteúdo salvo. Recarregue a prévia para ver as alterações.");
+      });
+    };
+
+    /* =====================================================================
+       ABA 2: MODELAGEM PROLOG ESTRUTURADA
+       ===================================================================== */
+    function markProlog() {
+      dirtyProlog = true;
+      updatePrologSummary();
+      status("Alterações na modelagem Prolog ainda não salvas.");
+    }
+
+    function computeClientVeredito(dogmaId) {
+      const m = prologData.modelo;
+      const fontesMap = new Map(m.fontes.map((f) => [f.id, f]));
+      const pressSet = new Set(m.pressupostos.map((p) => p.id));
+      const revSet = new Set(m.revelacoes.map((r) => r.id));
+      const fonteAprovada = (fid) => {
+        const f = fontesMap.get(fid);
+        return Boolean(f && f.url && f.aprovado_manual);
+      };
+      const defs = m.definicoes.filter((d) => d.dogma_id === dogmaId);
+      const pressEss = m.pressupostos_essenciais.filter(
+        (pe) => pe.dogma_id === dogmaId,
+      );
+      const dogmaRevs = m.dogma_revelacoes.filter(
+        (dr) => dr.dogma_id === dogmaId,
+      );
+      const objs = m.objecoes.filter((o) => o.dogma_id === dogmaId);
+      const alerts = [];
+      for (const dfn of defs) {
+        if (!fonteAprovada(dfn.fonte_id))
+          alerts.push(
+            `Definição referencia fonte '${dfn.fonte_id || "—"}' sem aprovação manual ou URL.`,
+          );
+      }
+      for (const pe of pressEss) {
+        if (!pressSet.has(pe.pressuposto_id))
+          alerts.push(`Pressuposto '${pe.pressuposto_id}' não cadastrado.`);
+      }
+      for (const dr of dogmaRevs) {
+        if (!revSet.has(dr.revelacao_id))
+          alerts.push(`Revelação '${dr.revelacao_id}' não cadastrada.`);
+      }
+      for (const o of objs) {
+        if (!String(o.resolucao || "").trim())
+          alerts.push(`Objeção '${o.argumento || "sem id"}' sem resolução.`);
+      }
+      const defAprovada = defs.some((dfn) => fonteAprovada(dfn.fonte_id));
+      const temParcial =
+        m.suportes_biblicos.some((s) => s.dogma_id === dogmaId) ||
+        m.dogma_fontes.some((df) => df.dogma_id === dogmaId) ||
+        pressEss.length > 0 ||
+        dogmaRevs.length > 0 ||
+        m.fundamentos_axiomaticos.some((fa) => fa.dogma_id === dogmaId);
+
+      let veredito = "nao_modelado";
+      if (alerts.length) veredito = "conflito_nos_dados";
+      else if (defAprovada && objs.length)
+        veredito = "definicao_magisterial_resistente";
+      else if (defAprovada) veredito = "definicao_magisterial_presente";
+      else if (temParcial) veredito = "incompleto";
+      return { veredito, alerts };
+    }
+
+    function vereditoBadgeClass(v) {
+      if (v === "definicao_magisterial_resistente") return "badge-resistente";
+      if (v === "definicao_magisterial_presente") return "badge-presente";
+      if (v === "incompleto") return "badge-incompleto";
+      if (v === "conflito_nos_dados") return "badge-conflito";
+      return "badge-nao_modelado";
+    }
+
+    function prologOptions() {
+      const filterText = $("prolog-busca").value.toLocaleLowerCase();
+      const filterVer = $("prolog-filtro").value;
+      const select = $("prolog-dogmas");
+      select.replaceChildren();
+      for (const d of prologData.modelo.dogmas) {
+        const { veredito } = computeClientVeredito(d.id);
+        if (filterVer && veredito !== filterVer) continue;
+        if (
+          filterText &&
+          !`${d.nome} ${d.id}`.toLocaleLowerCase().includes(filterText)
+        )
+          continue;
+        const icon = VEREDITO_ICONS[veredito] || "○";
+        const opt = new Option(`${icon} ${d.nome}`, d.id);
+        opt.selected = d.id === prologActiveId;
+        select.append(opt);
+      }
+    }
+
+    function getPartCounts(dogmaId) {
+      const m = prologData.modelo;
+      return {
+        fontes: m.dogma_fontes.filter((x) => x.dogma_id === dogmaId).length,
+        pressupostos: m.pressupostos_essenciais.filter(
+          (x) => x.dogma_id === dogmaId,
+        ).length,
+        revelacoes: m.dogma_revelacoes.filter((x) => x.dogma_id === dogmaId)
+          .length,
+        sustentacoes:
+          m.suportes_biblicos.filter((x) => x.dogma_id === dogmaId).length +
+          m.suportes_documentos.filter((x) => x.dogma_id === dogmaId).length +
+          m.concilios.filter((x) => x.dogma_id === dogmaId).length +
+          (m.fundamentos_axiomaticos.some((x) => x.dogma_id === dogmaId)
+            ? 1
+            : 0),
+        objecoes: m.objecoes.filter((x) => x.dogma_id === dogmaId).length,
+      };
+    }
+
+    function renderPrologPartTabs() {
+      const counts = getPartCounts(prologActiveId);
+      const container = $("prolog-partes");
+      container.replaceChildren();
+      for (const [key, label] of PROLOG_PARTES) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill";
+        btn.setAttribute("aria-pressed", String(key === prologParte));
+        btn.textContent =
+          key === "identidade" ? label : `${label} (${counts[key] ?? 0})`;
+        btn.onclick = () => {
+          prologParte = key;
+          renderPrologPartTabs();
+          for (const [pKey] of PROLOG_PARTES)
+            $(`prolog-parte-${pKey}`).hidden = pKey !== prologParte;
+        };
+        container.append(btn);
+      }
+      for (const [pKey] of PROLOG_PARTES)
+        $(`prolog-parte-${pKey}`).hidden = pKey !== prologParte;
+    }
+
+    function updatePrologSummary() {
+      const d = prologData.modelo.dogmas.find((x) => x.id === prologActiveId);
+      if (!d) return;
+      const { veredito, alerts } = computeClientVeredito(d.id);
+      $("prolog-titulo-dogma").textContent = d.nome || "Novo dogma";
+      $("prolog-id-badge").textContent = d.id;
+      const badge = $("prolog-veredito-badge");
+      badge.textContent = VEREDITO_LABELS[veredito] || veredito;
+      badge.className = `badge ${vereditoBadgeClass(veredito)}`;
+      $("prolog-ver-dossie").href = `/prova.html#${d.id}`;
+
+      const alertBox = $("prolog-alertas");
+      if (alerts.length) {
+        alertBox.hidden = false;
+        alertBox.replaceChildren();
+        const strong = document.createElement("strong");
+        strong.textContent = "Pendências ou conflitos neste dogma:";
+        const ul = document.createElement("ul");
+        for (const msg of alerts) {
+          const li = document.createElement("li");
+          li.textContent = msg;
+          ul.append(li);
+        }
+        alertBox.append(strong, ul);
+      } else {
+        alertBox.hidden = true;
+      }
+      renderPrologPartTabs();
+      prologOptions();
+    }
+
+    function renamePrologDogma(oldId, newId) {
+      const m = prologData.modelo;
+      for (const listKey of [
+        "definicoes",
+        "dogma_fontes",
+        "pressupostos_essenciais",
+        "dogma_revelacoes",
+        "suportes_biblicos",
+        "fundamentos_axiomaticos",
+        "suportes_documentos",
+        "concilios",
+        "objecoes",
+      ]) {
+        for (const entry of m[listKey]) {
+          if (entry.dogma_id === oldId) entry.dogma_id = newId;
+        }
+      }
+      prologActiveId = newId;
+    }
+
+    function renderPrologIdentidade(dogma) {
+      const m = prologData.modelo;
+      $("prolog-id").value = dogma.id;
+      $("prolog-id").readOnly = !dogma._novo;
+      $("prolog-nome").value = dogma.nome || "";
+      $("prolog-significado").value = dogma.significado || "";
+
+      const defSelect = $("prolog-def-fonte");
+      defSelect.replaceChildren();
+      if (!m.fontes.length) {
+        defSelect.append(new Option("(cadastre uma fonte antes)", ""));
+      } else {
+        for (const f of m.fontes) {
+          const tag = f.url && f.aprovado_manual ? "aprovada" : "pendente";
+          defSelect.append(
+            new Option(`${f.id} — ${f.titulo} (${f.referencia}) [${tag}]`, f.id),
+          );
+        }
+      }
+
+      const dfn = m.definicoes.find((x) => x.dogma_id === dogma.id);
+      $("prolog-tem-definicao").checked = Boolean(dfn);
+      $("prolog-definicao-campos").hidden = !dfn;
+      if (dfn) {
+        $("prolog-def-texto").value = dfn.texto || "";
+        defSelect.value = dfn.fonte_id || (m.fontes[0]?.id ?? "");
+        $("prolog-def-grau").value = dfn.grau || "definitivo";
+        $("prolog-def-conexao").value = dfn.conexao_revelacao || "";
+      }
+    }
+
+    function renderPrologFontes(dogma) {
+      const m = prologData.modelo;
+      const linked = m.dogma_fontes.filter((df) => df.dogma_id === dogma.id);
+      const linkedIds = new Set(linked.map((df) => df.fonte_id));
+
+      const availSelect = $("prolog-vincular-fonte-select");
+      availSelect.replaceChildren();
+      const unlinked = m.fontes.filter((f) => !linkedIds.has(f.id));
+      if (!unlinked.length) {
+        availSelect.append(new Option("(todas as fontes já vinculadas)", ""));
+      } else {
+        for (const f of unlinked) {
+          availSelect.append(new Option(`${f.id} — ${f.titulo}`, f.id));
+        }
+      }
+
+      const container = $("prolog-fontes-lista");
+      container.replaceChildren();
+      if (!linked.length) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent = "Nenhuma fonte magisterial vinculada a este dogma ainda.";
+        container.append(empty);
+      }
+
+      for (const df of linked) {
+        const fonte = m.fontes.find((f) => f.id === df.fonte_id);
+        if (!fonte) continue;
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const head = document.createElement("div");
+        head.className = "row";
+        const idWrap = document.createElement("div");
+        const idLbl = document.createElement("label");
+        idLbl.textContent = "ID da fonte";
+        const idIn = document.createElement("input");
+        idIn.value = fonte.id;
+        idIn.readOnly = !fonte._novo;
+        idIn.oninput = () => {
+          const old = fonte.id;
+          const next = idIn.value.trim();
+          if (!next) return;
+          fonte.id = next;
+          for (const x of m.dogma_fontes) if (x.fonte_id === old) x.fonte_id = next;
+          for (const x of m.definicoes) if (x.fonte_id === old) x.fonte_id = next;
+          renderPrologIdentidade(dogma);
+          markProlog();
+        };
+        idWrap.append(idLbl, idIn);
+
+        const papelWrap = document.createElement("div");
+        const papelLbl = document.createElement("label");
+        papelLbl.textContent = "Papel neste dogma (dogma_fonte)";
+        const papelIn = document.createElement("input");
+        papelIn.setAttribute("list", "prolog-papeis-list");
+        papelIn.value = df.papel || "definicao";
+        papelIn.oninput = () => {
+          df.papel = papelIn.value;
+          markProlog();
+        };
+        papelWrap.append(papelLbl, papelIn);
+        head.append(idWrap, papelWrap);
+        card.append(head);
+
+        const sharedOthers = m.dogma_fontes
+          .filter((x) => x.fonte_id === fonte.id && x.dogma_id !== dogma.id)
+          .map((x) => x.dogma_id);
+        if (sharedOthers.length) {
+          const note = document.createElement("p");
+          note.className = "muted";
+          note.textContent = `Fonte compartilhada com: ${sharedOthers.join(", ")}. Alterações nos metadados da fonte afetam esses dogmas.`;
+          card.append(note);
+        }
+
+        const grid1 = document.createElement("div");
+        grid1.className = "row";
+        for (const [k, lbl] of [
+          ["titulo", "Título do documento"],
+          ["autor", "Autor / instituição"],
+        ]) {
+          const w = document.createElement("div");
+          const l = document.createElement("label");
+          l.textContent = lbl;
+          const inp = document.createElement("input");
+          inp.value = fonte[k] || "";
+          inp.oninput = () => {
+            fonte[k] = inp.value;
+            renderPrologIdentidade(dogma);
+            markProlog();
+          };
+          w.append(l, inp);
+          grid1.append(w);
+        }
+        card.append(grid1);
+
+        const grid2 = document.createElement("div");
+        grid2.className = "row";
+        for (const [k, lbl] of [
+          ["ano", "Ano"],
+          ["referencia", "Parágrafo / seção"],
+        ]) {
+          const w = document.createElement("div");
+          const l = document.createElement("label");
+          l.textContent = lbl;
+          const inp = document.createElement("input");
+          inp.value = fonte[k] || "";
+          inp.oninput = () => {
+            fonte[k] = inp.value;
+            markProlog();
+          };
+          w.append(l, inp);
+          grid2.append(w);
+        }
+        card.append(grid2);
+
+        const urlLbl = document.createElement("label");
+        urlLbl.textContent = "URL pública (https://)";
+        const urlIn = document.createElement("input");
+        urlIn.type = "url";
+        urlIn.value = fonte.url || "";
+        urlIn.oninput = () => {
+          fonte.url = urlIn.value;
+          markProlog();
+        };
+        card.append(urlLbl, urlIn);
+
+        const chkLbl = document.createElement("label");
+        chkLbl.className = "check-row";
+        const chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.checked = Boolean(fonte.aprovado_manual);
+        chk.onchange = () => {
+          fonte.aprovado_manual = chk.checked;
+          fonte.status_revisao = chk.checked ? "aprovado_manual" : "";
+          renderPrologIdentidade(dogma);
+          markProlog();
+        };
+        const chkSpan = document.createElement("span");
+        chkSpan.textContent = "Revisado e aprovado manualmente (aprovado_manual)";
+        chkLbl.append(chk, chkSpan);
+        card.append(chkLbl);
+
+        const notaLbl = document.createElement("label");
+        notaLbl.textContent = "Nota do vínculo neste dogma";
+        const notaIn = document.createElement("textarea");
+        notaIn.value = df.nota || "";
+        notaIn.oninput = () => {
+          df.nota = notaIn.value;
+          markProlog();
+        };
+        card.append(notaLbl, notaIn);
+
+        // Citações curtas
+        const citTitle = document.createElement("label");
+        citTitle.textContent = "Citações curtas da fonte (citacao_fonte/3)";
+        card.append(citTitle);
+        for (const [ci, cit] of (fonte.citacoes ||= []).entries()) {
+          const sub = document.createElement("div");
+          sub.className = "subcard";
+          const cRefLbl = document.createElement("label");
+          cRefLbl.textContent = "Referência da citação";
+          const cRefIn = document.createElement("input");
+          cRefIn.value = cit.referencia || "";
+          cRefIn.oninput = () => {
+            cit.referencia = cRefIn.value;
+            markProlog();
+          };
+          const cTxtLbl = document.createElement("label");
+          cTxtLbl.textContent = "Texto curto citado";
+          const cTxtIn = document.createElement("textarea");
+          cTxtIn.value = cit.texto || "";
+          cTxtIn.oninput = () => {
+            cit.texto = cTxtIn.value;
+            markProlog();
+          };
+          const rmCit = document.createElement("button");
+          rmCit.type = "button";
+          rmCit.className = "remove";
+          rmCit.textContent = "Remover citação";
+          rmCit.onclick = () => {
+            fonte.citacoes.splice(ci, 1);
+            renderPrologFontes(dogma);
+            markProlog();
+          };
+          sub.append(cRefLbl, cRefIn, cTxtLbl, cTxtIn, rmCit);
+          card.append(sub);
+        }
+        const addCit = document.createElement("button");
+        addCit.type = "button";
+        addCit.className = "secondary";
+        addCit.textContent = "Adicionar citação";
+        addCit.onclick = () => {
+          fonte.citacoes.push({
+            referencia: fonte.referencia || "",
+            texto: "",
+          });
+          renderPrologFontes(dogma);
+          markProlog();
+        };
+
+        const rmLink = document.createElement("button");
+        rmLink.type = "button";
+        rmLink.className = "remove";
+        rmLink.style.marginLeft = "10px";
+        rmLink.textContent = "Desvincular deste dogma";
+        rmLink.onclick = () => {
+          const idx = m.dogma_fontes.indexOf(df);
+          if (idx >= 0) m.dogma_fontes.splice(idx, 1);
+          renderPrologFontes(dogma);
+          markProlog();
+        };
+        const btnBar = document.createElement("div");
+        btnBar.className = "actions";
+        btnBar.append(addCit, rmLink);
+        card.append(btnBar);
+
+        container.append(card);
+      }
+    }
+
+    function renderPrologPressupostos(dogma) {
+      const m = prologData.modelo;
+      const selected = new Set(
+        m.pressupostos_essenciais
+          .filter((pe) => pe.dogma_id === dogma.id)
+          .map((pe) => pe.pressuposto_id),
+      );
+
+      const checkBox = $("prolog-pressupostos-check");
+      checkBox.replaceChildren();
+      for (const p of m.pressupostos) {
+        const lbl = document.createElement("label");
+        lbl.className = "check-row subcard";
+        const chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.checked = selected.has(p.id);
+        chk.onchange = () => {
+          m.pressupostos_essenciais = m.pressupostos_essenciais.filter(
+            (pe) =>
+              !(pe.dogma_id === dogma.id && pe.pressuposto_id === p.id),
+          );
+          if (chk.checked) {
+            m.pressupostos_essenciais.push({
+              dogma_id: dogma.id,
+              pressuposto_id: p.id,
+            });
+          }
+          markProlog();
+        };
+        const info = document.createElement("div");
+        info.innerHTML = "";
+        const strong = document.createElement("strong");
+        strong.textContent = `${p.id} `;
+        const tag = document.createElement("span");
+        tag.className = "badge badge-nao_modelado";
+        tag.textContent = p.nivel;
+        const prop = document.createElement("div");
+        prop.textContent = p.proposicao;
+        const papel = document.createElement("div");
+        papel.className = "muted";
+        papel.textContent = p.papel;
+        info.append(strong, tag, prop, papel);
+        lbl.append(chk, info);
+        checkBox.append(lbl);
+      }
+
+      const catBox = $("prolog-pressupostos-catalogo");
+      catBox.replaceChildren();
+      for (const [idx, p] of m.pressupostos.entries()) {
+        const sub = document.createElement("div");
+        sub.className = "subcard";
+        const row = document.createElement("div");
+        row.className = "row";
+
+        const idW = document.createElement("div");
+        const idL = document.createElement("label");
+        idL.textContent = "ID do pressuposto";
+        const idI = document.createElement("input");
+        idI.value = p.id;
+        idI.readOnly = !p._novo;
+        idI.oninput = () => {
+          const old = p.id;
+          const next = idI.value.trim();
+          if (!next) return;
+          p.id = next;
+          for (const pe of m.pressupostos_essenciais)
+            if (pe.pressuposto_id === old) pe.pressuposto_id = next;
+          renderPrologPressupostos(dogma);
+          markProlog();
+        };
+        idW.append(idL, idI);
+
+        const nivW = document.createElement("div");
+        const nivL = document.createElement("label");
+        nivL.textContent = "Nível";
+        const nivS = document.createElement("select");
+        for (const n of ["natural", "historico", "revelacional", "eclesial"])
+          nivS.append(new Option(n, n));
+        nivS.value = p.nivel;
+        nivS.onchange = () => {
+          p.nivel = nivS.value;
+          renderPrologPressupostos(dogma);
+          markProlog();
+        };
+        nivW.append(nivL, nivS);
+        row.append(idW, nivW);
+        sub.append(row);
+
+        const papL = document.createElement("label");
+        papL.textContent = "Papel explicativo";
+        const papI = document.createElement("input");
+        papI.value = p.papel || "";
+        papI.oninput = () => {
+          p.papel = papI.value;
+          markProlog();
+        };
+        const propL = document.createElement("label");
+        propL.textContent = "Proposição";
+        const propI = document.createElement("textarea");
+        propI.value = p.proposicao || "";
+        propI.oninput = () => {
+          p.proposicao = propI.value;
+          markProlog();
+        };
+        sub.append(papL, papI, propL, propI);
+
+        const used = m.pressupostos_essenciais.some(
+          (pe) => pe.pressuposto_id === p.id,
+        );
+        if (!used) {
+          const rm = document.createElement("button");
+          rm.type = "button";
+          rm.className = "remove";
+          rm.textContent = "Remover pressuposto não utilizado";
+          rm.onclick = () => {
+            m.pressupostos.splice(idx, 1);
+            renderPrologPressupostos(dogma);
+            markProlog();
+          };
+          sub.append(rm);
+        }
+        catBox.append(sub);
+      }
+    }
+
+    function renderPrologRevelacoes(dogma) {
+      const m = prologData.modelo;
+      const linked = m.dogma_revelacoes.filter((dr) => dr.dogma_id === dogma.id);
+      const list = $("prolog-revelacoes-lista");
+      list.replaceChildren();
+      if (!linked.length) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent = "Nenhuma revelação base vinculada ainda.";
+        list.append(empty);
+      }
+
+      for (const dr of linked) {
+        const card = document.createElement("div");
+        card.className = "subcard";
+        const row = document.createElement("div");
+        row.className = "row";
+
+        const revW = document.createElement("div");
+        const revL = document.createElement("label");
+        revL.textContent = "Revelação base";
+        const revS = document.createElement("select");
+        for (const r of m.revelacoes) {
+          revS.append(
+            new Option(`${r.id} (${r.tipo}) — ${r.proposicao}`, r.id),
+          );
+        }
+        revS.value = dr.revelacao_id;
+        revS.onchange = () => {
+          dr.revelacao_id = revS.value;
+          markProlog();
+        };
+        revW.append(revL, revS);
+
+        const modW = document.createElement("div");
+        const modL = document.createElement("label");
+        modL.textContent = "Modo de explicitação";
+        const modI = document.createElement("input");
+        modI.setAttribute("list", "prolog-modos-list");
+        modI.value = dr.modo || "";
+        modI.oninput = () => {
+          dr.modo = modI.value;
+          markProlog();
+        };
+        modW.append(modL, modI);
+        row.append(revW, modW);
+        card.append(row);
+
+        const notaL = document.createElement("label");
+        notaL.textContent = "Nota explicativa";
+        const notaI = document.createElement("textarea");
+        notaI.value = dr.nota || "";
+        notaI.oninput = () => {
+          dr.nota = notaI.value;
+          markProlog();
+        };
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "remove";
+        rm.textContent = "Remover vínculo";
+        rm.onclick = () => {
+          const idx = m.dogma_revelacoes.indexOf(dr);
+          if (idx >= 0) m.dogma_revelacoes.splice(idx, 1);
+          renderPrologRevelacoes(dogma);
+          markProlog();
+        };
+        card.append(notaL, notaI, rm);
+        list.append(card);
+      }
+
+      const catBox = $("prolog-revelacoes-catalogo");
+      catBox.replaceChildren();
+      for (const [idx, r] of m.revelacoes.entries()) {
+        const sub = document.createElement("div");
+        sub.className = "subcard";
+        const row = document.createElement("div");
+        row.className = "row";
+
+        const idW = document.createElement("div");
+        const idL = document.createElement("label");
+        idL.textContent = "ID da revelação";
+        const idI = document.createElement("input");
+        idI.value = r.id;
+        idI.readOnly = !r._novo;
+        idI.oninput = () => {
+          const old = r.id;
+          const next = idI.value.trim();
+          if (!next) return;
+          r.id = next;
+          for (const dr of m.dogma_revelacoes)
+            if (dr.revelacao_id === old) dr.revelacao_id = next;
+          renderPrologRevelacoes(dogma);
+          markProlog();
+        };
+        idW.append(idL, idI);
+
+        const tipW = document.createElement("div");
+        const tipL = document.createElement("label");
+        tipL.textContent = "Tipo de revelação";
+        const tipS = document.createElement("select");
+        for (const t of ["explicita", "implicita", "virtual"])
+          tipS.append(new Option(t, t));
+        tipS.value = r.tipo;
+        tipS.onchange = () => {
+          r.tipo = tipS.value;
+          renderPrologRevelacoes(dogma);
+          markProlog();
+        };
+        tipW.append(tipL, tipS);
+        row.append(idW, tipW);
+        sub.append(row);
+
+        const propL = document.createElement("label");
+        propL.textContent = "Proposição revelada";
+        const propI = document.createElement("textarea");
+        propI.value = r.proposicao || "";
+        propI.oninput = () => {
+          r.proposicao = propI.value;
+          markProlog();
+        };
+        sub.append(propL, propI);
+
+        const used = m.dogma_revelacoes.some((dr) => dr.revelacao_id === r.id);
+        if (!used) {
+          const rm = document.createElement("button");
+          rm.type = "button";
+          rm.className = "remove";
+          rm.textContent = "Remover revelação não utilizada";
+          rm.onclick = () => {
+            m.revelacoes.splice(idx, 1);
+            renderPrologRevelacoes(dogma);
+            markProlog();
+          };
+          sub.append(rm);
+        }
+        catBox.append(sub);
+      }
+    }
+
+    function renderPrologSustentacoes(dogma) {
+      const m = prologData.modelo;
+      const fa = m.fundamentos_axiomaticos.find((x) => x.dogma_id === dogma.id);
+      $("prolog-fundamento-axiomatico").value = fa ? fa.texto : "";
+
+      const bibBox = $("prolog-suportes-biblicos");
+      bibBox.replaceChildren();
+      for (const s of m.suportes_biblicos.filter(
+        (x) => x.dogma_id === dogma.id,
+      )) {
+        const sub = document.createElement("div");
+        sub.className = "subcard";
+        const row = document.createElement("div");
+        row.className = "row-3";
+        for (const [key, lbl, type] of [
+          ["livro", "Livro (átomo, ex: joao)", "text"],
+          ["capitulo", "Capítulo", "number"],
+          ["versiculo", "Versículo", "number"],
+        ]) {
+          const w = document.createElement("div");
+          const l = document.createElement("label");
+          l.textContent = lbl;
+          const inp = document.createElement("input");
+          inp.type = type;
+          if (type === "number") inp.min = "1";
+          inp.value = s[key] ?? "";
+          inp.oninput = () => {
+            s[key] =
+              type === "number" ? parseInt(inp.value, 10) || 0 : inp.value;
+            markProlog();
+          };
+          w.append(l, inp);
+          row.append(w);
+        }
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "remove";
+        rm.textContent = "Remover passagem";
+        rm.onclick = () => {
+          const idx = m.suportes_biblicos.indexOf(s);
+          if (idx >= 0) m.suportes_biblicos.splice(idx, 1);
+          renderPrologSustentacoes(dogma);
+          markProlog();
+        };
+        sub.append(row, rm);
+        bibBox.append(sub);
+      }
+
+      function renderSimpleList(containerId, listKey, fieldKey, labelText) {
+        const box = $(containerId);
+        box.replaceChildren();
+        for (const item of m[listKey].filter((x) => x.dogma_id === dogma.id)) {
+          const sub = document.createElement("div");
+          sub.className = "subcard row-inline";
+          const w = document.createElement("div");
+          const l = document.createElement("label");
+          l.textContent = labelText;
+          const inp = document.createElement("input");
+          inp.value = item[fieldKey] || "";
+          inp.oninput = () => {
+            item[fieldKey] = inp.value;
+            markProlog();
+          };
+          w.append(l, inp);
+          const rm = document.createElement("button");
+          rm.type = "button";
+          rm.className = "remove";
+          rm.style.marginTop = "0";
+          rm.textContent = "Remover";
+          rm.onclick = () => {
+            const idx = m[listKey].indexOf(item);
+            if (idx >= 0) m[listKey].splice(idx, 1);
+            renderPrologSustentacoes(dogma);
+            markProlog();
+          };
+          sub.append(w, rm);
+          box.append(sub);
+        }
+      }
+
+      renderSimpleList(
+        "prolog-suportes-documentos",
+        "suportes_documentos",
+        "documento",
+        "Documento",
+      );
+      renderSimpleList("prolog-concilios", "concilios", "concilio", "Concílio");
+    }
+
+    function renderPrologObjecoes(dogma) {
+      const m = prologData.modelo;
+      const list = $("prolog-objecoes-lista");
+      list.replaceChildren();
+      const objs = m.objecoes.filter((o) => o.dogma_id === dogma.id);
+      if (!objs.length) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent = "Nenhuma objeção cadastrada para este dogma.";
+        list.append(empty);
+      }
+
+      for (const o of objs) {
+        const card = document.createElement("div");
+        card.className = "card";
+        const resolved = Boolean(String(o.resolucao || "").trim());
+        const stTag = document.createElement("span");
+        stTag.className = `badge ${resolved ? "badge-presente" : "badge-conflito"}`;
+        stTag.textContent = resolved ? "Resolvida" : "Sem resolução";
+        card.append(stTag);
+
+        const argLbl = document.createElement("label");
+        argLbl.textContent = "Identificador do argumento (átomo Prolog)";
+        const argIn = document.createElement("input");
+        argIn.value = o.argumento || "";
+        argIn.oninput = () => {
+          o.argumento = argIn.value;
+          markProlog();
+        };
+        card.append(argLbl, argIn);
+
+        const pRow = document.createElement("div");
+        pRow.className = "row-3";
+        for (const [key, lbl, type] of [
+          ["livro", "Livro bíblico (passagem)", "text"],
+          ["capitulo", "Capítulo", "number"],
+          ["versiculo", "Versículo", "number"],
+        ]) {
+          const w = document.createElement("div");
+          const l = document.createElement("label");
+          l.textContent = lbl;
+          const inp = document.createElement("input");
+          inp.type = type;
+          if (type === "number") inp.min = "1";
+          inp.value = o[key] ?? "";
+          inp.oninput = () => {
+            o[key] =
+              type === "number" ? parseInt(inp.value, 10) || 0 : inp.value;
+            markProlog();
+          };
+          w.append(l, inp);
+          pRow.append(w);
+        }
+        card.append(pRow);
+
+        const hRow = document.createElement("div");
+        hRow.className = "row";
+        for (const [key, lbl] of [
+          ["tipo_heresia", "Nome da heresia / corrente"],
+          ["periodo_heresia", "Período histórico"],
+        ]) {
+          const w = document.createElement("div");
+          const l = document.createElement("label");
+          l.textContent = lbl;
+          const inp = document.createElement("input");
+          inp.value = o[key] || "";
+          inp.oninput = () => {
+            o[key] = inp.value;
+            markProlog();
+          };
+          w.append(l, inp);
+          hRow.append(w);
+        }
+        card.append(hRow);
+
+        const supL = document.createElement("label");
+        supL.textContent = "Fonte histórica do argumento";
+        const supI = document.createElement("input");
+        supI.value = o.suporte_argumento || "";
+        supI.oninput = () => {
+          o.suporte_argumento = supI.value;
+          markProlog();
+        };
+        card.append(supL, supI);
+
+        const resL = document.createElement("label");
+        resL.textContent = "Resolução doutrinal";
+        const resI = document.createElement("textarea");
+        resI.value = o.resolucao || "";
+        resI.oninput = () => {
+          o.resolucao = resI.value;
+          const ok = Boolean(resI.value.trim());
+          stTag.className = `badge ${ok ? "badge-presente" : "badge-conflito"}`;
+          stTag.textContent = ok ? "Resolvida" : "Sem resolução";
+          markProlog();
+        };
+        card.append(resL, resI);
+
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "remove";
+        rm.textContent = "Remover objeção";
+        rm.onclick = () => {
+          const idx = m.objecoes.indexOf(o);
+          if (idx >= 0) m.objecoes.splice(idx, 1);
+          renderPrologObjecoes(dogma);
+          markProlog();
+        };
+        card.append(rm);
+        list.append(card);
+      }
+    }
+
+    function showPrologDogma(dogmaId) {
+      const m = prologData.modelo;
+      const dogma =
+        m.dogmas.find((d) => d.id === dogmaId) || m.dogmas[0];
+      if (!dogma) return;
+      prologActiveId = dogma.id;
+      renderPrologIdentidade(dogma);
+      renderPrologFontes(dogma);
+      renderPrologPressupostos(dogma);
+      renderPrologRevelacoes(dogma);
+      renderPrologSustentacoes(dogma);
+      renderPrologObjecoes(dogma);
+      updatePrologSummary();
+    }
+
+    async function loadProlog() {
+      prologData = await api("/api/prolog/modelo");
+      dirtyProlog = false;
+      const exists = prologData.modelo.dogmas.some(
+        (d) => d.id === prologActiveId,
+      );
+      showPrologDogma(
+        exists ? prologActiveId : prologData.modelo.dogmas[0]?.id || "",
+      );
+    }
+
+    $("prolog-busca").oninput = prologOptions;
+    $("prolog-filtro").onchange = prologOptions;
+    $("prolog-dogmas").onchange = () => showPrologDogma($("prolog-dogmas").value);
+
+    $("prolog-novo").onclick = () => {
+      const m = prologData.modelo;
+      let n = 1;
+      while (m.dogmas.some((d) => d.id === `novo_dogma_${n}`)) n++;
+      const novo = {
+        id: `novo_dogma_${n}`,
+        nome: "Novo dogma",
+        significado: "",
+        _novo: true,
+      };
+      m.dogmas.push(novo);
+      $("prolog-busca").value = "";
+      $("prolog-filtro").value = "";
+      showPrologDogma(novo.id);
+      markProlog();
+    };
+
+    $("prolog-id").oninput = () => {
+      const dogma = prologData.modelo.dogmas.find(
+        (d) => d.id === prologActiveId,
+      );
+      if (!dogma || !dogma._novo) return;
+      const next = $("prolog-id").value.trim();
+      if (!next) return;
+      const old = dogma.id;
+      dogma.id = next;
+      renamePrologDogma(old, next);
+      markProlog();
+    };
+    $("prolog-nome").oninput = () => {
+      const dogma = prologData.modelo.dogmas.find(
+        (d) => d.id === prologActiveId,
+      );
+      if (!dogma) return;
+      dogma.nome = $("prolog-nome").value;
+      markProlog();
+    };
+    $("prolog-significado").oninput = () => {
+      const dogma = prologData.modelo.dogmas.find(
+        (d) => d.id === prologActiveId,
+      );
+      if (!dogma) return;
+      dogma.significado = $("prolog-significado").value;
+      markProlog();
+    };
+    $("prolog-tem-definicao").onchange = () => {
+      const m = prologData.modelo;
+      const dogma = m.dogmas.find((d) => d.id === prologActiveId);
+      if (!dogma) return;
+      if ($("prolog-tem-definicao").checked) {
+        if (!m.definicoes.some((x) => x.dogma_id === dogma.id)) {
+          m.definicoes.push({
+            dogma_id: dogma.id,
+            texto: "",
+            fonte_id: m.fontes[0]?.id || "",
+            grau: "definitivo",
+            conexao_revelacao: "",
+          });
+        }
+      } else {
+        m.definicoes = m.definicoes.filter((x) => x.dogma_id !== dogma.id);
+      }
+      renderPrologIdentidade(dogma);
+      markProlog();
+    };
+    for (const [elId, field] of [
+      ["prolog-def-texto", "texto"],
+      ["prolog-def-fonte", "fonte_id"],
+      ["prolog-def-grau", "grau"],
+      ["prolog-def-conexao", "conexao_revelacao"],
+    ]) {
+      $(elId).addEventListener("input", () => {
+        const dfn = prologData.modelo.definicoes.find(
+          (x) => x.dogma_id === prologActiveId,
+        );
+        if (!dfn) return;
+        dfn[field] = $(elId).value;
+        markProlog();
+      });
+    }
+
+    $("prolog-vincular-fonte").onclick = () => {
+      const fid = $("prolog-vincular-fonte-select").value;
+      if (!fid) return;
+      const dogma = prologData.modelo.dogmas.find(
+        (d) => d.id === prologActiveId,
+      );
+      prologData.modelo.dogma_fontes.push({
+        dogma_id: dogma.id,
+        fonte_id: fid,
+        papel: "apoio",
+        nota: "",
+      });
+      renderPrologFontes(dogma);
+      markProlog();
+    };
+
+    $("prolog-criar-fonte").onclick = () => {
+      const m = prologData.modelo;
+      const dogma = m.dogmas.find((d) => d.id === prologActiveId);
+      let n = 1;
+      let fid = `mag_${dogma.id}_fonte_${n}`;
+      while (m.fontes.some((f) => f.id === fid)) {
+        n++;
+        fid = `mag_${dogma.id}_fonte_${n}`;
+      }
+      m.fontes.push({
+        id: fid,
+        titulo: "",
+        autor: "Igreja Catolica",
+        ano: "",
+        referencia: "",
+        url: "",
+        aprovado_manual: false,
+        status_revisao: "",
+        citacoes: [],
+        _novo: true,
+      });
+      m.dogma_fontes.push({
+        dogma_id: dogma.id,
+        fonte_id: fid,
+        papel: "definicao",
+        nota: "",
+      });
+      renderPrologIdentidade(dogma);
+      renderPrologFontes(dogma);
+      markProlog();
+    };
+
+    $("prolog-novo-pressuposto").onclick = () => {
+      const m = prologData.modelo;
+      const dogma = m.dogmas.find((d) => d.id === prologActiveId);
+      let n = 1;
+      while (m.pressupostos.some((p) => p.id === `pressuposto_${n}`)) n++;
+      m.pressupostos.push({
+        id: `pressuposto_${n}`,
+        nivel: "natural",
+        papel: "",
+        proposicao: "",
+        _novo: true,
+      });
+      renderPrologPressupostos(dogma);
+      markProlog();
+    };
+
+    $("prolog-vincular-revelacao").onclick = () => {
+      const m = prologData.modelo;
+      const dogma = m.dogmas.find((d) => d.id === prologActiveId);
+      if (!m.revelacoes.length) {
+        status("Cadastre primeiro uma revelação base no catálogo abaixo.", true);
+        return;
+      }
+      m.dogma_revelacoes.push({
+        dogma_id: dogma.id,
+        revelacao_id: m.revelacoes[0].id,
+        modo: "via_revelacao",
+        nota: "",
+      });
+      renderPrologRevelacoes(dogma);
+      markProlog();
+    };
+
+    $("prolog-nova-revelacao").onclick = () => {
+      const m = prologData.modelo;
+      const dogma = m.dogmas.find((d) => d.id === prologActiveId);
+      let n = 1;
+      while (m.revelacoes.some((r) => r.id === `revelacao_${n}`)) n++;
+      m.revelacoes.push({
+        id: `revelacao_${n}`,
+        proposicao: "",
+        tipo: "explicita",
+        _novo: true,
+      });
+      renderPrologRevelacoes(dogma);
+      markProlog();
+    };
+
+    $("prolog-fundamento-axiomatico").oninput = () => {
+      const m = prologData.modelo;
+      const val = $("prolog-fundamento-axiomatico").value;
+      const idx = m.fundamentos_axiomaticos.findIndex(
+        (x) => x.dogma_id === prologActiveId,
+      );
+      if (val.trim()) {
+        if (idx >= 0) m.fundamentos_axiomaticos[idx].texto = val;
+        else
+          m.fundamentos_axiomaticos.push({
+            dogma_id: prologActiveId,
+            texto: val,
+          });
+      } else if (idx >= 0) {
+        m.fundamentos_axiomaticos.splice(idx, 1);
+      }
+      markProlog();
+    };
+
+    $("prolog-add-biblico").onclick = () => {
+      const dogma = prologData.modelo.dogmas.find(
+        (d) => d.id === prologActiveId,
+      );
+      prologData.modelo.suportes_biblicos.push({
+        dogma_id: dogma.id,
+        livro: "",
+        capitulo: 1,
+        versiculo: 1,
+      });
+      renderPrologSustentacoes(dogma);
+      markProlog();
+    };
+
+    $("prolog-add-documento").onclick = () => {
+      const dogma = prologData.modelo.dogmas.find(
+        (d) => d.id === prologActiveId,
+      );
+      prologData.modelo.suportes_documentos.push({
+        dogma_id: dogma.id,
+        documento: "",
+      });
+      renderPrologSustentacoes(dogma);
+      markProlog();
+    };
+
+    $("prolog-add-concilio").onclick = () => {
+      const dogma = prologData.modelo.dogmas.find(
+        (d) => d.id === prologActiveId,
+      );
+      prologData.modelo.concilios.push({
+        dogma_id: dogma.id,
+        concilio: "",
+      });
+      renderPrologSustentacoes(dogma);
+      markProlog();
+    };
+
+    $("prolog-add-objecao").onclick = () => {
+      const m = prologData.modelo;
+      const dogma = m.dogmas.find((d) => d.id === prologActiveId);
+      let n = 1;
+      let arg = `objecao_${dogma.id}_${n}`;
+      while (m.objecoes.some((o) => o.argumento === arg)) {
+        n++;
+        arg = `objecao_${dogma.id}_${n}`;
+      }
+      m.objecoes.push({
+        dogma_id: dogma.id,
+        livro: "",
+        capitulo: 1,
+        versiculo: 1,
+        argumento: arg,
+        tipo_heresia: "",
+        periodo_heresia: "",
+        suporte_argumento: "",
+        resolucao: "",
+      });
+      renderPrologObjecoes(dogma);
+      markProlog();
+    };
+
+    $("prolog-salvar").onclick = () =>
+      task(async () => {
+        const clean = structuredClone(prologData.modelo);
+        for (const key of ["dogmas", "fontes", "pressupostos", "revelacoes"])
+          for (const item of clean[key]) delete item._novo;
+        const result = await api("/api/prolog/salvar", {
+          modelo: clean,
+          revisoes: prologData.revisoes,
+        });
+        prologData.revisoes = result.revisoes;
+        prologData.vereditos = result.vereditos;
+        prologData.diagnosticos = result.diagnosticos;
+        for (const key of ["dogmas", "fontes", "pressupostos", "revelacoes"])
+          for (const item of prologData.modelo[key]) delete item._novo;
+        dirtyProlog = false;
+        showPrologDogma(prologActiveId);
+        const changed = result.arquivos_alterados.length
+          ? `Arquivos atualizados: ${result.arquivos_alterados.join(", ")}. Clique em "Regenerar provas com Prolog" para atualizar o site.`
+          : "Nenhuma alteração nos arquivos Prolog.";
+        status(changed);
+      });
+
+    $("prolog-exportar").onclick = () =>
+      task(async () => {
+        if (dirtyProlog)
+          throw Error("Salve a modelagem Prolog antes de regenerar as provas.");
+        status("Gerando provas com SWI-Prolog…");
+        const result = await api("/api/acao", { acao: "exportar" });
+        status("Provas regeneradas com sucesso.\n" + result.saida);
+      });
+
+    /* =====================================================================
+       ABA 3: REFERÊNCIAS DOS LIVROS (docs/referencias_dogmas/catalogo.json)
+       ===================================================================== */
+    function markCatalogo() {
+      dirtyCatalogo = true;
+      status("Alterações no catálogo de livros ainda não salvas.");
+    }
+
+    function catalogoOptions() {
+      const filter = $("cat-busca").value.toLocaleLowerCase();
+      const select = $("cat-dogmas");
+      select.replaceChildren();
+      const groups = new Map();
+      for (const d of catalogoData.dogmas) {
+        if (
+          filter &&
+          !`${d.titulo} ${d.grupo} ${d.id}`.toLocaleLowerCase().includes(filter)
+        )
+          continue;
+        if (!groups.has(d.grupo)) groups.set(d.grupo, []);
+        groups.get(d.grupo).push(d);
+      }
+      for (const [grupo, items] of groups.entries()) {
+        const og = document.createElement("optgroup");
+        og.label = grupo;
+        for (const d of items) {
+          const opt = new Option(
+            `${d.titulo} (${(d.referencias || []).length})`,
+            d.id,
+          );
+          opt.selected = d.id === catalogoActiveId;
+          og.append(opt);
+        }
+        select.append(og);
+      }
+    }
+
+    function isPdfFonte(fonteKey) {
+      const meta = catalogoData.fontes[fonteKey];
+      return Boolean(
+        meta &&
+          (Object.hasOwn(meta, "paginas") ||
+            meta.arquivo.toLowerCase().endsWith(".pdf")),
+      );
+    }
+
+    function renderCatalogoRefs(dogma) {
+      const box = $("cat-refs-lista");
+      box.replaceChildren();
+      const fontesEntries = Object.entries(catalogoData.fontes);
+
+      for (const [idx, ref] of (dogma.referencias ||= []).entries()) {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const topRow = document.createElement("div");
+        topRow.className = "row";
+
+        const fW = document.createElement("div");
+        const fL = document.createElement("label");
+        fL.textContent = "Obra / fonte";
+        const fS = document.createElement("select");
+        for (const [fk, fm] of fontesEntries) {
+          fS.append(new Option(fm.titulo, fk));
+        }
+        fS.value = ref.fonte;
+        fS.onchange = () => {
+          ref.fonte = fS.value;
+          if (isPdfFonte(ref.fonte)) {
+            delete ref.cabecalho;
+            if (!ref.pagina_pdf) ref.pagina_pdf = 1;
+          } else {
+            delete ref.pagina_pdf;
+            delete ref.pagina_final_pdf;
+            delete ref.numero_ds;
+            if (!ref.cabecalho)
+              ref.cabecalho =
+                (catalogoAux.cabecalhos[ref.fonte] || [])[0] || "";
+          }
+          renderCatalogoRefs(dogma);
+          markCatalogo();
+        };
+        fW.append(fL, fS);
+
+        const tW = document.createElement("div");
+        const tL = document.createElement("label");
+        tL.textContent = "Relação com o dogma";
+        const tS = document.createElement("select");
+        for (const [tk, tl] of Object.entries(CATALOGO_TIPOS)) {
+          tS.append(new Option(tl, tk));
+        }
+        tS.value = ref.tipo || "afirmacao_explicita";
+        tS.onchange = () => {
+          ref.tipo = tS.value;
+          markCatalogo();
+        };
+        tW.append(tL, tS);
+
+        topRow.append(fW, tW);
+        card.append(topRow);
+
+        if (isPdfFonte(ref.fonte)) {
+          const pdfRow = document.createElement("div");
+          pdfRow.className = "row-3";
+          const meta = catalogoData.fontes[ref.fonte];
+
+          const pW = document.createElement("div");
+          const pL = document.createElement("label");
+          pL.textContent = `Página no PDF (1–${meta.paginas || "?"})`;
+          const pI = document.createElement("input");
+          pI.type = "number";
+          pI.min = "1";
+          if (meta.paginas) pI.max = String(meta.paginas);
+          pI.value = ref.pagina_pdf ?? "";
+          pI.oninput = () => {
+            const n = parseInt(pI.value, 10);
+            ref.pagina_pdf = Number.isNaN(n) ? "" : n;
+            markCatalogo();
+          };
+          pW.append(pL, pI);
+
+          const pfW = document.createElement("div");
+          const pfL = document.createElement("label");
+          pfL.textContent = "Página final (opcional)";
+          const pfI = document.createElement("input");
+          pfI.type = "number";
+          pfI.min = "1";
+          if (meta.paginas) pfI.max = String(meta.paginas);
+          pfI.value = ref.pagina_final_pdf ?? "";
+          pfI.oninput = () => {
+            const raw = pfI.value.trim();
+            if (!raw) delete ref.pagina_final_pdf;
+            else {
+              const n = parseInt(raw, 10);
+              if (!Number.isNaN(n)) ref.pagina_final_pdf = n;
+            }
+            markCatalogo();
+          };
+          pfW.append(pfL, pfI);
+
+          const dsW = document.createElement("div");
+          const dsL = document.createElement("label");
+          dsL.textContent = "Número DS (opcional)";
+          const dsI = document.createElement("input");
+          dsI.value = ref.numero_ds || "";
+          dsI.oninput = () => {
+            if (dsI.value.trim()) ref.numero_ds = dsI.value;
+            else delete ref.numero_ds;
+            markCatalogo();
+          };
+          dsW.append(dsL, dsI);
+
+          pdfRow.append(pW, pfW, dsW);
+          card.append(pdfRow);
+        } else {
+          const dlId = `cat-dl-${idx}-${ref.fonte}`;
+          const dl = document.createElement("datalist");
+          dl.id = dlId;
+          for (const h of catalogoAux.cabecalhos[ref.fonte] || []) {
+            const opt = document.createElement("option");
+            opt.value = h;
+            dl.append(opt);
+          }
+          const cabL = document.createElement("label");
+          cabL.textContent = "Cabeçalho exato no arquivo Markdown";
+          const cabI = document.createElement("input");
+          cabI.setAttribute("list", dlId);
+          cabI.value = ref.cabecalho || "";
+          cabI.oninput = () => {
+            ref.cabecalho = cabI.value;
+            markCatalogo();
+          };
+          card.append(dl, cabL, cabI);
+        }
+
+        const midRow = document.createElement("div");
+        midRow.className = "row";
+        for (const [k, lbl] of [
+          ["secao", "Seção ou artigo"],
+          ["localizador", "Localizador exato no texto"],
+        ]) {
+          const w = document.createElement("div");
+          const l = document.createElement("label");
+          l.textContent = lbl;
+          const inp = document.createElement("input");
+          inp.value = ref[k] || "";
+          inp.oninput = () => {
+            ref[k] = inp.value;
+            markCatalogo();
+          };
+          w.append(l, inp);
+          midRow.append(w);
+        }
+        card.append(midRow);
+
+        const notaL = document.createElement("label");
+        notaL.textContent = "Nota / paráfrase em português";
+        const notaI = document.createElement("textarea");
+        notaI.value = ref.nota || "";
+        notaI.oninput = () => {
+          ref.nota = notaI.value;
+          markCatalogo();
+        };
+        card.append(notaL, notaI);
+
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "remove";
+        rm.textContent = "Remover referência";
+        rm.onclick = () => {
+          dogma.referencias.splice(idx, 1);
+          renderCatalogoRefs(dogma);
+          catalogoOptions();
+          markCatalogo();
+        };
+        card.append(rm);
+        box.append(card);
+      }
+    }
+
+    function showCatalogoDogma(dogmaId) {
+      const dogma =
+        catalogoData.dogmas.find((d) => d.id === dogmaId) ||
+        catalogoData.dogmas[0];
+      if (!dogma) return;
+      catalogoActiveId = dogma.id;
+      $("cat-titulo-dogma").textContent = dogma.titulo;
+      $("cat-id").value = dogma.id;
+      $("cat-grupo").value = dogma.grupo || "";
+      $("cat-titulo").value = dogma.titulo || "";
+      $("cat-proposicao").value = dogma.proposicao || "";
+      $("cat-limite").value = dogma.limite || "";
+      renderCatalogoRefs(dogma);
+      catalogoOptions();
+    }
+
+    async function loadCatalogo() {
+      const [fileRes, auxRes] = await Promise.all([
+        api("/api/arquivo?path=docs%2Freferencias_dogmas%2Fcatalogo.json"),
+        api("/api/catalogo/auxiliar"),
+      ]);
+      catalogoData = JSON.parse(fileRes.conteudo);
+      catalogoRevision = fileRes.revisao;
+      catalogoAux = auxRes;
+      dirtyCatalogo = false;
+      $("cat-data").value = catalogoData.data_curadoria || "";
+      $("cat-status").value = catalogoData.status || "";
+      $("cat-metodo").value = catalogoData.metodo || "";
+      const exists = catalogoData.dogmas.some(
+        (d) => d.id === catalogoActiveId,
+      );
+      showCatalogoDogma(
+        exists ? catalogoActiveId : catalogoData.dogmas[0]?.id || "",
+      );
+    }
+
+    $("cat-busca").oninput = catalogoOptions;
+    $("cat-dogmas").onchange = () => showCatalogoDogma($("cat-dogmas").value);
+
+    for (const [elId, key] of [
+      ["cat-data", "data_curadoria"],
+      ["cat-status", "status"],
+      ["cat-metodo", "metodo"],
+    ]) {
+      $(elId).oninput = () => {
+        catalogoData[key] = $(elId).value;
+        markCatalogo();
+      };
+    }
+
+    for (const [elId, key] of [
+      ["cat-grupo", "grupo"],
+      ["cat-titulo", "titulo"],
+      ["cat-proposicao", "proposicao"],
+      ["cat-limite", "limite"],
+    ]) {
+      $(elId).oninput = () => {
+        const dogma = catalogoData.dogmas.find(
+          (d) => d.id === catalogoActiveId,
+        );
+        if (!dogma) return;
+        dogma[key] = $(elId).value;
+        if (key === "titulo") $("cat-titulo-dogma").textContent = dogma.titulo;
+        if (key === "grupo" || key === "titulo") catalogoOptions();
+        markCatalogo();
+      };
+    }
+
+    $("cat-add-ref").onclick = () => {
+      const dogma = catalogoData.dogmas.find((d) => d.id === catalogoActiveId);
+      if (!dogma) return;
+      const firstKey = Object.keys(catalogoData.fontes)[0];
+      const nova = {
+        fonte: firstKey,
+        tipo: "explicacao_complementar",
+        secao: "",
+        localizador: "",
+        nota: "",
+      };
+      if (isPdfFonte(firstKey)) nova.pagina_pdf = 1;
+      else nova.cabecalho = (catalogoAux.cabecalhos[firstKey] || [])[0] || "";
+      dogma.referencias.push(nova);
+      renderCatalogoRefs(dogma);
+      catalogoOptions();
+      markCatalogo();
+    };
+
+    $("cat-salvar").onclick = () =>
+      task(async () => {
+        const cleaned = structuredClone(catalogoData);
+        for (const d of cleaned.dogmas) {
+          for (const ref of d.referencias) {
+            if (isPdfFonte(ref.fonte)) {
+              delete ref.cabecalho;
+              if (ref.pagina_pdf !== "" && ref.pagina_pdf !== undefined)
+                ref.pagina_pdf = Number(ref.pagina_pdf);
+              if (
+                ref.pagina_final_pdf === "" ||
+                ref.pagina_final_pdf === undefined
+              )
+                delete ref.pagina_final_pdf;
+              else ref.pagina_final_pdf = Number(ref.pagina_final_pdf);
+              if (!ref.numero_ds || !String(ref.numero_ds).trim())
+                delete ref.numero_ds;
+            } else {
+              delete ref.pagina_pdf;
+              delete ref.pagina_final_pdf;
+              delete ref.numero_ds;
+            }
+          }
+        }
+        const result = await api("/api/salvar", {
+          path: "docs/referencias_dogmas/catalogo.json",
+          conteudo: JSON.stringify(cleaned),
+          revisao: catalogoRevision,
+        });
+        catalogoRevision = result.revisao;
+        dirtyCatalogo = false;
+        status(
+          'Catálogo salvo. Clique em "Regenerar fichas dos livros" para atualizar os arquivos Markdown.',
+        );
+      });
+
+    $("cat-fichas").onclick = () =>
+      task(async () => {
+        if (dirtyCatalogo)
+          throw Error("Salve o catálogo antes de regenerar as fichas.");
+        status("Validando PDFs e regenerando fichas dos livros…");
+        const result = await api("/api/acao", { acao: "fichas" });
+        status("Fichas regeneradas com sucesso.\n" + result.saida);
+      });
+
+    /* =====================================================================
+       ABA 4: CÓDIGO BRUTO
+       ===================================================================== */
+    async function loadFile(name) {
+      const result = await api("/api/arquivo?path=" + encodeURIComponent(name));
+      fileName = name;
+      fileRevision = result.revisao;
+      $("exportar").hidden = !name.endsWith(".pl");
+      $("fichas").hidden = name !== "docs/referencias_dogmas/catalogo.json";
+      $("codigo").value = result.conteudo;
+      dirtyFile = false;
+    }
+    function abandonFile() {
+      return (
+        !dirtyFile ||
+        confirm("Descartar as alterações não salvas deste arquivo?")
+      );
+    }
+    $("arquivo").onchange = () => {
+      if (!abandonFile()) {
+        $("arquivo").value = fileName;
+        return;
+      }
+      task(() => loadFile($("arquivo").value));
+    };
+    $("codigo").oninput = () => {
+      dirtyFile = true;
+      status("Alterações no arquivo ainda não salvas.");
+    };
+    $("salvar-arquivo").onclick = () =>
+      task(async () => {
+        const result = await api("/api/salvar", {
+          path: fileName,
+          conteudo: $("codigo").value,
+          revisao: fileRevision,
+        });
+        fileRevision = result.revisao;
+        dirtyFile = false;
+        if (fileName === "data/conteudo.json") await loadContent();
+        else if (fileName === "docs/referencias_dogmas/catalogo.json")
+          await loadCatalogo();
+        else if (PROLOG_MODEL_FILES.has(fileName)) await loadProlog();
+        status(
+          fileName.endsWith(".pl")
+            ? "Prolog salvo com sintaxe verificada. Regenere as provas para atualizar o site."
+            : "JSON salvo. Recarregue a prévia; para o catálogo de livros, regenere as fichas.",
+        );
+      });
+
+    for (const [id, acao] of [
+      ["exportar", "exportar"],
+      ["fichas", "fichas"],
+    ])
+      $(id).onclick = () =>
+        task(async () => {
+          if (dirtyFile) throw Error("Salve o arquivo antes de regenerar.");
+          status("Gerando arquivos…");
+          const result = await api("/api/acao", { acao });
+          status("Geração concluída. Recarregue a prévia.\n" + result.saida);
+        });
+
+    /* =====================================================================
+       NAVEGAÇÃO ENTRE ABAS E PROTEÇÃO DE SAÍDA
+       ===================================================================== */
+    async function changeTab(next) {
+      if (tab === "codigo" && next !== "codigo" && !abandonFile()) return;
+      if (
+        next === "codigo" &&
+        (dirtyContent || dirtyProlog || dirtyCatalogo)
+      ) {
+        status(
+          "Salve as alterações das abas estruturadas antes de abrir o Código bruto.",
+          true,
+        );
+        return;
+      }
+      tab = next;
+      $("conteudo").hidden = tab !== "conteudo";
+      $("prolog").hidden = tab !== "prolog";
+      $("catalogo").hidden = tab !== "catalogo";
+      $("arquivos").hidden = tab !== "codigo";
+      document
+        .querySelectorAll("[data-tab]")
+        .forEach((b) =>
+          b.setAttribute("aria-selected", String(b.dataset.tab === tab)),
+        );
+
+      if (tab === "prolog" && !prologData) await loadProlog();
+      else if (tab === "catalogo" && !catalogoData) await loadCatalogo();
+      else if (tab === "codigo") {
+        $("arquivo").replaceChildren(
+          ...files.map((path) => new Option(path, path)),
+        );
+        const preferred =
+          fileName && files.includes(fileName) ? fileName : files[0];
+        $("arquivo").value = preferred;
+        await loadFile(preferred);
+      }
+    }
+
+    document
+      .querySelectorAll("[data-tab]")
+      .forEach(
+        (button) =>
+          (button.onclick = () => task(() => changeTab(button.dataset.tab))),
+      );
+
+    addEventListener("beforeunload", (e) => {
+      if (dirtyContent || dirtyProlog || dirtyCatalogo || dirtyFile) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    task(async () => {
+      files = await api("/api/arquivos");
+      await loadContent();
+      status("Pronto. Escolha um dogma ou área de edição.");
+    });
+  </script>
+</html>

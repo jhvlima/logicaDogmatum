@@ -6,3 +6,7 @@
 .magisterium_ledger.json
 research/cache/
 books/*.pdf
+.editor-local/
+__pycache__/
+node_modules/
+.impeccable/
