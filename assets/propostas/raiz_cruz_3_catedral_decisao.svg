@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <rect width="240" height="240" fill="#132820"/>
+
+  <!-- Delicate radial tracery hairlines behind cross keystone -->
+  <g stroke="#c5a059" stroke-width="0.8" opacity="0.28">
+    <line x1="120" y1="76" x2="72" y2="124"/>
+    <line x1="120" y1="76" x2="168" y2="124"/>
+    <line x1="120" y1="76" x2="84" y2="176"/>
+    <line x1="120" y1="76" x2="156" y2="176"/>
+  </g>
+
+  <!-- Double-lined Gothic Lancet Arch -->
+  <path d="M52 198 V124 C52 78 82 52 120 38 C158 52 188 78 188 124 V198" stroke="#c5a059" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M60 198 V125 C60 85 87 62 120 49 C153 62 180 85 180 125 V198" stroke="#f6f2e9" stroke-width="1.1" stroke-linejoin="round"/>
+
+  <!-- Double Cathedral Plinth Base -->
+  <line x1="36" y1="198" x2="204" y2="198" stroke="#c5a059" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="46" y1="206" x2="194" y2="206" stroke="#f6f2e9" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Crown / Apex Cross Keystone (Root of the Logic Tree) -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <line x1="120" y1="16" x2="120" y2="102" stroke="#f6f2e9" stroke-width="3.2"/>
+    <line x1="100" y1="30" x2="140" y2="30" stroke="#f6f2e9" stroke-width="3.2"/>
+    <circle cx="120" cy="30" r="3" fill="#c5a059"/>
+    <circle cx="120" cy="76" r="11" fill="#132820" stroke="#c5a059" stroke-width="2.2"/>
+    <path d="M120 69 V83 M113 76 H127" stroke="#f6f2e9" stroke-width="2.2"/>
+  </g>
+
+  <!-- Decision Tree Branches inside the Arch -->
+  <g stroke="#c5a059" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="120" y1="87" x2="120" y2="104"/>
+    <line x1="120" y1="104" x2="88" y2="124"/>
+    <line x1="120" y1="104" x2="152" y2="124"/>
+    <line x1="88" y1="146" x2="72" y2="170"/>
+    <line x1="88" y1="146" x2="104" y2="170"/>
+    <line x1="152" y1="146" x2="136" y2="170"/>
+    <line x1="152" y1="146" x2="168" y2="170"/>
+  </g>
+
+  <!-- Small split pivot -->
+  <circle cx="120" cy="104" r="3.4" fill="#f6f2e9"/>
+
+  <!-- Two Diamond Decision Gates -->
+  <g fill="#132820" stroke="#f6f2e9" stroke-width="2.1" stroke-linejoin="round">
+    <polygon points="88,120 101,133 88,146 75,133"/>
+    <polygon points="152,120 165,133 152,146 139,133"/>
+  </g>
+  <g fill="#c5a059">
+    <circle cx="88" cy="133" r="2.8"/>
+    <circle cx="152" cy="133" r="2.8"/>
+  </g>
+
+  <!-- Four Foundation Leaf Nodes resting along plinth -->
+  <g fill="#132820" stroke="#c5a059" stroke-width="2.2">
+    <circle cx="72" cy="179" r="8.5"/>
+    <circle cx="104" cy="179" r="8.5"/>
+    <circle cx="136" cy="179" r="8.5"/>
+    <circle cx="168" cy="179" r="8.5"/>
+  </g>
+  <g fill="#f6f2e9">
+    <circle cx="72" cy="179" r="2.6"/>
+    <circle cx="104" cy="179" r="2.6"/>
+    <circle cx="136" cy="179" r="2.6"/>
+    <circle cx="168" cy="179" r="2.6"/>
+  </g>
+</svg>

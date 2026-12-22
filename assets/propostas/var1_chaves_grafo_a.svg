@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" fill="#132820"/>
+  <!-- Outer epistemic graph diamond connecting key terminals -->
+  <path d="M256 96 L396 196 L360 368 L256 420 L152 368 L116 196 Z" stroke="#f6f2e9" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M180 184 L256 96 L332 184 M152 368 L256 300 L360 368" stroke="#f6f2e9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crossed geometric keys (gold) -->
+  <g stroke="#c5a059" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Shafts crossing at (256, 268) -->
+    <line x1="158" y1="366" x2="366" y2="158" stroke-width="14"/>
+    <line x1="354" y1="366" x2="146" y2="158" stroke-width="14"/>
+    <!-- Left key bit (top-left) -->
+    <path d="M158 170 L132 196 L154 218 L168 204 L182 218 L196 204" stroke-width="9"/>
+    <!-- Right key bit (top-right) -->
+    <path d="M354 170 L380 196 L358 218 L344 204 L330 218 L316 204" stroke-width="9"/>
+    <!-- Lower left geometric bow ring -->
+    <circle cx="144" cy="380" r="36" fill="#132820" stroke-width="11"/>
+    <circle cx="144" cy="380" r="14" fill="#132820" stroke="#f6f2e9" stroke-width="5"/>
+    <!-- Lower right geometric bow ring -->
+    <circle cx="368" cy="380" r="36" fill="#132820" stroke-width="11"/>
+    <circle cx="368" cy="380" r="14" fill="#132820" stroke="#f6f2e9" stroke-width="5"/>
+  </g>
+  <!-- Orbital nodes on lower bows -->
+  <circle cx="144" cy="344" r="7" fill="#f6f2e9"/>
+  <circle cx="108" cy="380" r="7" fill="#f6f2e9"/>
+  <circle cx="144" cy="416" r="7" fill="#f6f2e9"/>
+  <circle cx="368" cy="344" r="7" fill="#f6f2e9"/>
+  <circle cx="404" cy="380" r="7" fill="#f6f2e9"/>
+  <circle cx="368" cy="416" r="7" fill="#f6f2e9"/>
+  <!-- Central crossing gold ring hub -->
+  <circle cx="256" cy="268" r="21" fill="#132820" stroke="#c5a059" stroke-width="9"/>
+  <circle cx="256" cy="268" r="7" fill="#f6f2e9"/>
+  <!-- Prominent gold Latin cross centered above crossing -->
+  <path d="M256 142 V222 M226 172 H286" stroke="#c5a059" stroke-width="14" stroke-linecap="square"/>
+  <!-- Crisp large hollow ivory graph nodes -->
+  <circle cx="256" cy="96" r="14" fill="#132820" stroke="#f6f2e9" stroke-width="6.5"/>
+  <circle cx="116" cy="196" r="13" fill="#132820" stroke="#f6f2e9" stroke-width="6"/>
+  <circle cx="396" cy="196" r="13" fill="#132820" stroke="#f6f2e9" stroke-width="6"/>
+  <circle cx="180" cy="184" r="11" fill="#132820" stroke="#f6f2e9" stroke-width="5.5"/>
+  <circle cx="332" cy="184" r="11" fill="#132820" stroke="#f6f2e9" stroke-width="5.5"/>
+  <circle cx="256" cy="420" r="14" fill="#132820" stroke="#f6f2e9" stroke-width="6.5"/>
+</svg>

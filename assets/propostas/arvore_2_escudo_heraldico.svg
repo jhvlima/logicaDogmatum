@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" fill="none">
+  <rect width="320" height="320" fill="#132820"/>
+
+  <!-- Double Heraldic Shield Outer Frame -->
+  <path d="M62 46 Q160 22 258 46 V154 C258 218 214 264 160 288 C106 264 62 218 62 154 Z"
+        stroke="#c5a059" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M72 54 Q160 32 248 54 V152 C248 211 208 254 160 276 C112 254 72 211 72 152 Z"
+        stroke="#f6f2e9" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M84 65 Q160 46 236 65 V148"
+        stroke="#c5a059" stroke-width="0.9" stroke-dasharray="6 6" opacity="0.65"/>
+
+  <!-- Delicate Shield Corner Dots -->
+  <g fill="#c5a059">
+    <circle cx="84" cy="65" r="2.2"/>
+    <circle cx="236" cy="65" r="2.2"/>
+    <circle cx="160" cy="264" r="2.4"/>
+  </g>
+
+  <!-- Tree Branches (4 Layers converging harmoniously inside the shield) -->
+  <g stroke="#c5a059" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="160" y1="106" x2="160" y2="119"/>
+    <line x1="160" y1="119" x2="118" y2="140"/>
+    <line x1="160" y1="119" x2="202" y2="140"/>
+    <!-- L1 -> L2 Internal Circular Nodes -->
+    <line x1="118" y1="162" x2="96" y2="180"/>
+    <line x1="118" y1="162" x2="140" y2="180"/>
+    <line x1="202" y1="162" x2="180" y2="180"/>
+    <line x1="202" y1="162" x2="224" y2="180"/>
+    <!-- L2 -> L3 Five Luminous Leaf Nodes curving with shield point -->
+    <line x1="96" y1="194" x2="100" y2="210"/>
+    <line x1="140" y1="194" x2="128" y2="224"/>
+    <line x1="140" y1="194" x2="160" y2="234"/>
+    <line x1="180" y1="194" x2="160" y2="234"/>
+    <line x1="180" y1="194" x2="192" y2="224"/>
+    <line x1="224" y1="194" x2="220" y2="210"/>
+  </g>
+
+  <!-- Subtle Leaf Curve Ticks -->
+  <g stroke="#c5a059" stroke-width="1" opacity="0.55">
+    <line x1="110" y1="222" x2="118" y2="227"/>
+    <line x1="140" y1="236" x2="148" y2="240"/>
+    <line x1="172" y1="240" x2="180" y2="236"/>
+    <line x1="202" y1="227" x2="210" y2="222"/>
+  </g>
+
+  <!-- LEVEL 0: Root Cross (Luminous Ivory Outline) -->
+  <path d="M155.5 56 H164.5 V70 H179 V79 H164.5 V106 H155.5 V79 H141 V70 H155.5 Z"
+        fill="#132820" stroke="#f6f2e9" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- Root Split Pivot -->
+  <circle cx="160" cy="119" r="2.6" fill="#c5a059"/>
+
+  <!-- LEVEL 1: Two Decision Diamonds -->
+  <g fill="#132820" stroke="#c5a059" stroke-width="2.2" stroke-linejoin="round">
+    <polygon points="118,134 132,148 118,162 104,148"/>
+    <polygon points="202,134 216,148 202,162 188,148"/>
+  </g>
+  <g fill="#f6f2e9">
+    <circle cx="118" cy="148" r="2.3"/>
+    <circle cx="202" cy="148" r="2.3"/>
+  </g>
+
+  <!-- LEVEL 2: Four Internal Nodes -->
+  <g fill="#132820" stroke="#c5a059" stroke-width="2">
+    <circle cx="96" cy="186" r="7.5"/>
+    <circle cx="140" cy="186" r="7.5"/>
+    <circle cx="180" cy="186" r="7.5"/>
+    <circle cx="224" cy="186" r="7.5"/>
+  </g>
+  <g fill="#c5a059">
+    <circle cx="96" cy="186" r="2.1"/>
+    <circle cx="140" cy="186" r="2.1"/>
+    <circle cx="180" cy="186" r="2.1"/>
+    <circle cx="224" cy="186" r="2.1"/>
+  </g>
+
+  <!-- LEVEL 3: Five Luminous Leaf Nodes -->
+  <g fill="#132820" stroke="#f6f2e9" stroke-width="2.5">
+    <circle cx="100" cy="218" r="9.5"/>
+    <circle cx="128" cy="233" r="9.5"/>
+    <circle cx="160" cy="244" r="10.5"/>
+    <circle cx="192" cy="233" r="9.5"/>
+    <circle cx="220" cy="218" r="9.5"/>
+  </g>
+</svg>

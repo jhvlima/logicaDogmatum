@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" fill="none">
+  <rect width="320" height="320" fill="#132820"/>
+
+  <!-- Double Regular Octagon (Baptismal / 8th Day Seal) -->
+  <polygon points="105,27 215,27 293,105 293,215 215,293 105,293 27,215 27,105"
+           stroke="#c5a059" stroke-width="2.6" stroke-linejoin="round"/>
+  <polygon points="111,40 209,40 280,111 280,209 209,280 111,280 40,209 40,111"
+           stroke="#f6f2e9" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="119,58 201,58 262,119 262,201 201,262 119,262 58,201 58,119"
+           stroke="#c5a059" stroke-width="0.9" stroke-dasharray="5 5" opacity="0.55"/>
+
+  <!-- Eight Vertex Dots -->
+  <g fill="#c5a059">
+    <circle cx="105" cy="27" r="2.6"/>
+    <circle cx="215" cy="27" r="2.6"/>
+    <circle cx="293" cy="105" r="2.6"/>
+    <circle cx="293" cy="215" r="2.6"/>
+    <circle cx="215" cy="293" r="2.6"/>
+    <circle cx="105" cy="293" r="2.6"/>
+    <circle cx="27" cy="215" r="2.6"/>
+    <circle cx="27" cy="105" r="2.6"/>
+  </g>
+
+  <!-- Tree Branches (4 Layers inside the Octagon) -->
+  <g stroke="#c5a059" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="160" y1="104" x2="160" y2="117"/>
+    <line x1="160" y1="117" x2="116" y2="138"/>
+    <line x1="160" y1="117" x2="204" y2="138"/>
+    <line x1="116" y1="160" x2="88" y2="180"/>
+    <line x1="116" y1="160" x2="138" y2="180"/>
+    <line x1="204" y1="160" x2="182" y2="180"/>
+    <line x1="204" y1="160" x2="232" y2="180"/>
+    <!-- L2 -> L3 Six Luminous Leaves -->
+    <line x1="88" y1="194" x2="80" y2="212"/>
+    <line x1="88" y1="194" x2="110" y2="226"/>
+    <line x1="138" y1="194" x2="142" y2="230"/>
+    <line x1="182" y1="194" x2="178" y2="230"/>
+    <line x1="232" y1="194" x2="210" y2="226"/>
+    <line x1="232" y1="194" x2="240" y2="212"/>
+  </g>
+
+  <!-- Faint Facet Base Connectors -->
+  <g stroke="#f6f2e9" stroke-width="0.9" opacity="0.4">
+    <line x1="90" y1="224" x2="100" y2="230"/>
+    <line x1="122" y1="238" x2="130" y2="238"/>
+    <line x1="154" y1="238" x2="166" y2="238"/>
+    <line x1="190" y1="238" x2="198" y2="238"/>
+    <line x1="220" y1="230" x2="230" y2="224"/>
+  </g>
+
+  <!-- LEVEL 0: Root Cross (Luminous Ivory Outline) -->
+  <path d="M155.5 54 H164.5 V68 H179 V77 H164.5 V104 H155.5 V77 H141 V68 H155.5 Z"
+        fill="#132820" stroke="#f6f2e9" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- Split Pivot -->
+  <circle cx="160" cy="117" r="2.6" fill="#c5a059"/>
+
+  <!-- LEVEL 1: Two Decision Diamonds -->
+  <g fill="#132820" stroke="#c5a059" stroke-width="2.2" stroke-linejoin="round">
+    <polygon points="116,132 130,146 116,160 102,146"/>
+    <polygon points="204,132 218,146 204,160 190,146"/>
+  </g>
+  <g fill="#f6f2e9">
+    <circle cx="116" cy="146" r="2.4"/>
+    <circle cx="204" cy="146" r="2.4"/>
+  </g>
+
+  <!-- LEVEL 2: Four Internal Nodes -->
+  <g fill="#132820" stroke="#c5a059" stroke-width="2">
+    <circle cx="88" cy="186" r="7.5"/>
+    <circle cx="138" cy="186" r="7.5"/>
+    <circle cx="182" cy="186" r="7.5"/>
+    <circle cx="232" cy="186" r="7.5"/>
+  </g>
+  <g fill="#c5a059">
+    <circle cx="88" cy="186" r="2.2"/>
+    <circle cx="138" cy="186" r="2.2"/>
+    <circle cx="182" cy="186" r="2.2"/>
+    <circle cx="232" cy="186" r="2.2"/>
+  </g>
+
+  <!-- LEVEL 3: Six Luminous Leaf Nodes -->
+  <g fill="#132820" stroke="#f6f2e9" stroke-width="2.5">
+    <circle cx="80" cy="220" r="9.5"/>
+    <circle cx="110" cy="236" r="9.5"/>
+    <circle cx="142" cy="238" r="9.5"/>
+    <circle cx="178" cy="238" r="9.5"/>
+    <circle cx="210" cy="236" r="9.5"/>
+    <circle cx="240" cy="220" r="9.5"/>
+  </g>
+</svg>

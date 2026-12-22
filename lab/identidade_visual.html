@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Identidade Visual, Logos &amp; Ícones — Fides et Ratio Computatrum</title>
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#f6f2e9',
+                        'paper-alt': '#ece5d5',
+                        sheet: '#fbf9f4',
+                        ink: '#17201c',
+                        'ink-muted': '#45524c',
+                        abbey: '#1e3a2f',
+                        'abbey-dark': '#132820',
+                        rubric: '#8f3a2b',
+                        gold: '#c5a059',
+                        rule: '#cfc5b0',
+                        studio: '#131e19',
+                        'studio-rule': '#2a3d34',
+                        'studio-ink': '#f0ece1',
+                        'studio-muted': '#b8c4bc',
+                    },
+                    fontFamily: {
+                        display: ['"Cormorant Garamond"', 'Georgia', '"Times New Roman"', 'serif'],
+                        reading: ['Newsreader', 'Georgia', '"Times New Roman"', 'serif'],
+                        ui: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['"IBM Plex Mono"', 'ui-monospace', '"Cascadia Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --paper: #f6f2e9;
+            --paper-alt: #ece5d5;
+            --sheet: #fbf9f4;
+            --ink: #17201c;
+            --ink-muted: #45524c;
+            --abbey: #1e3a2f;
+            --abbey-dark: #132820;
+            --rubric: #8f3a2b;
+            --gold: #c5a059;
+            --rule: #cfc5b0;
+            --studio: #131e19;
+            --studio-rule: #2a3d34;
+            --studio-ink: #f0ece1;
+            --studio-muted: #b8c4bc;
+
+            /* Live logo preview theme variables */
+            --logo-bg: #fbf9f4;
+            --logo-fg: #1e3a2f;
+            --logo-accent: #8f3a2b;
+            --logo-border: #cfc5b0;
+            --logo-caption: #45524c;
+
+            /* Live icon gallery variables */
+            --icon-bg: #fbf9f4;
+            --icon-fg: #1e3a2f;
+            --icon-border: #cfc5b0;
+            --icon-label: #17201c;
+            --icon-muted: #45524c;
+            --icon-size: 24px;
+        }
+
+        [data-logo-theme="dark"] {
+            --logo-bg: #132820;
+            --logo-fg: #f6f2e9;
+            --logo-accent: #c5a059;
+            --logo-border: #2a3d34;
+            --logo-caption: #b8c4bc;
+        }
+
+        [data-logo-theme="rubric"] {
+            --logo-bg: #8f3a2b;
+            --logo-fg: #fbf9f4;
+            --logo-accent: #f0d7a2;
+            --logo-border: #712b1f;
+            --logo-caption: #f3dfd9;
+        }
+
+        [data-icon-theme="rubric"] {
+            --icon-bg: #fbf9f4;
+            --icon-fg: #8f3a2b;
+            --icon-border: #cfc5b0;
+            --icon-label: #17201c;
+            --icon-muted: #45524c;
+        }
+
+        [data-icon-theme="ink"] {
+            --icon-bg: #fbf9f4;
+            --icon-fg: #17201c;
+            --icon-border: #cfc5b0;
+            --icon-label: #17201c;
+            --icon-muted: #45524c;
+        }
+
+        [data-icon-theme="dark"] {
+            --icon-bg: #131e19;
+            --icon-fg: #f0ece1;
+            --icon-border: #2a3d34;
+            --icon-label: #f0ece1;
+            --icon-muted: #b8c4bc;
+        }
+
+        html {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--paper);
+            color: var(--ink);
+        }
+
+        .folio-label {
+            font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .editorial-prose {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 1.08rem;
+            line-height: 1.68;
+        }
+
+        :where(a, button):focus-visible {
+            outline: 2px solid var(--rubric);
+            outline-offset: 2px;
+        }
+
+        .top-nav-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            color: var(--ink-muted);
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+
+        .top-nav-link:hover {
+            color: var(--ink);
+        }
+
+        .ctrl-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 1rem;
+            border: 1px solid var(--rule);
+            background-color: var(--sheet);
+            color: var(--ink);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .ctrl-btn:hover {
+            border-color: var(--abbey);
+        }
+
+        .ctrl-btn[aria-pressed="true"] {
+            background-color: var(--abbey);
+            border-color: var(--abbey);
+            color: var(--sheet);
+        }
+
+        .logo-surface {
+            background-color: var(--logo-bg);
+            color: var(--logo-fg);
+            border-color: var(--logo-border);
+        }
+
+        .logo-surface-caption {
+            color: var(--logo-caption);
+        }
+
+        .icon-tile {
+            background-color: var(--icon-bg);
+            border: 1px solid var(--icon-border);
+            color: var(--icon-fg);
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .icon-tile:hover {
+            border-color: var(--rubric);
+            transform: translateY(-1px);
+        }
+
+        .icon-tile-label {
+            color: var(--icon-label);
+        }
+
+        .icon-tile-muted {
+            color: var(--icon-muted);
+        }
+
+        .icon-glyph svg {
+            width: var(--icon-size);
+            height: var(--icon-size);
+            display: block;
+        }
+
+        .sacred-header-band {
+            background-color: var(--paper-alt);
+            background-image:
+                linear-gradient(rgba(236, 229, 213, 0.90), rgba(236, 229, 213, 0.93)),
+                url('../assets/sacred_pattern_bg.png');
+            background-repeat: repeat;
+            background-size: 360px 360px;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(1rem);
+            background-color: var(--studio);
+            color: var(--studio-ink);
+            border: 1px solid var(--studio-rule);
+            padding: 0.75rem 1.25rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 60;
+        }
+
+        #toast.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 bg-paper border-b border-rule">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-4">
+            <a href="../index.html" class="flex items-center gap-3 min-h-[44px] shrink-0">
+                <svg class="w-8 h-8 text-abbey" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 5v22M7 16h18" />
+                    <circle cx="16" cy="5" r="2.2" fill="#fbf9f4" stroke="#8f3a2b" stroke-width="1.5" />
+                    <circle cx="16" cy="27" r="2.2" fill="#fbf9f4" stroke="currentColor" stroke-width="1.5" />
+                    <circle cx="7" cy="16" r="2.2" fill="#fbf9f4" stroke="currentColor" stroke-width="1.5" />
+                    <circle cx="25" cy="16" r="2.2" fill="#fbf9f4" stroke="currentColor" stroke-width="1.5" />
+                    <circle cx="16" cy="16" r="2.5" fill="#8f3a2b" stroke="none" />
+                </svg>
+                <div class="leading-none">
+                    <span class="block font-display text-[1.3rem] font-semibold text-ink">Fides et Ratio</span>
+                    <span class="block folio-label text-rubric mt-0.5">Identidade Visual</span>
+                </div>
+            </a>
+
+            <nav aria-label="Seções do catálogo" class="hidden md:flex items-center gap-4 text-sm">
+                <a href="#variacoes-brasoes" class="top-nav-link text-rubric font-semibold">Variações 4×4</a>
+                <a href="#estudos-minimalistas" class="top-nav-link">Minimalistas</a>
+                <a href="#serie-medalhao" class="top-nav-link">Série Medalhão</a>
+                <a href="#raiz-cruz" class="top-nav-link">Raiz na Cruz</a>
+                <a href="#fusao" class="top-nav-link">Fusão Igreja + TI</a>
+                <a href="#atual" class="top-nav-link">Atual</a>
+                <a href="#logos-svg" class="top-nav-link">Logos SVG</a>
+                <a href="#icones-svg" class="top-nav-link">Ícones</a>
+            </nav>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="modelos_landing.html"
+                    class="hidden sm:inline-flex items-center min-h-[44px] px-4 border border-rule bg-sheet text-ink text-sm font-medium hover:border-abbey transition-colors">
+                    Galeria de Landings
+                </a>
+                <a href="../index.html"
+                    class="inline-flex items-center min-h-[44px] px-4 bg-abbey text-sheet text-sm font-semibold hover:bg-abbey-dark transition-colors">
+                    Voltar ao Site →
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+
+        <!-- Hero Intro -->
+        <section class="sacred-header-band border-b border-rule py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-5">
+                <p class="folio-label text-rubric inline-flex items-center gap-2">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 20" fill="none" stroke="currentColor"
+                        stroke-width="1.5" aria-hidden="true">
+                        <path d="M8 1.5v17M3 6.5h10" />
+                    </svg>
+                    <span>Catálogo Tipográfico &amp; Heráldico · Propostas</span>
+                </p>
+                <h1 class="font-display text-4xl sm:text-6xl font-semibold text-ink leading-[1.04] max-w-[20ch]">
+                    Logos, Brasões &amp; <em class="italic text-rubric font-medium">Ícones Litúrgicos</em>
+                </h1>
+                <p class="editorial-prose text-ink-muted max-w-[66ch]">
+                    Comparativo visual reunindo o brasão atual (<code class="font-mono text-[0.9em] text-ink">assets/favicon.png</code>),
+                    <strong>5 marcas vetoriais em SVG</strong> com versões simplificadas para <strong class="text-ink">16 px até 160 px</strong>,
+                    <strong>3 estudos ilustrados em alta resolução</strong> e uma família de <strong>12 ícones temáticos</strong> para as
+                    seções e categorias dos 44 dogmas.
+                </p>
+            </div>
+        </section>
+
+        <!-- NOVA SEÇÃO: 16 VARIAÇÕES DOS 4 BRASÕES HÍBRIDOS (ABADIA & OURO) -->
+        <section id="variacoes-brasoes" class="scroll-mt-20 py-14 sm:py-20 bg-paper-alt border-b border-rule">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+
+                <!-- Header -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-rule pb-8">
+                    <div class="space-y-3">
+                        <span class="folio-label text-rubric inline-flex items-center gap-2">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M8 1.5v17M3 6.5h10"/>
+                            </svg>
+                            <span>Abadia &amp; Ouro · 16 Variações (4 × 4)</span>
+                        </span>
+                        <h2 class="font-display text-4xl sm:text-5xl font-semibold text-ink leading-tight">
+                            Variações dos 4 Brasões Híbridos <em class="italic text-rubric font-medium">em Abadia &amp; Ouro</em>
+                        </h2>
+                        <p class="editorial-prose text-ink-muted max-w-[68ch]">
+                            Cada um dos 4 brasões ilustrados da seção <strong class="text-ink">Fusão Igreja + TI</strong> foi expandido em
+                            <strong>4 variações</strong> usando a paleta exata <strong class="text-ink">Abadia &amp; Ouro</strong>
+                            (<code class="font-mono text-[0.9em] text-ink">#132820</code>, <code class="font-mono text-[0.9em] text-ink">#c5a059</code> e <code class="font-mono text-[0.9em] text-ink">#f6f2e9</code>).
+                            São <strong>12 ilustrações em PNG 1024 px</strong> e <strong>4 versões vetoriais em SVG</strong>
+                            (<code class="font-mono text-[0.9em] text-ink">1A</code>, <code class="font-mono text-[0.9em] text-ink">4B</code>, <code class="font-mono text-[0.9em] text-ink">4C</code> e <code class="font-mono text-[0.9em] text-ink">4D</code>), todas prontas para exportação em 1024 px.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <span class="inline-flex items-center gap-2 px-3 py-2 border border-rule bg-sheet text-xs font-mono text-ink">
+                            <span class="w-3.5 h-3.5 inline-block border border-studio-rule" style="background:#132820;"></span>
+                            <span class="w-3.5 h-3.5 inline-block border border-rule" style="background:#c5a059;"></span>
+                            <span class="w-3.5 h-3.5 inline-block border border-rule" style="background:#f6f2e9;"></span>
+                            <span>Abadia &amp; Ouro</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 4 Series rendered by JS -->
+                <div id="hybrid-variations-container" class="space-y-14"></div>
+
+            </div>
+        </section>
+
+        <!-- NOVA SEÇÃO: ESTUDOS MINIMALISTAS — CRUZ, ASAS & GRAFO -->
+        <section id="estudos-minimalistas" class="scroll-mt-20 py-14 sm:py-20 bg-paper border-b border-rule" data-minimal-palette="paper-abbey">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+
+                <!-- Header -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-rule pb-8">
+                    <div class="space-y-3">
+                        <span class="folio-label text-rubric inline-flex items-center gap-2">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M8 1.5v17M3 6.5h10"/>
+                            </svg>
+                            <span>Estudos Básicos · Cruz · Asas · Grafo</span>
+                        </span>
+                        <h2 class="font-display text-4xl sm:text-5xl font-semibold text-ink leading-tight">
+                            Estudos Minimalistas: <em class="italic text-rubric font-medium">Formas Puras para Evoluir</em>
+                        </h2>
+                        <p class="editorial-prose text-ink-muted max-w-[64ch]">
+                            Nove rascunhos limpos e sem moldura — combinando apenas <strong class="text-ink">cruz</strong>,
+                            <strong class="text-ink">asas</strong> e <strong class="text-ink">grafo</strong> — para servir de base simples.
+                            Escolha um ou dois códigos (<code class="font-mono text-[0.9em] text-ink">M01</code>–<code class="font-mono text-[0.9em] text-ink">M09</code>)
+                            antes de detalharmos a versão final.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0" role="group" aria-label="Paleta dos estudos minimalistas">
+                        <span class="folio-label text-ink-muted mr-1">Paleta:</span>
+                        <button type="button" class="ctrl-btn" data-set-minimal-palette="paper-abbey" aria-pressed="true">Papel &amp; Abadia</button>
+                        <button type="button" class="ctrl-btn" data-set-minimal-palette="paper-rubric" aria-pressed="false">Papel &amp; Rubrica</button>
+                        <button type="button" class="ctrl-btn" data-set-minimal-palette="abbey-gold" aria-pressed="false">Abadia &amp; Ouro</button>
+                        <button type="button" class="ctrl-btn" data-set-minimal-palette="night-ivory" aria-pressed="false">Noite &amp; Marfim</button>
+                    </div>
+                </div>
+
+                <!-- 3 Groups rendered by JS -->
+                <div id="minimal-groups" class="space-y-12"></div>
+
+            </div>
+        </section>
+
+        <!-- NOVA SEÇÃO: SÉRIE MEDALHÃO — 5 MOLDURAS & ÁRVORE DE 4 CAMADAS -->
+        <section id="serie-medalhao" class="scroll-mt-20 py-14 sm:py-20 bg-paper-alt border-b border-rule" data-medallion-palette="abbey-gold">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+
+                <!-- Header -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-rule pb-8">
+                    <div class="space-y-3">
+                        <span class="folio-label text-rubric inline-flex items-center gap-2">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M8 1.5v17M3 6.5h10"/>
+                            </svg>
+                            <span>Inspiradas no Modelo Bônus · 4 Camadas &amp; Moldura Externa</span>
+                        </span>
+                        <h2 class="font-display text-4xl sm:text-5xl font-semibold text-ink leading-tight">
+                            Série Medalhão: <em class="italic text-rubric font-medium">Árvore da Cruz em 5 Molduras</em>
+                        </h2>
+                        <p class="editorial-prose text-ink-muted max-w-[64ch]">
+                            Cinco variações diretas do <strong class="text-ink">Medalhão da Chave-de-Abóbada</strong>,
+                            agora com estrutura explícita de árvore em <strong>4 camadas</strong> (Cruz-raiz → 2 losangos
+                            de decisão → 4 nós internos → 5 ou 6 nós-folha) envolvida por molduras clássicas distintas.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0" role="group" aria-label="Paleta da série medalhão">
+                        <span class="folio-label text-ink-muted mr-1">Paleta:</span>
+                        <button type="button" class="ctrl-btn" data-set-medallion-palette="abbey-gold" aria-pressed="true">Abadia &amp; Ouro</button>
+                        <button type="button" class="ctrl-btn" data-set-medallion-palette="parchment-rubric" aria-pressed="false">Pergaminho &amp; Rubrica</button>
+                        <button type="button" class="ctrl-btn" data-set-medallion-palette="night-ivory" aria-pressed="false">Noite &amp; Marfim</button>
+                    </div>
+                </div>
+
+                <!-- Anatomia & Simbologia Strip -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-rule bg-sheet divide-y sm:divide-y-0 sm:divide-x divide-rule">
+                    <div class="p-5 space-y-1.5">
+                        <span class="folio-label text-rubric">Camada 0 · Raiz</span>
+                        <h3 class="font-display text-xl font-semibold text-ink">Cruz em Luz (Marfim)</h3>
+                        <p class="text-xs text-ink-muted leading-relaxed">
+                            O <em>Logos</em> divino e a Cruz de Cristo iluminam e originam todo o raciocínio — princípio primeiro da verdade.
+                        </p>
+                    </div>
+                    <div class="p-5 space-y-1.5">
+                        <span class="folio-label text-rubric">Camadas 1 e 2 · Nós Internos</span>
+                        <h3 class="font-display text-xl font-semibold text-ink">Losangos &amp; Regras (Ouro)</h3>
+                        <p class="text-xs text-ink-muted leading-relaxed">
+                            Portões de discernimento lógico (<code>◇</code>) e premissas/pressupostos intermediários (<code>○</code>) da demonstração.
+                        </p>
+                    </div>
+                    <div class="p-5 space-y-1.5">
+                        <span class="folio-label text-rubric">Camada 3 · Nós-Folha</span>
+                        <h3 class="font-display text-xl font-semibold text-ink">Círculos em Luz</h3>
+                        <p class="text-xs text-ink-muted leading-relaxed">
+                            Repetem a mesma cor luminosa da Cruz para simbolizar que as conclusões válidas e fontes aprovadas refletem a luz da origem.
+                        </p>
+                    </div>
+                    <div class="p-5 space-y-1.5">
+                        <span class="folio-label text-rubric">Moldura Externa</span>
+                        <h3 class="font-display text-xl font-semibold text-ink">Unidade &amp; Custódia</h3>
+                        <p class="text-xs text-ink-muted leading-relaxed">
+                            Círculo, escudo, octógono ou mandorla: o Depósito da Fé e a Tradição da Igreja que guardam e enquadram a razão.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Reference bar to original bonus medallion -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 border border-rule bg-sheet p-5">
+                    <div class="flex items-center gap-4">
+                        <img src="../assets/propostas/raiz_cruz_selo.png"
+                            alt="Referência: Medalhão bônus original"
+                            class="w-16 h-16 object-cover border border-studio-rule shrink-0">
+                        <div class="space-y-0.5">
+                            <span class="folio-label text-ink-muted">Referência Original (Modelo Bônus)</span>
+                            <p class="font-display text-xl font-semibold text-ink">Medalhão da Chave-de-Abóbada</p>
+                            <p class="text-xs text-ink-muted">Base estética das 5 variações vetoriais abaixo (SVG limpo + exportação PNG 1024 px).</p>
+                        </div>
+                    </div>
+                    <a href="../assets/propostas/raiz_cruz_selo.png" target="_blank"
+                        class="inline-flex items-center min-h-[44px] px-4 border border-rule bg-paper text-sm font-medium text-ink hover:border-abbey shrink-0">
+                        Abrir referência PNG ↗
+                    </a>
+                </div>
+
+                <!-- 5 Framed Medallion Variations Grid -->
+                <div id="medallion-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+            </div>
+        </section>
+
+        <!-- NOVA SEÇÃO: A RAIZ DA LÓGICA É A CRUZ DE CRISTO -->
+        <section id="raiz-cruz" class="scroll-mt-20 py-14 sm:py-20 bg-paper border-b border-rule" data-root-logo-theme="paper">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-14">
+
+                <!-- Header -->
+                <div class="space-y-3 border-b border-rule pb-8">
+                    <span class="folio-label text-rubric inline-flex items-center gap-2">
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M8 1.5v17M3 6.5h10"/>
+                        </svg>
+                        <span>Série Especial · Arbor Crucis · Árvore de Decisão</span>
+                    </span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-semibold text-ink leading-tight">
+                        A Raiz da Lógica é a <em class="italic text-rubric font-medium">Cruz de Cristo</em>
+                    </h2>
+                    <p class="editorial-prose text-ink-muted max-w-[66ch]">
+                        Três estudos em que a <strong class="text-ink">Cruz latina ocupa o nó-raiz</strong> de uma
+                        árvore de decisão — descendendo em losangos de decisão (<code class="font-mono text-[0.9em] text-ink">◇</code>)
+                        até os fundamentos e conclusões (<code class="font-mono text-[0.9em] text-ink">○</code>). Cada
+                        exemplo possui arquivo vetorial SVG próprio (exportável em PNG 1024 px com um clique) e versão
+                        responsiva de <strong class="text-ink">16 px a 160 px</strong>.
+                    </p>
+                </div>
+
+                <!-- A. 3 Pranchas Vetoriais Principais -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+                    <!-- Exemplo 1 -->
+                    <article class="bg-sheet border border-rule flex flex-col">
+                        <div class="p-4 border-b border-rule bg-abbey-dark flex items-center justify-center">
+                            <img src="../assets/propostas/raiz_cruz_1_geometrica.svg"
+                                alt="Exemplo 1: Cruz-Raiz Geométrica com árvore de decisão"
+                                class="w-full aspect-square object-contain max-w-[300px]">
+                        </div>
+                        <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <span class="folio-label text-rubric">Exemplo 01 · Minimalismo Formal</span>
+                                <h3 class="font-display text-2xl font-semibold text-ink">Cruz-Raiz Geométrica</h3>
+                                <p class="text-sm text-ink-muted leading-relaxed">
+                                    Cruz radiante em marfim e ouro fosco no topo, abrindo-se em dois losangos de decisão
+                                    e quatro nós-folha alinhados. Leitura cirúrgica em qualquer escala.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-rule space-y-3">
+                                <div class="flex items-center justify-between gap-4">
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex flex-col items-center gap-1">
+                                            <img src="../assets/propostas/raiz_cruz_1_geometrica.svg" alt="48px" class="w-12 h-12 object-cover border border-studio-rule">
+                                            <span class="font-mono text-[11px] text-ink-muted">48 px</span>
+                                        </div>
+                                        <div class="flex flex-col items-center gap-1">
+                                            <img src="../assets/propostas/raiz_cruz_1_geometrica.svg" alt="24px" class="w-6 h-6 object-cover border border-studio-rule">
+                                            <span class="font-mono text-[11px] text-ink-muted">24 px</span>
+                                        </div>
+                                    </div>
+                                    <a href="../assets/propostas/raiz_cruz_1_geometrica.svg" target="_blank"
+                                        class="inline-flex items-center min-h-[44px] text-sm font-semibold text-abbey hover:text-rubric underline underline-offset-4">
+                                        Abrir SVG ↗
+                                    </a>
+                                </div>
+                                <button type="button" data-download-svg="../assets/propostas/raiz_cruz_1_geometrica.svg" data-download-name="raiz_cruz_1_geometrica.png"
+                                    class="ctrl-btn w-full">
+                                    Baixar PNG 1024 px
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Exemplo 2 -->
+                    <article class="bg-sheet border border-rule flex flex-col">
+                        <div class="p-4 border-b border-rule bg-paper flex items-center justify-center">
+                            <img src="../assets/propostas/raiz_cruz_2_escudo_exlibris.svg"
+                                alt="Exemplo 2: Escudo Escolástico Arbor Crucis em ex-libris"
+                                class="w-full aspect-square object-contain max-w-[300px]">
+                        </div>
+                        <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <span class="folio-label text-rubric">Exemplo 02 · Ex-Libris Escolástico</span>
+                                <h3 class="font-display text-2xl font-semibold text-ink">Escudo <em>Arbor Crucis</em></h3>
+                                <p class="text-sm text-ink-muted leading-relaxed">
+                                    Cruz em rubrica no alto de um escudo heráldico sobre pergaminho, inspirada na
+                                    tradição da <em>Arbor Porphyriana</em> unida à árvore binária de decisão.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-rule space-y-3">
+                                <div class="flex items-center justify-between gap-4">
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex flex-col items-center gap-1">
+                                            <img src="../assets/propostas/raiz_cruz_2_escudo_exlibris.svg" alt="48px" class="w-12 h-12 object-cover border border-rule">
+                                            <span class="font-mono text-[11px] text-ink-muted">48 px</span>
+                                        </div>
+                                        <div class="flex flex-col items-center gap-1">
+                                            <img src="../assets/propostas/raiz_cruz_2_escudo_exlibris.svg" alt="24px" class="w-6 h-6 object-cover border border-rule">
+                                            <span class="font-mono text-[11px] text-ink-muted">24 px</span>
+                                        </div>
+                                    </div>
+                                    <a href="../assets/propostas/raiz_cruz_2_escudo_exlibris.svg" target="_blank"
+                                        class="inline-flex items-center min-h-[44px] text-sm font-semibold text-abbey hover:text-rubric underline underline-offset-4">
+                                        Abrir SVG ↗
+                                    </a>
+                                </div>
+                                <button type="button" data-download-svg="../assets/propostas/raiz_cruz_2_escudo_exlibris.svg" data-download-name="raiz_cruz_2_escudo_exlibris.png"
+                                    class="ctrl-btn w-full">
+                                    Baixar PNG 1024 px
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Exemplo 3 -->
+                    <article class="bg-sheet border border-rule flex flex-col">
+                        <div class="p-4 border-b border-rule bg-abbey-dark flex items-center justify-center">
+                            <img src="../assets/propostas/raiz_cruz_3_catedral_decisao.svg"
+                                alt="Exemplo 3: Arco de Catedral e Árvore de Decisão com raiz na Cruz"
+                                class="w-full aspect-square object-contain max-w-[300px]">
+                        </div>
+                        <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <span class="folio-label text-rubric">Exemplo 03 · Vitral &amp; Catedral</span>
+                                <h3 class="font-display text-2xl font-semibold text-ink">Arco da Cruz-Raiz</h3>
+                                <p class="text-sm text-ink-muted leading-relaxed">
+                                    Arco ogival duplo coroado pela Cruz-chave-de-abóbada, cujo eixo desce em árvore de
+                                    decisão até quatro fundamentos apoiados no embasamento da basílica.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-rule space-y-3">
+                                <div class="flex items-center justify-between gap-4">
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex flex-col items-center gap-1">
+                                            <img src="../assets/propostas/raiz_cruz_3_catedral_decisao.svg" alt="48px" class="w-12 h-12 object-cover border border-studio-rule">
+                                            <span class="font-mono text-[11px] text-ink-muted">48 px</span>
+                                        </div>
+                                        <div class="flex flex-col items-center gap-1">
+                                            <img src="../assets/propostas/raiz_cruz_3_catedral_decisao.svg" alt="24px" class="w-6 h-6 object-cover border border-studio-rule">
+                                            <span class="font-mono text-[11px] text-ink-muted">24 px</span>
+                                        </div>
+                                    </div>
+                                    <a href="../assets/propostas/raiz_cruz_3_catedral_decisao.svg" target="_blank"
+                                        class="inline-flex items-center min-h-[44px] text-sm font-semibold text-abbey hover:text-rubric underline underline-offset-4">
+                                        Abrir SVG ↗
+                                    </a>
+                                </div>
+                                <button type="button" data-download-svg="../assets/propostas/raiz_cruz_3_catedral_decisao.svg" data-download-name="raiz_cruz_3_catedral_decisao.png"
+                                    class="ctrl-btn w-full">
+                                    Baixar PNG 1024 px
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- B. Estudo Ilustrado Bônus (PNG gerado) -->
+                <article class="bg-sheet border border-rule grid grid-cols-1 md:grid-cols-12 overflow-hidden">
+                    <div class="md:col-span-5 bg-abbey-dark p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-rule">
+                        <img src="../assets/propostas/raiz_cruz_selo.png"
+                            alt="Selo circular ilustrado da Cruz-Raiz e árvore de decisão"
+                            class="w-full max-w-[300px] aspect-square object-contain">
+                    </div>
+                    <div class="md:col-span-7 p-6 sm:p-9 flex flex-col justify-between gap-6">
+                        <div class="space-y-3">
+                            <span class="folio-label text-rubric">Estudo Ilustrado Bônus · Selo Circular</span>
+                            <h3 class="font-display text-3xl font-semibold text-ink">Medalhão da Chave-de-Abóbada</h3>
+                            <p class="text-sm text-ink-muted leading-relaxed max-w-[56ch]">
+                                Gerado em alta resolução com estética de medalhão litúrgico: anel duplo em ouro fosco,
+                                Cruz latina branca como raiz no alto, dois portões de decisão em losango e quatro nós
+                                alinhados ao arco inferior.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-rule flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex items-center gap-5">
+                                <div class="flex flex-col items-center gap-1">
+                                    <img src="../assets/propostas/raiz_cruz_selo.png" alt="48px" class="w-12 h-12 object-cover border border-studio-rule">
+                                    <span class="font-mono text-[11px] text-ink-muted">48 px</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <img src="../assets/propostas/raiz_cruz_selo.png" alt="24px" class="w-6 h-6 object-cover border border-studio-rule">
+                                    <span class="font-mono text-[11px] text-ink-muted">24 px</span>
+                                </div>
+                            </div>
+                            <a href="../assets/propostas/raiz_cruz_selo.png" target="_blank"
+                                class="inline-flex items-center min-h-[44px] px-5 bg-abbey text-sheet text-sm font-semibold hover:bg-abbey-dark transition-colors">
+                                Abrir PNG ↗
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- C. Versões Responsivas em SVG (16px – 160px) -->
+                <div class="space-y-7 pt-4 border-t border-rule">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+                        <div class="space-y-1.5">
+                            <span class="folio-label text-rubric">C · Versões Responsivas (RC1–RC3)</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Teste em 16 px, 32 px, 64 px e 160 px</h3>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Tema dos logos Raiz na Cruz">
+                            <span class="folio-label text-ink-muted mr-1">Tema:</span>
+                            <button type="button" class="ctrl-btn" data-set-root-logo-theme="paper" aria-pressed="true">Papel</button>
+                            <button type="button" class="ctrl-btn" data-set-root-logo-theme="dark" aria-pressed="false">Abadia Escuro</button>
+                            <button type="button" class="ctrl-btn" data-set-root-logo-theme="rubric" aria-pressed="false">Rubrica</button>
+                        </div>
+                    </div>
+
+                    <div id="root-logo-grid" class="space-y-7"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- NOVA SEÇÃO: FUSÃO IGREJA & COMPUTAÇÃO -->
+        <section id="fusao" class="scroll-mt-20 py-14 sm:py-20 bg-paper-alt border-b border-rule" data-fusion-logo-theme="paper" data-fusion-icon-theme="abbey">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-16">
+
+                <!-- Header -->
+                <div class="space-y-3 border-b border-rule pb-8">
+                    <span class="folio-label text-rubric inline-flex items-center gap-2">
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="7.5" cy="16.5" r="2.8"/><path d="M9.6 14.4 18.5 5.5m-2.5 0 2.5 2.5m-4.2 1.8 2 2"/>
+                            <circle cx="16.5" cy="16.5" r="2.8"/><path d="M14.4 14.4 5.5 5.5m2.5 0L5.5 8m4.2 1.8-2 2"/>
+                        </svg>
+                        <span>Nova Rodada · Igreja &amp; Magistério + Grafo Epistêmico + Árvore de Prova</span>
+                    </span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-semibold text-ink leading-tight">
+                        Fusão <em class="italic text-rubric font-medium">Igreja &amp; Computação</em>
+                    </h2>
+                    <p class="editorial-prose text-ink-muted max-w-[66ch]">
+                        Seleção criada especialmente a partir dos três símbolos que você escolheu: as
+                        <strong class="text-ink">Chaves de São Pedro / arco da Igreja</strong>, o
+                        <strong class="text-ink">grafo epistêmico</strong> e a
+                        <strong class="text-ink">árvore de prova em Prolog</strong> — unidos em 4 brasões ilustrados,
+                        6 logos vetoriais responsivos e 8 ícones híbridos.
+                    </p>
+                </div>
+
+                <!-- A. 4 Estudos de Brasão Híbrido (PNG) -->
+                <div class="space-y-7">
+                    <div class="space-y-1.5">
+                        <span class="folio-label text-rubric">A · 4 Brasões Híbridos Ilustrados (Alta Resolução)</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Chaves, Catedral, Rede Epistêmica &amp; Árvore Prolog</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                        <!-- Chaves + Grafo -->
+                        <article class="bg-sheet border border-rule flex flex-col">
+                            <div class="p-6 border-b border-rule bg-abbey-dark flex items-center justify-center">
+                                <img src="../assets/propostas/fusao_chaves_grafo.png"
+                                    alt="Brasão híbrido: Chaves de São Pedro fundidas em grafo epistêmico"
+                                    class="w-full aspect-square object-contain max-w-[340px]">
+                            </div>
+                            <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                                <div class="space-y-2">
+                                    <span class="folio-label text-rubric">Fusão A · Chaves + Grafo</span>
+                                    <h4 class="font-display text-2xl font-semibold text-ink">Chaves Epistêmicas de São Pedro</h4>
+                                    <p class="text-sm text-ink-muted leading-relaxed">
+                                        As duas chaves cruzadas do Magistério se transformam em arestas e nós de um
+                                        grafo lógico, coroadas por uma pequena cruz latina.
+                                    </p>
+                                </div>
+                                <div class="pt-4 border-t border-rule flex items-center justify-between gap-4">
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex flex-col items-center gap-1">
+                                            <img src="../assets/propostas/fusao_chaves_grafo.png" alt="48px" class="w-12 h-12 object-cover border border-studio-rule">
+                                            <span class="font-mono text-[11px] text-ink-muted">48 px</span>
+                                        </div>
+                                        <div class="flex flex-col items-center gap-1">
+                                            <img src="../assets/propostas/fusao_chaves_grafo.png" alt="24px" class="w-6 h-6 object-cover border border-studio-rule">
+                                            <span class="font-mono text-[11px] text-ink-muted">24 px</span>
+                                        </div>
+                                    </div>
+                                    <a href="../assets/propostas/fusao_chaves_grafo.png" target="_blank"
+                                        class="inline-flex items-center min-h-[44px] text-sm font-semibold text-abbey hover:text-rubric underline underline-offset-4">
+                                        Abrir PNG ↗
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Árvore sob Catedral -->
+                        <article class="bg-sheet border border-rule flex flex-col">
+                            <div class="p-6 border-b border-rule bg-abbey-dark flex items-center justify-center">
+                                <img src="../assets/propostas/fusao_arvore_catedral.png"
+                                    alt="Brasão híbrido: arco de catedral envolvendo árvore de prova Prolog"
+                                    class="w-full aspect-square object-contain max-w-[340px]">
+                            </div>
+                            <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                                <div class="space-y-2">
+                                    <span class="folio-label text-rubric">Fusão B · Igreja + Árvore de Prova</span>
+                                    <h4 class="font-display text-2xl font-semibold text-ink">Catedral da Derivação Lógica</h4>
+                                    <p class="text-sm text-ink-muted leading-relaxed">
+                                        O arco ogival de uma basílica, coroado pela cruz, abriga uma árvore simétrica
+                                        de prova em três níveis — do dogma-raiz até suas fontes e pressupostos.
+                                    </p>
+                                </div>
+                                <div class="pt-4 border-t border-rule flex items-center justify-between gap-4">
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex flex-col items-center gap-1">
+                                            <img src="../assets/propostas/fusao_arvore_catedral.png" alt="48px" class="w-12 h-12 object-cover border border-studio-rule">
+                                            <span class="font-mono text-[11px] text-ink-muted">48 px</span>
+                                        </div>
+                                        <div class="flex flex-col items-center gap-1">
+                                            <img src="../assets/propostas/fusao_arvore_catedral.png" alt="24px" class="w-6 h-6 object-cover border border-studio-rule">
+                                            <span class="font-mono text-[11px] text-ink-muted">24 px</span>
+                                        </div>
+                                    </div>
+                                    <a href="../assets/propostas/fusao_arvore_catedral.png" target="_blank"
+                                        class="inline-flex items-center min-h-[44px] text-sm font-semibold text-abbey hover:text-rubric underline underline-offset-4">
+                                        Abrir PNG ↗
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Ex-Libris Chaves + Árvore -->
+                        <article class="bg-sheet border border-rule flex flex-col">
+                            <div class="p-6 border-b border-rule bg-paper flex items-center justify-center">
+                                <img src="../assets/propostas/fusao_chaves_arvore_exlibris.png"
+                                    alt="Selo Ex-Libris: Chaves de São Pedro e árvore de prova em gravura"
+                                    class="w-full aspect-square object-contain max-w-[340px]">
+                            </div>
+                            <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                                <div class="space-y-2">
+                                    <span class="folio-label text-rubric">Fusão C · Gravura Editorial</span>
+                                    <h4 class="font-display text-2xl font-semibold text-ink">Ex-Libris das Chaves &amp; Árvore</h4>
+                                    <p class="text-sm text-ink-muted leading-relaxed">
+                                        Versão clara sobre pergaminho (`#f6f2e9`): selo octogonal em verde-abadia com
+                                        chaves cruzadas emoldurando uma árvore de prova com nós em rubrica.
+                                    </p>
+                                </div>
+                                <div class="pt-4 border-t border-rule flex items-center justify-between gap-4">
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex flex-col items-center gap-1">
+                                            <img src="../assets/propostas/fusao_chaves_arvore_exlibris.png" alt="48px" class="w-12 h-12 object-cover border border-rule">
+                                            <span class="font-mono text-[11px] text-ink-muted">48 px</span>
+                                        </div>
+                                        <div class="flex flex-col items-center gap-1">
+                                            <img src="../assets/propostas/fusao_chaves_arvore_exlibris.png" alt="24px" class="w-6 h-6 object-cover border border-rule">
+                                            <span class="font-mono text-[11px] text-ink-muted">24 px</span>
+                                        </div>
+                                    </div>
+                                    <a href="../assets/propostas/fusao_chaves_arvore_exlibris.png" target="_blank"
+                                        class="inline-flex items-center min-h-[44px] text-sm font-semibold text-abbey hover:text-rubric underline underline-offset-4">
+                                        Abrir PNG ↗
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Astrolábio / Rede do Magistério -->
+                        <article class="bg-sheet border border-rule flex flex-col">
+                            <div class="p-6 border-b border-rule bg-abbey-dark flex items-center justify-center">
+                                <img src="../assets/propostas/fusao_magisterio_rede.png"
+                                    alt="Selo astrolábio do Magistério com rede epistêmica e chaves cruzadas"
+                                    class="w-full aspect-square object-contain max-w-[340px]">
+                            </div>
+                            <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                                <div class="space-y-2">
+                                    <span class="folio-label text-rubric">Fusão D · Selo Escolástico</span>
+                                    <h4 class="font-display text-2xl font-semibold text-ink">Astrolábio do Magistério em Rede</h4>
+                                    <p class="text-sm text-ink-muted leading-relaxed">
+                                        Selo circular duplo que une os anéis da tradição conciliar a uma malha de nós
+                                        cujas diagonais desenham sutilmente as Chaves e a Cruz central.
+                                    </p>
+                                </div>
+                                <div class="pt-4 border-t border-rule flex items-center justify-between gap-4">
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex flex-col items-center gap-1">
+                                            <img src="../assets/propostas/fusao_magisterio_rede.png" alt="48px" class="w-12 h-12 object-cover border border-studio-rule">
+                                            <span class="font-mono text-[11px] text-ink-muted">48 px</span>
+                                        </div>
+                                        <div class="flex flex-col items-center gap-1">
+                                            <img src="../assets/propostas/fusao_magisterio_rede.png" alt="24px" class="w-6 h-6 object-cover border border-studio-rule">
+                                            <span class="font-mono text-[11px] text-ink-muted">24 px</span>
+                                        </div>
+                                    </div>
+                                    <a href="../assets/propostas/fusao_magisterio_rede.png" target="_blank"
+                                        class="inline-flex items-center min-h-[44px] text-sm font-semibold text-abbey hover:text-rubric underline underline-offset-4">
+                                        Abrir PNG ↗
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- B. 6 Logos SVG Responsivos (F1–F6) -->
+                <div class="space-y-7 pt-4 border-t border-rule">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+                        <div class="space-y-1.5">
+                            <span class="folio-label text-rubric">B · 6 Logos em SVG Vetorial Responsivo (F1–F6)</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Combinações Escaláveis de 16 px a 160 px</h3>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Tema dos logos de fusão">
+                            <span class="folio-label text-ink-muted mr-1">Tema:</span>
+                            <button type="button" class="ctrl-btn" data-set-fusion-logo-theme="paper" aria-pressed="true">Papel</button>
+                            <button type="button" class="ctrl-btn" data-set-fusion-logo-theme="dark" aria-pressed="false">Abadia Escuro</button>
+                            <button type="button" class="ctrl-btn" data-set-fusion-logo-theme="rubric" aria-pressed="false">Rubrica</button>
+                        </div>
+                    </div>
+
+                    <div id="fusion-logo-grid" class="space-y-7"></div>
+                </div>
+
+                <!-- C. 8 Novos Ícones Híbridos -->
+                <div class="space-y-7 pt-4 border-t border-rule">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+                        <div class="space-y-1.5">
+                            <span class="folio-label text-rubric">C · 8 Novos Ícones Híbridos · Traço 1.5px</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Ícones que Misturam Igreja &amp; Lógica</h3>
+                            <p class="text-sm text-ink-muted max-w-[58ch]">
+                                Clique em qualquer ícone para copiar o código SVG limpo. Usa o mesmo controle de tamanho
+                                (`16–48 px`) da família principal abaixo ou aqui mesmo.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Cor dos ícones de fusão">
+                            <span class="folio-label text-ink-muted mr-1">Cor:</span>
+                            <button type="button" class="ctrl-btn px-3" data-set-fusion-icon-theme="abbey" aria-pressed="true">Abadia</button>
+                            <button type="button" class="ctrl-btn px-3" data-set-fusion-icon-theme="rubric" aria-pressed="false">Rubrica</button>
+                            <button type="button" class="ctrl-btn px-3" data-set-fusion-icon-theme="ink" aria-pressed="false">Tinta</button>
+                            <button type="button" class="ctrl-btn px-3" data-set-fusion-icon-theme="dark" aria-pressed="false">Escuro</button>
+                        </div>
+                    </div>
+
+                    <div id="fusion-icon-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 1. REFERÊNCIA ATUAL -->
+        <section id="atual" class="scroll-mt-20 py-14 sm:py-20 border-b border-rule">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="folio-label text-rubric">00 · Linha de Base</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink">Brasão Atual em Diferentes Tamanhos</h2>
+                    </div>
+                    <p class="text-sm text-ink-muted max-w-[52ch]">
+                        Em 160 px a riqueza de detalhes do Chi-Rho dourado com trilhas de circuito funciona muito bem;
+                        em 16–32 px, as 18 trilhas finas começam a se fundir.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 border border-rule">
+                    <!-- Light surface test -->
+                    <div class="bg-sheet p-7 sm:p-9 border-b lg:border-b-0 lg:border-r border-rule space-y-6">
+                        <div class="flex items-center justify-between border-b border-rule pb-3">
+                            <span class="folio-label text-ink-muted">Fundo Claro · Papel</span>
+                            <span class="font-mono text-xs text-ink-muted">assets/favicon.png</span>
+                        </div>
+                        <div class="flex flex-wrap items-end justify-between gap-6">
+                            <figure class="flex flex-col items-center gap-2">
+                                <img src="../assets/favicon.png" alt="Brasão atual em 16px" width="16" height="16"
+                                    class="w-4 h-4 object-cover">
+                                <figcaption class="font-mono text-xs text-ink-muted">16 px</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <img src="../assets/favicon.png" alt="Brasão atual em 32px" width="32" height="32"
+                                    class="w-8 h-8 object-cover">
+                                <figcaption class="font-mono text-xs text-ink-muted">32 px</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <img src="../assets/favicon.png" alt="Brasão atual em 64px" width="64" height="64"
+                                    class="w-16 h-16 object-cover">
+                                <figcaption class="font-mono text-xs text-ink-muted">64 px</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <img src="../assets/favicon.png" alt="Brasão atual em 160px" width="160" height="160"
+                                    class="w-40 h-40 object-cover border border-rule">
+                                <figcaption class="font-mono text-xs text-ink-muted">160 px</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <!-- Dark surface test -->
+                    <div class="bg-studio p-7 sm:p-9 space-y-6">
+                        <div class="flex items-center justify-between border-b border-studio-rule pb-3">
+                            <span class="folio-label text-studio-muted">Fundo Escuro · Estúdio</span>
+                            <span class="font-mono text-xs text-studio-muted">Aba / Modo Noturno</span>
+                        </div>
+                        <div class="flex flex-wrap items-end justify-between gap-6">
+                            <figure class="flex flex-col items-center gap-2">
+                                <img src="../assets/favicon.png" alt="Brasão atual em 16px no escuro" width="16" height="16"
+                                    class="w-4 h-4 object-cover">
+                                <figcaption class="font-mono text-xs text-studio-muted">16 px</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <img src="../assets/favicon.png" alt="Brasão atual em 32px no escuro" width="32" height="32"
+                                    class="w-8 h-8 object-cover">
+                                <figcaption class="font-mono text-xs text-studio-muted">32 px</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <img src="../assets/favicon.png" alt="Brasão atual em 64px no escuro" width="64" height="64"
+                                    class="w-16 h-16 object-cover">
+                                <figcaption class="font-mono text-xs text-studio-muted">64 px</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-2">
+                                <img src="../assets/favicon.png" alt="Brasão atual em 160px no escuro" width="160" height="160"
+                                    class="w-40 h-40 object-cover border border-studio-rule">
+                                <figcaption class="font-mono text-xs text-studio-muted">160 px</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 5 PROPOSTAS DE LOGO EM SVG VETORIAL -->
+        <section id="logos-svg" class="scroll-mt-20 py-14 sm:py-20 border-b border-rule" data-logo-theme="paper">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                    <div class="space-y-2">
+                        <span class="folio-label text-rubric">01 · Vetor Puro &amp; Escalável</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink">5 Propostas de Logo em SVG Responsivo</h2>
+                        <p class="text-sm text-ink-muted max-w-[60ch]">
+                            Cada marca possui uma versão <strong class="text-ink">micro (16 px)</strong> simplificada para
+                            aba de navegador e uma versão <strong class="text-ink">completa (32–160 px)</strong> para
+                            cabeçalho, dossiês e capa.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Tema das prévias de logo">
+                        <span class="folio-label text-ink-muted mr-1">Tema:</span>
+                        <button type="button" class="ctrl-btn" data-set-logo-theme="paper" aria-pressed="true">Papel</button>
+                        <button type="button" class="ctrl-btn" data-set-logo-theme="dark" aria-pressed="false">Abadia Escuro</button>
+                        <button type="button" class="ctrl-btn" data-set-logo-theme="rubric" aria-pressed="false">Rubrica</button>
+                    </div>
+                </div>
+
+                <div id="logo-grid" class="space-y-8"></div>
+            </div>
+        </section>
+
+        <!-- 3. 3 BRASÕES ILUSTRADOS EM ALTA RESOLUÇÃO -->
+        <section id="brasoes-ia" class="scroll-mt-20 py-14 sm:py-20 bg-paper-alt border-b border-rule">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
+                <div class="space-y-2">
+                    <span class="folio-label text-rubric">02 · Pranchas de Alta Resolução</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink">3 Estudos de Brasão Ilustrado</h2>
+                    <p class="text-sm text-ink-muted max-w-[64ch]">
+                        Estudos gerados para uso em <strong class="text-ink">capa do GitHub, Open Graph, selo de rodapé
+                            e página de apresentação</strong>, com verificação imediata de redução em 48 px e 24 px.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+                    <!-- Ex-Libris -->
+                    <article class="bg-sheet border border-rule flex flex-col">
+                        <div class="p-4 border-b border-rule bg-paper flex items-center justify-center">
+                            <img src="../assets/propostas/logo_ex_libris.png"
+                                alt="Estudo ilustrado de selo Ex-Libris monástico católico"
+                                class="w-full aspect-square object-contain max-w-[320px]">
+                        </div>
+                        <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <span class="folio-label text-rubric">Estudo A · Gravura</span>
+                                <h3 class="font-display text-2xl font-semibold text-ink">Selo Ex-Libris Monástico</h3>
+                                <p class="text-sm text-ink-muted leading-relaxed">
+                                    Estética de livro impresso clássico sobre pergaminho (`#f6f2e9`), em tinta verde-abadia
+                                    e detalhes rubrica. Ideal para selo editorial e cabeçalhos claros.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-rule flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="flex flex-col items-center gap-1">
+                                        <img src="../assets/propostas/logo_ex_libris.png" alt="48px" class="w-12 h-12 object-cover border border-rule">
+                                        <span class="font-mono text-[11px] text-ink-muted">48 px</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-1">
+                                        <img src="../assets/propostas/logo_ex_libris.png" alt="24px" class="w-6 h-6 object-cover border border-rule">
+                                        <span class="font-mono text-[11px] text-ink-muted">24 px</span>
+                                    </div>
+                                </div>
+                                <a href="../assets/propostas/logo_ex_libris.png" target="_blank"
+                                    class="inline-flex items-center min-h-[44px] text-sm font-semibold text-abbey hover:text-rubric underline underline-offset-4">
+                                    Abrir PNG ↗
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Rosácea -->
+                    <article class="bg-sheet border border-rule flex flex-col">
+                        <div class="p-4 border-b border-rule bg-abbey-dark flex items-center justify-center">
+                            <img src="../assets/propostas/logo_rosacea_grafo.png"
+                                alt="Estudo ilustrado de rosácea gótica com rede de grafo"
+                                class="w-full aspect-square object-contain max-w-[320px]">
+                        </div>
+                        <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <span class="folio-label text-rubric">Estudo B · Catedral</span>
+                                <h3 class="font-display text-2xl font-semibold text-ink">Rosácea Gótica &amp; Grafo</h3>
+                                <p class="text-sm text-ink-muted leading-relaxed">
+                                    Dialoga diretamente com o banner da catedral em <code class="font-mono text-xs text-ink">landing.html</code>:
+                                    traçaria radial de vitral em ouro fosco sobre verde-abadia profundo.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-rule flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="flex flex-col items-center gap-1">
+                                        <img src="../assets/propostas/logo_rosacea_grafo.png" alt="48px" class="w-12 h-12 object-cover border border-studio-rule">
+                                        <span class="font-mono text-[11px] text-ink-muted">48 px</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-1">
+                                        <img src="../assets/propostas/logo_rosacea_grafo.png" alt="24px" class="w-6 h-6 object-cover border border-studio-rule">
+                                        <span class="font-mono text-[11px] text-ink-muted">24 px</span>
+                                    </div>
+                                </div>
+                                <a href="../assets/propostas/logo_rosacea_grafo.png" target="_blank"
+                                    class="inline-flex items-center min-h-[44px] text-sm font-semibold text-abbey hover:text-rubric underline underline-offset-4">
+                                    Abrir PNG ↗
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Scutum Fidei -->
+                    <article class="bg-sheet border border-rule flex flex-col">
+                        <div class="p-4 border-b border-rule bg-abbey-dark flex items-center justify-center">
+                            <img src="../assets/propostas/logo_scutum_fidei.png"
+                                alt="Estudo ilustrado do Scutum Fidei (Escudo da Trindade)"
+                                class="w-full aspect-square object-contain max-w-[320px]">
+                        </div>
+                        <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <span class="folio-label text-rubric">Estudo C · Tradição Lógica</span>
+                                <h3 class="font-display text-2xl font-semibold text-ink">Scutum Fidei</h3>
+                                <p class="text-sm text-ink-muted leading-relaxed">
+                                    O diagrama lógico mais antigo da teologia católica — o Escudo da Trindade — reinterpretado
+                                    em linhas geométricas limpas de ouro fosco e marfim.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-rule flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="flex flex-col items-center gap-1">
+                                        <img src="../assets/propostas/logo_scutum_fidei.png" alt="48px" class="w-12 h-12 object-cover border border-studio-rule">
+                                        <span class="font-mono text-[11px] text-ink-muted">48 px</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-1">
+                                        <img src="../assets/propostas/logo_scutum_fidei.png" alt="24px" class="w-6 h-6 object-cover border border-studio-rule">
+                                        <span class="font-mono text-[11px] text-ink-muted">24 px</span>
+                                    </div>
+                                </div>
+                                <a href="../assets/propostas/logo_scutum_fidei.png" target="_blank"
+                                    class="inline-flex items-center min-h-[44px] text-sm font-semibold text-abbey hover:text-rubric underline underline-offset-4">
+                                    Abrir PNG ↗
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. FAMÍLIA DE 12 ÍCONES TEMÁTICOS -->
+        <section id="icones-svg" class="scroll-mt-20 py-14 sm:py-20" data-icon-theme="abbey">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                    <div class="space-y-2">
+                        <span class="folio-label text-rubric">03 · Sistema de Ícones · Traço 1.5px</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink">12 Ícones Temáticos em SVG</h2>
+                        <p class="text-sm text-ink-muted max-w-[60ch]">
+                            Projetados para substituir ícones genéricos nas categorias dos 44 dogmas, seções e ferramentas.
+                            Clique em qualquer ícone para copiar o código SVG limpo.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+                        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Tamanho dos ícones">
+                            <span class="folio-label text-ink-muted mr-1">Tamanho:</span>
+                            <button type="button" class="ctrl-btn px-3" data-set-icon-size="16" aria-pressed="false">16</button>
+                            <button type="button" class="ctrl-btn px-3" data-set-icon-size="20" aria-pressed="false">20</button>
+                            <button type="button" class="ctrl-btn px-3" data-set-icon-size="24" aria-pressed="true">24</button>
+                            <button type="button" class="ctrl-btn px-3" data-set-icon-size="32" aria-pressed="false">32</button>
+                            <button type="button" class="ctrl-btn px-3" data-set-icon-size="48" aria-pressed="false">48</button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Cor dos ícones">
+                            <span class="folio-label text-ink-muted mr-1">Cor:</span>
+                            <button type="button" class="ctrl-btn px-3" data-set-icon-theme="abbey" aria-pressed="true">Abadia</button>
+                            <button type="button" class="ctrl-btn px-3" data-set-icon-theme="rubric" aria-pressed="false">Rubrica</button>
+                            <button type="button" class="ctrl-btn px-3" data-set-icon-theme="ink" aria-pressed="false">Tinta</button>
+                            <button type="button" class="ctrl-btn px-3" data-set-icon-theme="dark" aria-pressed="false">Escuro</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="icon-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-paper-alt border-t border-rule py-10">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row justify-between gap-4 items-start sm:items-center">
+            <p class="font-reading italic text-base text-ink-muted">
+                Fides et Ratio Computatrum — Estudos de identidade visual e iconografia católica-lógica.
+            </p>
+            <div class="flex flex-wrap gap-5 text-sm font-medium text-abbey">
+                <a href="../index.html" class="inline-flex items-center min-h-[44px] hover:text-rubric underline underline-offset-4">Landing page</a>
+                <a href="modelos_landing.html" class="inline-flex items-center min-h-[44px] hover:text-rubric underline underline-offset-4">Modelos de landing</a>
+                <a href="../prova.html" class="inline-flex items-center min-h-[44px] hover:text-rubric underline underline-offset-4">Provas &amp; Grafo</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        // 3 Special "Root of Logic is the Cross of Christ" Responsive SVG Logos
+        const ROOT_CROSS_LOGOS = [
+            {
+                id: 'rc-minimal',
+                num: 'RC1',
+                title: 'Cruz-Raiz Minimalista',
+                subtitle: 'Cruz latina no ápice ramificando em losangos (◇) e folhas (○)',
+                note: 'A mais direta e limpa até em 16 px: lê imediatamente como árvore de decisão cuja origem é a Cruz.',
+                full: (fg, acc) => `<svg viewBox="0 0 64 64" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M32 7v16M25 13h14" stroke-width="2.8" stroke="${acc}"/>
+  <path d="M32 23v5M32 28L19 36M32 28l13 8" stroke-width="2"/>
+  <path d="M19 44l-8 10M19 44l8 10M45 44l-8 10M45 44l8 10" stroke-width="1.8"/>
+  <circle cx="32" cy="28" r="2" fill="${acc}" stroke="none"/>
+  <polygon points="19,35 24,40 19,45 14,40" stroke-width="1.9" fill="none"/>
+  <polygon points="45,35 50,40 45,45 40,40" stroke-width="1.9" fill="none"/>
+  <circle cx="11" cy="56" r="3" stroke-width="1.9"/>
+  <circle cx="27" cy="56" r="3" stroke-width="1.9"/>
+  <circle cx="37" cy="56" r="3" stroke-width="1.9"/>
+  <circle cx="53" cy="56" r="3" stroke-width="1.9"/>
+</svg>`,
+                micro: (fg, acc) => `<svg viewBox="0 0 16 16" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M8 1.5v4.5M5.8 3.3h4.4" stroke-width="1.6" stroke="${acc}"/>
+  <path d="M8 6l-4 3.8M8 6l4 3.8M4 9.8l-1.8 3.2M4 9.8l1.8 3.2M12 9.8l-1.8 3.2M12 9.8l1.8 3.2" stroke-width="1.1"/>
+  <circle cx="4" cy="9.8" r="1.2" fill="${fg}" stroke="none"/>
+  <circle cx="12" cy="9.8" r="1.2" fill="${fg}" stroke="none"/>
+</svg>`
+            },
+            {
+                id: 'rc-escudo',
+                num: 'RC2',
+                title: 'Escudo Arbor Crucis',
+                subtitle: 'Cruz-raiz emoldurada em escudo heráldico com 2 portões lógicos',
+                note: 'Equilíbrio escolástico: evoca um ex-libris monástico com a clareza de um diagrama formal.',
+                full: (fg, acc) => `<svg viewBox="0 0 64 64" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 8h40v26c0 12-9 20-20 24-11-4-20-12-20-24Z" stroke-width="1.9"/>
+  <path d="M32 14v13M26 19h12" stroke-width="2.6" stroke="${acc}"/>
+  <path d="M32 27v4M32 31l-10 6M32 31l10 6M22 43l-4.5 5M22 43l4.5 5M42 43l-4.5 5M42 43l4.5 5" stroke-width="1.7"/>
+  <polygon points="22,35 26,39 22,43 18,39" stroke-width="1.7" stroke="${acc}"/>
+  <polygon points="42,35 46,39 42,43 38,39" stroke-width="1.7" stroke="${acc}"/>
+  <circle cx="17.5" cy="50" r="2.2" fill="${fg}" stroke="none"/>
+  <circle cx="26.5" cy="50" r="2.2" fill="${acc}" stroke="none"/>
+  <circle cx="37.5" cy="50" r="2.2" fill="${acc}" stroke="none"/>
+  <circle cx="46.5" cy="50" r="2.2" fill="${fg}" stroke="none"/>
+</svg>`,
+                micro: (fg, acc) => `<svg viewBox="0 0 16 16" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M2.5 2h11v6.5c0 3-2.5 5-5.5 6-3-1-5.5-3-5.5-6Z" stroke-width="1.2"/>
+  <path d="M8 4v4M6 5.6h4" stroke-width="1.4" stroke="${acc}"/>
+  <path d="M8 8l-3 3.2M8 8l3 3.2" stroke-width="1.2"/>
+  <circle cx="5" cy="11.5" r="1" fill="${fg}" stroke="none"/>
+  <circle cx="11" cy="11.5" r="1" fill="${fg}" stroke="none"/>
+</svg>`
+            },
+            {
+                id: 'rc-arco',
+                num: 'RC3',
+                title: 'Arco da Cruz-Raiz',
+                subtitle: 'Arco ogival coroado pela Cruz sustentando árvore de decisão',
+                note: 'União arquitetônica com o banner da catedral em landing.html — solene e imediatamente reconhecível.',
+                full: (fg, acc) => `<svg viewBox="0 0 64 64" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 56V32C12 20 22 13 32 9c10 4 20 11 20 23v24M8 56h48" stroke-width="1.9"/>
+  <path d="M32 3v18M26 8h12" stroke-width="2.4" stroke="${acc}"/>
+  <circle cx="32" cy="24" r="3.4" stroke-width="1.8" stroke="${acc}"/>
+  <path d="M32 27.4V31M32 31l-10 6M32 31l10 6M22 43l-4 7M22 43l4 7M42 43l-4 7M42 43l4 7" stroke-width="1.7"/>
+  <polygon points="22,35 26,39 22,43 18,39" stroke-width="1.7"/>
+  <polygon points="42,35 46,39 42,43 38,39" stroke-width="1.7"/>
+  <circle cx="18" cy="51.5" r="2.2" fill="${acc}" stroke="none"/>
+  <circle cx="26" cy="51.5" r="2.2" fill="${acc}" stroke="none"/>
+  <circle cx="38" cy="51.5" r="2.2" fill="${acc}" stroke="none"/>
+  <circle cx="46" cy="51.5" r="2.2" fill="${acc}" stroke="none"/>
+</svg>`,
+                micro: (fg, acc) => `<svg viewBox="0 0 16 16" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M2.5 14V8.5C2.5 5.4 5.2 3.8 8 2.8c2.8 1 5.5 2.6 5.5 5.7V14" stroke-width="1.2"/>
+  <path d="M8 1v4.8M6 2.8h4" stroke-width="1.3" stroke="${acc}"/>
+  <path d="M8 5.8l-3 5M8 5.8l3 5" stroke-width="1.2"/>
+  <circle cx="5" cy="11.4" r="1" fill="${acc}" stroke="none"/>
+  <circle cx="11" cy="11.4" r="1" fill="${acc}" stroke="none"/>
+</svg>`
+            }
+        ];
+
+        // 6 Church + Computing Fusion Vector Logos (full + micro 16px variant)
+        const FUSION_LOGOS = [
+            {
+                id: 'f-chaves-grafo',
+                num: 'F1',
+                title: 'Chaves em Grafo',
+                subtitle: 'Chaves de São Pedro cujos anéis e dentes formam nós epistêmicos',
+                note: 'Une de forma direta o símbolo clássico do Magistério com a rede de dependências em grafo.',
+                full: (fg, acc) => `<svg viewBox="0 0 64 64" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="17" cy="46" r="7" stroke-width="2.2"/>
+  <circle cx="47" cy="46" r="7" stroke-width="2.2"/>
+  <path d="M22 41 L47 16 M42 41 L17 16" stroke-width="2.4"/>
+  <path d="M47 16 L51 20 M42.5 20.5 L46.5 24.5" stroke-width="2"/>
+  <path d="M17 16 L13 20 M21.5 20.5 L17.5 24.5" stroke-width="2"/>
+  <path d="M17 16 H47 M24 46 H40" stroke-width="1.2" stroke-dasharray="2.2 2.8" stroke="${acc}"/>
+  <path d="M32 6v13M27 11h10" stroke-width="2" stroke="${acc}"/>
+  <circle cx="32" cy="31" r="4" fill="${acc}" stroke="none"/>
+  <circle cx="17" cy="16" r="2.6" fill="${acc}" stroke="none"/>
+  <circle cx="47" cy="16" r="2.6" fill="${acc}" stroke="none"/>
+</svg>`,
+                micro: (fg, acc) => `<svg viewBox="0 0 16 16" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="4.2" cy="12" r="2.2" stroke-width="1.3"/>
+  <circle cx="11.8" cy="12" r="2.2" stroke-width="1.3"/>
+  <path d="M5.7 10.3 12 4M10.3 10.3 4 4" stroke-width="1.4"/>
+  <circle cx="8" cy="8" r="1.8" fill="${acc}" stroke="none"/>
+  <path d="M8 1.5v3.5M6.3 3h3.4" stroke-width="1.2" stroke="${acc}"/>
+</svg>`
+            },
+            {
+                id: 'f-arco-arvore',
+                num: 'F2',
+                title: 'Árvore de Prova sob o Arco',
+                subtitle: 'Arco ogival da Igreja envolvendo uma derivação Prolog de 3 níveis',
+                note: 'Arquitetura sagrada e ciência da computação em equilíbrio total: da raiz dogmática até as fontes.',
+                full: (fg, acc) => `<svg viewBox="0 0 64 64" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 56 V32 C12 20 22 14 32 10 C42 14 52 20 52 32 V56" stroke-width="2.1"/>
+  <path d="M8 56 H56" stroke-width="1.8"/>
+  <path d="M32 3 v9 M28.5 6.5 h7" stroke-width="1.9" stroke="${acc}"/>
+  <path d="M32 23 L22 36 M32 23 L42 36" stroke-width="1.9" stroke="${acc}"/>
+  <path d="M22 36 L17 48 M22 36 L27 48 M42 36 L37 48 M42 36 L47 48" stroke-width="1.6"/>
+  <circle cx="32" cy="23" r="3.6" fill="${acc}" stroke="none"/>
+  <circle cx="22" cy="36" r="3" fill="${fg}" stroke="none"/>
+  <circle cx="42" cy="36" r="3" fill="${fg}" stroke="none"/>
+  <circle cx="17" cy="48" r="2.5" fill="none" stroke-width="1.8"/>
+  <circle cx="27" cy="48" r="2.5" fill="none" stroke-width="1.8"/>
+  <circle cx="37" cy="48" r="2.5" fill="none" stroke-width="1.8"/>
+  <circle cx="47" cy="48" r="2.5" fill="none" stroke-width="1.8"/>
+</svg>`,
+                micro: (fg, acc) => `<svg viewBox="0 0 16 16" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M2.5 14 V8 C2.5 4.8 5.2 3 8 2 C10.8 3 13.5 4.8 13.5 8 V14" stroke-width="1.3"/>
+  <path d="M8 6.2 L5.2 11 M8 6.2 L10.8 11" stroke-width="1.3" stroke="${acc}"/>
+  <circle cx="8" cy="6.2" r="1.5" fill="${acc}" stroke="none"/>
+  <circle cx="5.2" cy="11.2" r="1.2" fill="${fg}" stroke="none"/>
+  <circle cx="10.8" cy="11.2" r="1.2" fill="${fg}" stroke="none"/>
+</svg>`
+            },
+            {
+                id: 'f-chave-arvore',
+                num: 'F3',
+                title: 'Chave-Raiz & Derivação',
+                subtitle: 'Chave vertical cuja haste se ramifica em árvore de prova',
+                note: 'Símbolo único e memorável: a chave que abre o depósito da fé gera as derivações lógicas abaixo.',
+                full: (fg, acc) => `<svg viewBox="0 0 64 64" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="17" r="9.5" stroke-width="2.4"/>
+  <path d="M32 12v10M27.5 17h9" stroke-width="2" stroke="${acc}"/>
+  <path d="M32 26.5 V38" stroke-width="2.4"/>
+  <path d="M32 30 H41 M32 34 H38.5" stroke-width="2" stroke="${acc}"/>
+  <path d="M32 38 L20 48 M32 38 L44 48 M32 38 V54" stroke-width="2"/>
+  <circle cx="20" cy="50" r="3.4" fill="none" stroke-width="2"/>
+  <circle cx="44" cy="50" r="3.4" fill="none" stroke-width="2"/>
+  <circle cx="32" cy="54" r="3.6" fill="${acc}" stroke="none"/>
+  <circle cx="32" cy="38" r="2.6" fill="${fg}" stroke="none"/>
+</svg>`,
+                micro: (fg, acc) => `<svg viewBox="0 0 16 16" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="8" cy="4.2" r="2.8" stroke-width="1.3"/>
+  <path d="M8 7 v3 M8 10 L4.2 13 M8 10 L11.8 13" stroke-width="1.3"/>
+  <circle cx="8" cy="10" r="1.2" fill="${acc}" stroke="none"/>
+  <circle cx="4.2" cy="13.2" r="1.1" fill="${fg}" stroke="none"/>
+  <circle cx="11.8" cy="13.2" r="1.1" fill="${fg}" stroke="none"/>
+</svg>`
+            },
+            {
+                id: 'f-escudo-chaves',
+                num: 'F4',
+                title: 'Escudo Epistêmico das Chaves',
+                subtitle: 'Chaves cruzadas ancorando 4 nós cardinais em losango',
+                note: 'Ótima leitura tanto como brasão heráldico quanto como ícone técnico de repositório GitHub.',
+                full: (fg, acc) => `<svg viewBox="0 0 64 64" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="32,6 58,32 32,58 6,32" stroke-width="1.6"/>
+  <path d="M21 43 L43 21 M43 43 L21 21" stroke-width="2.4"/>
+  <circle cx="20" cy="44" r="4.2" stroke-width="2"/>
+  <circle cx="44" cy="44" r="4.2" stroke-width="2"/>
+  <path d="M43 21 L47 25 M21 21 L17 25" stroke-width="2"/>
+  <circle cx="32" cy="32" r="5" fill="${acc}" stroke="none"/>
+  <circle cx="32" cy="6" r="2.8" fill="${acc}" stroke="none"/>
+  <circle cx="58" cy="32" r="2.6" fill="${fg}" stroke="none"/>
+  <circle cx="32" cy="58" r="2.6" fill="${fg}" stroke="none"/>
+  <circle cx="6" cy="32" r="2.6" fill="${fg}" stroke="none"/>
+</svg>`,
+                micro: (fg, acc) => `<svg viewBox="0 0 16 16" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="8,1.5 14.5,8 8,14.5 1.5,8" stroke-width="1.2"/>
+  <path d="M5 11 L11 5 M11 11 L5 5" stroke-width="1.4"/>
+  <circle cx="8" cy="8" r="1.9" fill="${acc}" stroke="none"/>
+</svg>`
+            },
+            {
+                id: 'f-cupula-malha',
+                num: 'F5',
+                title: 'Cúpula em Malha Lógica',
+                subtitle: 'Silhueta de basílica formada por nós conectados e cruz',
+                note: 'Linguagem moderna e limpa; lembra tanto São Pedro quanto uma topologia de rede ou ontologia formal.',
+                full: (fg, acc) => `<svg viewBox="0 0 64 64" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 48 H52 M16 48 V36 C16 24 23 18 32 16 C41 18 48 24 48 36 V48" stroke-width="2"/>
+  <path d="M32 6 v10 M28 10 h8" stroke-width="2" stroke="${acc}"/>
+  <path d="M32 16 L22 33 L42 33 Z M22 33 L16 48 M42 33 L48 48 M22 33 L32 48 L42 33" stroke-width="1.4" stroke="${acc}"/>
+  <circle cx="32" cy="16" r="2.8" fill="${acc}" stroke="none"/>
+  <circle cx="22" cy="33" r="2.8" fill="${fg}" stroke="none"/>
+  <circle cx="42" cy="33" r="2.8" fill="${fg}" stroke="none"/>
+  <circle cx="16" cy="48" r="2.8" fill="${fg}" stroke="none"/>
+  <circle cx="32" cy="48" r="3.2" fill="${acc}" stroke="none"/>
+  <circle cx="48" cy="48" r="2.8" fill="${fg}" stroke="none"/>
+</svg>`,
+                micro: (fg, acc) => `<svg viewBox="0 0 16 16" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M2.5 13 H13.5 M3.5 13 V9.5 C3.5 6.5 5.5 4.8 8 4.2 C10.5 4.8 12.5 6.5 12.5 9.5 V13" stroke-width="1.3"/>
+  <path d="M8 1.5 v2.8 M6.6 2.8 h2.8" stroke-width="1.2" stroke="${acc}"/>
+  <path d="M8 4.2 L5.5 10 L10.5 10 Z" stroke-width="1.1" stroke="${acc}"/>
+  <circle cx="8" cy="10" r="1.2" fill="${acc}" stroke="none"/>
+</svg>`
+            },
+            {
+                id: 'f-selo-conciliar',
+                num: 'F6',
+                title: 'Selo Conciliar (Chaves + ⊢)',
+                subtitle: 'Anel duplo com chaves cruzadas no alto e dedução lógica na base',
+                note: 'Minimalista e institucional — funciona muito bem como carimbo de validação ou cabeçalho de dossiês.',
+                full: (fg, acc) => `<svg viewBox="0 0 64 64" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="26" stroke-width="1.8"/>
+  <circle cx="32" cy="32" r="21" stroke-width="0.9" stroke="${acc}"/>
+  <path d="M23 30 L41 16 M41 30 L23 16" stroke-width="2.2"/>
+  <circle cx="22.5" cy="31" r="3.4" stroke-width="1.8"/>
+  <circle cx="41.5" cy="31" r="3.4" stroke-width="1.8"/>
+  <path d="M18 37 H46" stroke-width="1.2" stroke="${acc}"/>
+  <path d="M25 42 v8 M25 46 h11" stroke-width="2.4" stroke="${acc}"/>
+  <circle cx="38" cy="46" r="2.8" fill="${fg}" stroke="none"/>
+</svg>`,
+                micro: (fg, acc) => `<svg viewBox="0 0 16 16" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="8" cy="8" r="6.3" stroke-width="1.3"/>
+  <path d="M5.2 7.5 L10.8 4 M10.8 7.5 L5.2 4" stroke-width="1.2"/>
+  <path d="M6 9.5 v3.2 M6 11.1 h3.6" stroke-width="1.4" stroke="${acc}"/>
+  <circle cx="10.4" cy="11.1" r="1" fill="${fg}" stroke="none"/>
+</svg>`
+            }
+        ];
+
+        // 8 Hybrid Church + Computing Icons (24x24, stroke 1.5)
+        const FUSION_ICONS = [
+            {
+                id: 'hyb-chaves-grafo',
+                name: 'Chaves-Grafo',
+                desc: 'Chaves + nós',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="17.5" r="2.4"/><circle cx="17.5" cy="17.5" r="2.4"/><path d="M8.3 15.7 17.5 6.5M15.7 15.7 6.5 6.5"/><circle cx="6.5" cy="6.5" r="1.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="6.5" r="1.6" fill="currentColor" stroke="none"/><path d="M8.1 6.5h7.8"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg>`
+            },
+            {
+                id: 'hyb-arvore-cruz',
+                name: 'Árvore-Cruz',
+                desc: 'Cruz como raiz Prolog',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v7M9 6h6"/><path d="M12 10 6.5 16.5M12 10l5.5 6.5"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><path d="M12 10v7.4"/></svg>`
+            },
+            {
+                id: 'hyb-arco-arvore',
+                name: 'Arco-Árvore',
+                desc: 'Igreja + derivação',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20v-7.5c0-4.2 3.2-6.8 7.5-8.5 4.3 1.7 7.5 4.3 7.5 8.5V20M3 20h18"/><path d="M12 10.5 8.5 16.5M12 10.5l3.5 6"/><circle cx="12" cy="10.2" r="1.5" fill="currentColor" stroke="none"/><circle cx="8.5" cy="17" r="1.3"/><circle cx="15.5" cy="17" r="1.3"/></svg>`
+            },
+            {
+                id: 'hyb-chave-logica',
+                name: 'Chave Lógica (⊢)',
+                desc: 'Chave + dedução',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="12" r="3.8"/><path d="M11.3 12H20M15.5 8.5v7"/><path d="M19.5 12v3"/></svg>`
+            },
+            {
+                id: 'hyb-cupula-grafo',
+                name: 'Cúpula-Grafo',
+                desc: 'Basílica em malha',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3.5M10.2 4.7h3.6"/><path d="M4.5 19h15M6 19v-5.5C6 9.8 8.6 7.4 12 6.5c3.4.9 6 3.3 6 7V19"/><path d="M12 6.5 8.5 13.5h7Z"/><circle cx="8.5" cy="13.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg>`
+            },
+            {
+                id: 'hyb-codice-grafo',
+                name: 'Códice-Grafo',
+                desc: 'Escritura + rede',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10.5C10.2 9.4 7.5 9.1 4 9.6v9.8c3.5-.5 6.2-.2 8 1.1 1.8-1.3 4.5-1.6 8-1.1V9.6c-3.5-.5-6.2-.2-8 .9Z"/><path d="M12 10.5v10"/><circle cx="7.5" cy="5" r="1.5"/><circle cx="12" cy="3.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="16.5" cy="5" r="1.5"/><path d="M9 4.5l1.6-.6M13.4 3.9L15 4.5M12 5v4"/></svg>`
+            },
+            {
+                id: 'hyb-no-magisterial',
+                name: 'Nó Magisterial',
+                desc: 'Cruz + 4 nós dogmáticos',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="4.2" r="1.7"/><circle cx="12" cy="19.8" r="1.7"/><circle cx="4.2" cy="12" r="1.7"/><circle cx="19.8" cy="12" r="1.7"/><path d="M12 8.2v7.6M8.2 12h7.6" stroke-width="1.9"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>`
+            },
+            {
+                id: 'hyb-rede-conciliar',
+                name: 'Rede Conciliar',
+                desc: 'Grafo cruciforme fechado',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8v16.4M3.8 12h16.4"/><circle cx="12" cy="3.8" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="20.2" r="1.4" fill="currentColor" stroke="none"/><circle cx="3.8" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="20.2" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="2.3" fill="currentColor" stroke="none"/></svg>`
+            }
+        ];
+
+        // 5 Responsive Vector Logos (full + micro 16px variant)
+        const LOGOS = [
+            {
+                id: 'ex-libris',
+                num: '01',
+                title: 'Selo Ex-Libris Monástico',
+                subtitle: 'Octógono duplo com Chi-Rho (☧) e 4 nós cardinais',
+                note: 'Mais fiel à estética de livro editorial de landing.html. Ótimo para selos de dossiê, rodapé e cabeçalho.',
+                full: (fg, acc) => `<svg viewBox="0 0 64 64" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="21,4 43,4 60,21 60,43 43,60 21,60 4,43 4,21" stroke-width="1.6"/>
+  <polygon points="22.8,8.5 41.2,8.5 55.5,22.8 55.5,41.2 41.2,55.5 22.8,55.5 8.5,41.2 8.5,22.8" stroke-width="0.9" stroke="${acc}"/>
+  <line x1="32" y1="15" x2="32" y2="49" stroke-width="2.4"/>
+  <path d="M32 16h7a6.5 6.5 0 0 1 0 13h-7" stroke-width="2.4"/>
+  <path d="M21 21l22 22M43 21L21 43" stroke-width="1.8"/>
+  <circle cx="32" cy="11.5" r="2.2" fill="${acc}" stroke="none"/>
+  <circle cx="32" cy="52.5" r="2.2" fill="${acc}" stroke="none"/>
+  <circle cx="11.5" cy="32" r="2.2" fill="${fg}" stroke="none"/>
+  <circle cx="52.5" cy="32" r="2.2" fill="${fg}" stroke="none"/>
+</svg>`,
+                micro: (fg, acc) => `<svg viewBox="0 0 16 16" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="5,1 11,1 15,5 15,11 11,15 5,15 1,11 1,5" stroke-width="1.2"/>
+  <line x1="8" y1="3.5" x2="8" y2="12.5" stroke-width="1.5"/>
+  <path d="M8 3.5h2.3a2 2 0 0 1 0 4H8" stroke-width="1.4"/>
+  <path d="M5 7l6 4M11 7l-6 4" stroke-width="1.2" stroke="${acc}"/>
+</svg>`
+            },
+            {
+                id: 'cruz-grafo',
+                num: '02',
+                title: 'Cruz-Grafo Geométrica',
+                subtitle: 'Cruz latina mínima com 4 nós periféricos e núcleo lógico',
+                note: 'A mais legível em tamanhos minúsculos (16–32 px). Comunica fé e programação lógica em um único gesto.',
+                full: (fg, acc) => `<svg viewBox="0 0 64 64" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M32 10v44M12 26h40" stroke-width="2.6"/>
+  <path d="M32 26l14 14M32 26L18 40" stroke-width="1.4" stroke-dasharray="2 3" stroke="${acc}"/>
+  <circle cx="32" cy="10" r="4" fill="none" stroke="${acc}" stroke-width="2.2"/>
+  <circle cx="32" cy="54" r="3.6" fill="none" stroke-width="2.2"/>
+  <circle cx="12" cy="26" r="3.6" fill="none" stroke-width="2.2"/>
+  <circle cx="52" cy="26" r="3.6" fill="none" stroke-width="2.2"/>
+  <circle cx="18" cy="40" r="2.6" fill="${acc}" stroke="none"/>
+  <circle cx="46" cy="40" r="2.6" fill="${acc}" stroke="none"/>
+  <circle cx="32" cy="26" r="4.6" fill="${acc}" stroke="none"/>
+</svg>`,
+                micro: (fg, acc) => `<svg viewBox="0 0 16 16" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M8 2.5v11M3 6.5h10" stroke-width="1.8"/>
+  <circle cx="8" cy="6.5" r="2" fill="${acc}" stroke="none"/>
+  <circle cx="8" cy="2.5" r="1.4" fill="${fg}" stroke="none"/>
+  <circle cx="8" cy="13.5" r="1.4" fill="${fg}" stroke="none"/>
+  <circle cx="3" cy="6.5" r="1.4" fill="${fg}" stroke="none"/>
+  <circle cx="13" cy="6.5" r="1.4" fill="${fg}" stroke="none"/>
+</svg>`
+            },
+            {
+                id: 'scutum-fidei',
+                num: '03',
+                title: 'Scutum Fidei Computacional',
+                subtitle: 'Escudo da Trindade estilizado como grafo formal',
+                note: 'Profunda autenticidade católica: o diagrama medieval de identidade e distinção trinitária já é um grafo lógico.',
+                full: (fg, acc) => `<svg viewBox="0 0 64 64" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 16 L52 16 L32 54 Z" stroke-width="1.8"/>
+  <path d="M12 16 L32 29 M52 16 L32 29 M32 54 L32 29" stroke-width="1.8" stroke="${acc}"/>
+  <circle cx="12" cy="16" r="5.5" stroke-width="2" fill="none"/>
+  <circle cx="52" cy="16" r="5.5" stroke-width="2" fill="none"/>
+  <circle cx="32" cy="54" r="5.5" stroke-width="2" fill="none"/>
+  <circle cx="32" cy="29" r="7.5" stroke-width="2.2" fill="none"/>
+  <path d="M32 24.5v9M28.5 28h7" stroke-width="1.7" stroke="${acc}"/>
+</svg>`,
+                micro: (fg, acc) => `<svg viewBox="0 0 16 16" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M2.5 3.5 L13.5 3.5 L8 13.5 Z" stroke-width="1.3"/>
+  <path d="M2.5 3.5 L8 7 M13.5 3.5 L8 7 M8 13.5 L8 7" stroke-width="1.2" stroke="${acc}"/>
+  <circle cx="8" cy="7" r="2" fill="${acc}" stroke="none"/>
+</svg>`
+            },
+            {
+                id: 'rosacea',
+                num: '04',
+                title: 'Rosácea Gótica & Malha',
+                subtitle: '8 pétalas de vitral irradiando da cruz central',
+                note: 'Equilibra beleza arquitetônica e precisão matemática. Destaca-se em 64–160 px, capas e Open Graph.',
+                full: (fg, acc) => `<svg viewBox="0 0 64 64" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="26" stroke-width="1.6"/>
+  <circle cx="32" cy="32" r="19" stroke-width="1" stroke="${acc}"/>
+  <line x1="32" y1="6" x2="32" y2="58" stroke-width="1.4"/>
+  <line x1="6" y1="32" x2="58" y2="32" stroke-width="1.4"/>
+  <line x1="13.6" y1="13.6" x2="50.4" y2="50.4" stroke-width="1.1"/>
+  <line x1="50.4" y1="13.6" x2="13.6" y2="50.4" stroke-width="1.1"/>
+  <circle cx="32" cy="32" r="9.5" stroke-width="1.8" stroke="${acc}"/>
+  <path d="M32 25.5v13M27 30.5h10" stroke-width="2.1"/>
+  <circle cx="32" cy="6" r="2.2" fill="${acc}" stroke="none"/>
+  <circle cx="32" cy="58" r="2.2" fill="${acc}" stroke="none"/>
+  <circle cx="6" cy="32" r="2.2" fill="${acc}" stroke="none"/>
+  <circle cx="58" cy="32" r="2.2" fill="${acc}" stroke="none"/>
+  <circle cx="13.6" cy="13.6" r="1.8" fill="${fg}" stroke="none"/>
+  <circle cx="50.4" cy="13.6" r="1.8" fill="${fg}" stroke="none"/>
+  <circle cx="13.6" cy="50.4" r="1.8" fill="${fg}" stroke="none"/>
+  <circle cx="50.4" cy="50.4" r="1.8" fill="${fg}" stroke="none"/>
+</svg>`,
+                micro: (fg, acc) => `<svg viewBox="0 0 16 16" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="8" cy="8" r="6.3" stroke-width="1.3"/>
+  <path d="M8 2.5v11M2.5 8h11" stroke-width="1.2"/>
+  <circle cx="8" cy="8" r="2.2" fill="${acc}" stroke="none"/>
+</svg>`
+            },
+            {
+                id: 'monograma',
+                num: '05',
+                title: 'Monograma Editorial (☧ ⊢)',
+                subtitle: 'Chi-Rho aliado ao símbolo de dedução lógica (turnstile)',
+                note: 'Minimalismo de revista acadêmica. Excelente ao lado de "Fides et Ratio Computatrum" em barras horizontais.',
+                full: (fg, acc) => `<svg viewBox="0 0 64 64" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <line x1="22" y1="12" x2="22" y2="52" stroke-width="3"/>
+  <path d="M22 13h7a7.5 7.5 0 0 1 0 15h-7" stroke-width="3"/>
+  <path d="M12 29l20 18M32 29L12 47" stroke-width="2.4"/>
+  <line x1="42" y1="18" x2="42" y2="46" stroke-width="2.6" stroke="${acc}"/>
+  <line x1="42" y1="32" x2="55" y2="32" stroke-width="2.6" stroke="${acc}"/>
+  <circle cx="55" cy="32" r="2.4" fill="${acc}" stroke="none"/>
+  <line x1="8" y1="56" x2="56" y2="56" stroke-width="1.1"/>
+</svg>`,
+                micro: (fg, acc) => `<svg viewBox="0 0 16 16" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <line x1="5" y1="2.5" x2="5" y2="13.5" stroke-width="1.7"/>
+  <path d="M5 2.5h2.2a2.2 2.2 0 0 1 0 4.4H5" stroke-width="1.6"/>
+  <path d="M2.5 8.5l5 4.2M7.5 8.5l-5 4.2" stroke-width="1.3"/>
+  <path d="M10.5 3.5v9M10.5 8h3.5" stroke-width="1.6" stroke="${acc}"/>
+</svg>`
+            }
+        ];
+
+        // 12 Thematic Icons (24x24, stroke 1.5)
+        const ICONS = [
+            {
+                id: 'trindade',
+                name: 'Deus Uno e Trino',
+                desc: 'Scutum Fidei',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6h15L12 19.5Z"/><path d="M4.5 6 12 11m7.5-5L12 11m0 8.5V11"/><circle cx="12" cy="11" r="2.1" fill="currentColor" stroke="none"/></svg>`
+            },
+            {
+                id: 'cristologia',
+                name: 'Cristologia',
+                desc: 'Chi-Rho (☧)',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M12 4h3.2a3.3 3.3 0 0 1 0 6.6H12"/><path d="M7 10.5 17 19M17 10.5 7 19"/></svg>`
+            },
+            {
+                id: 'mariologia',
+                name: 'Mariologia',
+                desc: 'Monograma AM',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19 12 6l5.5 13"/><path d="M8.5 14.5h7"/><path d="M4.5 19V11l7.5 6 7.5-6v8"/><circle cx="12" cy="3.2" r="1.2" fill="currentColor" stroke="none"/></svg>`
+            },
+            {
+                id: 'igreja',
+                name: 'Igreja & Magistério',
+                desc: 'Chaves de São Pedro',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="16.5" r="2.8"/><path d="M9.6 14.4 18.5 5.5m-2.5 0 2.5 2.5m-4.2 1.8 2 2"/><circle cx="16.5" cy="16.5" r="2.8"/><path d="M14.4 14.4 5.5 5.5m2.5 0L5.5 8m4.2 1.8-2 2"/></svg>`
+            },
+            {
+                id: 'sacramentos',
+                name: 'Sacramentos',
+                desc: 'Cálice & Hóstia',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.8"/><path d="M7.5 10h9c0 3.2-1.9 5.5-4.5 5.5S7.5 13.2 7.5 10Z"/><path d="M12 15.5V20m-3.5 0h7"/></svg>`
+            },
+            {
+                id: 'criacao',
+                name: 'Criação & Escatologia',
+                desc: 'Alfa & Ômega',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 7.5 7 11 17m-5.6-3.5h4.2"/><path d="M13 17h2c-.8-1.4-1.5-2.9-1.5-4.5a3.5 3.5 0 0 1 7 0c0 1.6-.7 3.1-1.5 4.5h2"/></svg>`
+            },
+            {
+                id: 'graca',
+                name: 'Graça & Redenção',
+                desc: 'Cruz Latina',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 8.5h12"/><path d="M9.5 21h5"/></svg>`
+            },
+            {
+                id: 'arvore',
+                name: 'Árvore de Prova',
+                desc: 'Derivação Prolog',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.1"/><circle cx="6.5" cy="13" r="2"/><circle cx="17.5" cy="13" r="2"/><circle cx="4" cy="19.5" r="1.5"/><circle cx="9.5" cy="19.5" r="1.5"/><path d="M10.7 6.7 7.7 11.3m5.6-4.6 3 4.6M5.8 14.9 4.7 18m2.5-3.1L8.8 18"/></svg>`
+            },
+            {
+                id: 'deducao',
+                name: 'Dedução Lógica',
+                desc: 'Turnstile (⊢)',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16"/><path d="M9 8v8m0-4h6.5"/></svg>`
+            },
+            {
+                id: 'estudos',
+                name: 'Estudos & Leitura',
+                desc: 'Códice Aberto',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.2 5.3 7.6 5 4 5.5v12.8c3.6-.5 6.2-.2 8 1.2 1.8-1.4 4.4-1.7 8-1.2V5.5c-3.6-.5-6.2-.2-8 1Z"/><path d="M12 6.5v13m-5-9.5h2.5m5 0H17"/></svg>`
+            },
+            {
+                id: 'concilios',
+                name: 'Concílios Ecumênicos',
+                desc: 'Arco Ogival',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 20V12c0-4.2 3-7 6.5-8.5 3.5 1.5 6.5 4.3 6.5 8.5v8"/><path d="M3.5 20h17M12 8v6m-2.5-3.5h5"/></svg>`
+            },
+            {
+                id: 'grafo',
+                name: 'Grafo Epistêmico',
+                desc: 'Rede de Dogmas',
+                svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.1"/><circle cx="18" cy="6.5" r="2.1"/><circle cx="12" cy="12.5" r="2.3"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="18" cy="18" r="2"/><path d="M7.9 8.1 10.2 11m6-3.1L13.7 11m-3.2 3.1-2.6 2.8m5.6-2.8 2.8 2.6M8.1 7l7.8-.4"/></svg>`
+            }
+        ];
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('visible');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => toast.classList.remove('visible'), 2100);
+        }
+
+        async function copyText(text, label) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast(`SVG copiado: ${label}`);
+            } catch {
+                showToast(`Não foi possível copiar automaticamente (${label}).`);
+            }
+        }
+
+        function getThemePalette(theme) {
+            if (theme === 'dark') return { fg: '#f6f2e9', acc: '#c5a059', bg: '#132820', muted: '#b8c4bc' };
+            if (theme === 'rubric') return { fg: '#fbf9f4', acc: '#f0d7a2', bg: '#8f3a2b', muted: '#f3dfd9' };
+            return { fg: '#1e3a2f', acc: '#8f3a2b', bg: '#fbf9f4', muted: '#45524c' };
+        }
+
+        function buildLogoCards(list, theme, copyPrefix) {
+            const p = getThemePalette(theme);
+            return list.map((logo) => `
+                <article class="border border-rule bg-sheet overflow-hidden">
+                    <div class="grid grid-cols-1 xl:grid-cols-12">
+                        <!-- Info & Mockups (5 cols) -->
+                        <div class="xl:col-span-5 p-6 sm:p-8 border-b xl:border-b-0 xl:border-r border-rule flex flex-col justify-between gap-6">
+                            <div class="space-y-2.5">
+                                <span class="folio-label text-rubric">${logo.num} · Marca Vetorial</span>
+                                <h3 class="font-display text-3xl font-semibold text-ink leading-tight">${logo.title}</h3>
+                                <p class="text-sm font-medium text-ink">${logo.subtitle}</p>
+                                <p class="text-sm text-ink-muted leading-relaxed">${logo.note}</p>
+                            </div>
+
+                            <!-- Mock browser tab + navbar -->
+                            <div class="space-y-3 pt-4 border-t border-rule">
+                                <div class="flex items-center gap-2.5 px-3 py-2 border border-rule bg-paper-alt max-w-[260px]">
+                                    <span class="w-4 h-4 shrink-0 block">${logo.micro(p.fg, p.acc)}</span>
+                                    <span class="text-xs font-medium text-ink truncate">Fides et Ratio — Dogmas</span>
+                                </div>
+
+                                <div class="flex items-center gap-3 px-4 py-2.5 border" style="background:${p.bg}; border-color:${theme === 'paper' ? '#cfc5b0' : 'rgba(255,255,255,0.16)'};">
+                                    <span class="w-9 h-9 shrink-0 block">${logo.full(p.fg, p.acc)}</span>
+                                    <div class="leading-none">
+                                        <span class="block font-display text-xl font-semibold" style="color:${p.fg};">Fides et Ratio</span>
+                                        <span class="block folio-label text-[10px] mt-0.5" style="color:${p.acc};">Computatrum</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" data-copy-group="${copyPrefix}" data-copy-logo="${logo.id}" data-copy-kind="full" class="ctrl-btn">
+                                    Copiar SVG (Completo)
+                                </button>
+                                <button type="button" data-copy-group="${copyPrefix}" data-copy-logo="${logo.id}" data-copy-kind="micro" class="ctrl-btn">
+                                    Copiar SVG (16 px)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Size Matrix (7 cols) -->
+                        <div class="xl:col-span-7 p-6 sm:p-10 flex flex-wrap items-end justify-around gap-8 transition-colors" style="background:${p.bg}; color:${p.fg};">
+                            <figure class="flex flex-col items-center gap-3">
+                                <span class="w-4 h-4 block">${logo.micro(p.fg, p.acc)}</span>
+                                <figcaption class="font-mono text-xs" style="color:${p.muted};">16 px · Aba</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-3">
+                                <span class="w-8 h-8 block">${logo.full(p.fg, p.acc)}</span>
+                                <figcaption class="font-mono text-xs" style="color:${p.muted};">32 px · Ícone</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-3">
+                                <span class="w-16 h-16 block">${logo.full(p.fg, p.acc)}</span>
+                                <figcaption class="font-mono text-xs" style="color:${p.muted};">64 px · Card</figcaption>
+                            </figure>
+                            <figure class="flex flex-col items-center gap-3">
+                                <span class="w-40 h-40 block">${logo.full(p.fg, p.acc)}</span>
+                                <figcaption class="font-mono text-xs" style="color:${p.muted};">160 px · Selo</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function bindLogoCopy(container, list, theme) {
+            const p = getThemePalette(theme);
+            container.querySelectorAll('[data-copy-logo]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const logo = list.find((item) => item.id === btn.dataset.copyLogo);
+                    const kind = btn.dataset.copyKind;
+                    const markup = kind === 'micro' ? logo.micro(p.fg, p.acc) : logo.full(p.fg, p.acc);
+                    copyText(markup, `${logo.title} (${kind === 'micro' ? '16px' : 'completo'})`);
+                });
+            });
+        }
+
+        function renderLogos() {
+            const theme = document.getElementById('logos-svg').dataset.logoTheme || 'paper';
+            const grid = document.getElementById('logo-grid');
+            grid.innerHTML = buildLogoCards(LOGOS, theme, 'main');
+            bindLogoCopy(grid, LOGOS, theme);
+        }
+
+        function renderFusionLogos() {
+            const theme = document.getElementById('fusao').dataset.fusionLogoTheme || 'paper';
+            const grid = document.getElementById('fusion-logo-grid');
+            grid.innerHTML = buildLogoCards(FUSION_LOGOS, theme, 'fusion');
+            bindLogoCopy(grid, FUSION_LOGOS, theme);
+        }
+
+        function getIconThemeStyle(theme) {
+            if (theme === 'rubric') return 'background:#fbf9f4; border-color:#cfc5b0; color:#8f3a2b;';
+            if (theme === 'ink') return 'background:#fbf9f4; border-color:#cfc5b0; color:#17201c;';
+            if (theme === 'dark') return 'background:#131e19; border-color:#2a3d34; color:#f0ece1;';
+            return 'background:#fbf9f4; border-color:#cfc5b0; color:#1e3a2f;';
+        }
+
+        function renderIconList(gridId, list, theme) {
+            const grid = document.getElementById(gridId);
+            const tileStyle = getIconThemeStyle(theme);
+            const isDark = theme === 'dark';
+            const labelColor = isDark ? '#f0ece1' : '#17201c';
+            const mutedColor = isDark ? '#b8c4bc' : '#45524c';
+
+            grid.innerHTML = list.map((icon) => `
+                <button type="button" data-copy-icon="${icon.id}"
+                    class="border p-5 flex flex-col items-start justify-between gap-4 text-left min-h-[128px] cursor-pointer hover:border-rubric transition-colors"
+                    style="${tileStyle}">
+                    <span class="icon-glyph">${icon.svg}</span>
+                    <div class="space-y-0.5">
+                        <span class="block text-sm font-semibold" style="color:${labelColor};">${icon.name}</span>
+                        <span class="block font-mono text-[11px]" style="color:${mutedColor};">${icon.desc} · copiar</span>
+                    </div>
+                </button>
+            `).join('');
+
+            grid.querySelectorAll('[data-copy-icon]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const icon = list.find((item) => item.id === btn.dataset.copyIcon);
+                    copyText(icon.svg, icon.name);
+                });
+            });
+        }
+
+        function renderIcons() {
+            const theme = document.getElementById('icones-svg').dataset.iconTheme || 'abbey';
+            renderIconList('icon-grid', ICONS, theme);
+        }
+
+        function renderFusionIcons() {
+            const theme = document.getElementById('fusao').dataset.fusionIconTheme || 'abbey';
+            renderIconList('fusion-icon-grid', FUSION_ICONS, theme);
+        }
+
+        // Theme toggles for main logos
+        document.querySelectorAll('[data-set-logo-theme]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.getElementById('logos-svg').dataset.logoTheme = btn.dataset.setLogoTheme;
+                document.querySelectorAll('[data-set-logo-theme]').forEach((b) => {
+                    b.setAttribute('aria-pressed', String(b === btn));
+                });
+                renderLogos();
+            });
+        });
+
+        // Theme toggles for fusion logos
+        document.querySelectorAll('[data-set-fusion-logo-theme]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.getElementById('fusao').dataset.fusionLogoTheme = btn.dataset.setFusionLogoTheme;
+                document.querySelectorAll('[data-set-fusion-logo-theme]').forEach((b) => {
+                    b.setAttribute('aria-pressed', String(b === btn));
+                });
+                renderFusionLogos();
+            });
+        });
+
+        // Size toggles for ALL icons (main + fusion)
+        document.querySelectorAll('[data-set-icon-size]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.documentElement.style.setProperty('--icon-size', `${btn.dataset.setIconSize}px`);
+                document.querySelectorAll('[data-set-icon-size]').forEach((b) => {
+                    b.setAttribute('aria-pressed', String(b === btn));
+                });
+            });
+        });
+
+        // Color/background toggles for main icons
+        document.querySelectorAll('[data-set-icon-theme]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.getElementById('icones-svg').dataset.iconTheme = btn.dataset.setIconTheme;
+                document.querySelectorAll('[data-set-icon-theme]').forEach((b) => {
+                    b.setAttribute('aria-pressed', String(b === btn));
+                });
+                renderIcons();
+            });
+        });
+
+        // Color/background toggles for fusion icons
+        document.querySelectorAll('[data-set-fusion-icon-theme]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.getElementById('fusao').dataset.fusionIconTheme = btn.dataset.setFusionIconTheme;
+                document.querySelectorAll('[data-set-fusion-icon-theme]').forEach((b) => {
+                    b.setAttribute('aria-pressed', String(b === btn));
+                });
+                renderFusionIcons();
+            });
+        });
+
+        function renderRootLogos() {
+            const theme = document.getElementById('raiz-cruz').dataset.rootLogoTheme || 'paper';
+            const grid = document.getElementById('root-logo-grid');
+            grid.innerHTML = buildLogoCards(ROOT_CROSS_LOGOS, theme, 'root');
+            bindLogoCopy(grid, ROOT_CROSS_LOGOS, theme);
+        }
+
+        async function downloadSvgAsPng(svgUrl, filename) {
+            try {
+                const res = await fetch(svgUrl);
+                if (!res.ok) throw new Error('Falha ao carregar SVG');
+                const svgText = await res.text();
+                const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 1024;
+                    canvas.height = 1024;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, 1024, 1024);
+                    URL.revokeObjectURL(url);
+                    canvas.toBlob((pngBlob) => {
+                        if (!pngBlob) return showToast('Falha ao gerar PNG.');
+                        const a = document.createElement('a');
+                        a.href = URL.createObjectURL(pngBlob);
+                        a.download = filename;
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+                        showToast(`PNG 1024px exportado: ${filename}`);
+                    }, 'image/png');
+                };
+                img.onerror = () => {
+                    URL.revokeObjectURL(url);
+                    showToast('Erro ao renderizar SVG para PNG.');
+                };
+                img.src = url;
+            } catch {
+                showToast('Não foi possível exportar o PNG agora.');
+            }
+        }
+
+        document.querySelectorAll('[data-download-svg]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                downloadSvgAsPng(btn.dataset.downloadSvg, btn.dataset.downloadName);
+            });
+        });
+
+        // Theme toggles for root-cross logos
+        document.querySelectorAll('[data-set-root-logo-theme]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.getElementById('raiz-cruz').dataset.rootLogoTheme = btn.dataset.setRootLogoTheme;
+                document.querySelectorAll('[data-set-root-logo-theme]').forEach((b) => {
+                    b.setAttribute('aria-pressed', String(b === btn));
+                });
+                renderRootLogos();
+            });
+        });
+
+        const MEDALLION_ITEMS = [
+            {
+                id: 'm1-circulo',
+                num: 'M1',
+                title: 'Medalhão Circular de 4 Camadas',
+                frame: 'Anel duplo + arcos orbitais',
+                layers: 'Cruz → 2 losangos → 4 nós internos → 6 folhas',
+                note: 'A evolução mais fiel do modelo bônus: preserva os arcos orbitais e aprofunda a árvore para 4 níveis claros.',
+                file: '../assets/propostas/arvore_1_circulo_4camadas.svg'
+            },
+            {
+                id: 'm2-escudo',
+                num: 'M2',
+                title: 'Escudo Heráldico da Árvore',
+                frame: 'Escudo clássico em fio duplo',
+                layers: 'Cruz → 2 losangos → 4 nós internos → 5 folhas',
+                note: 'Moldura de brasão e defesa da fé (<em>apologética</em>). As 5 folhas acompanham naturalmente a ponta do escudo.',
+                file: '../assets/propostas/arvore_2_escudo_heraldico.svg'
+            },
+            {
+                id: 'm3-octogono',
+                num: 'M3',
+                title: 'Octógono Batismal',
+                frame: 'Octógono regular · 8 vértices',
+                layers: 'Cruz → 2 losangos → 4 nós internos → 6 folhas',
+                note: 'O número 8 na tradição cristã simboliza o oitavo dia (Ressurreição) e dialoga com selos monásticos clássicos.',
+                file: '../assets/propostas/arvore_3_octogono_batismal.svg'
+            },
+            {
+                id: 'm4-mandorla',
+                num: 'M4',
+                title: 'Mandorla Litúrgica',
+                frame: 'Vesica Piscis · arcos laterais',
+                layers: 'Cruz → 2 losangos → 4 nós internos → 5 folhas',
+                note: 'Formato medieval sagrado de proporção vertical — dá mais respiro e profundidade entre cada camada da árvore.',
+                file: '../assets/propostas/arvore_4_mandorla_vesica.svg'
+            },
+            {
+                id: 'm5-sinete',
+                num: 'M5',
+                title: 'Sinete de 12 Raios',
+                frame: 'Anel com 12 marcas + linhas de nível',
+                layers: 'Cruz → 2 losangos → 4 nós internos → 6 folhas',
+                note: 'Evoca os 12 Apóstolos e traz guias tracejadas discretas destacando visualmente cada profundidade da árvore.',
+                file: '../assets/propostas/arvore_5_sinete_rosacea.svg'
+            }
+        ];
+
+        const MEDALLION_PALETTES = {
+            'abbey-gold': { bg: '#132820', gold: '#c5a059', ivory: '#f6f2e9' },
+            'parchment-rubric': { bg: '#f6f2e9', gold: '#1e3a2f', ivory: '#8f3a2b' },
+            'night-ivory': { bg: '#111618', gold: '#9faea8', ivory: '#f6f2e9' }
+        };
+
+        const medallionSvgCache = {};
+
+        function recolorMedallionSvg(rawSvg, paletteKey) {
+            const pal = MEDALLION_PALETTES[paletteKey] || MEDALLION_PALETTES['abbey-gold'];
+            if (paletteKey === 'abbey-gold') return rawSvg;
+            return rawSvg
+                .replaceAll('#132820', '__BG__')
+                .replaceAll('#c5a059', '__GOLD__')
+                .replaceAll('#f6f2e9', '__IVORY__')
+                .replaceAll('__BG__', pal.bg)
+                .replaceAll('__GOLD__', pal.gold)
+                .replaceAll('__IVORY__', pal.ivory);
+        }
+
+        function exportRawSvgAsPng(svgText, filename) {
+            const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1024;
+                canvas.height = 1024;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, 1024, 1024);
+                URL.revokeObjectURL(url);
+                canvas.toBlob((pngBlob) => {
+                    if (!pngBlob) return showToast('Falha ao gerar PNG.');
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(pngBlob);
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+                    showToast(`PNG 1024 px exportado: ${filename}`);
+                }, 'image/png');
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(url);
+                showToast('Erro ao renderizar SVG para PNG.');
+            };
+            img.src = url;
+        }
+
+        async function loadMedallionSvgs() {
+            await Promise.all(MEDALLION_ITEMS.map(async (item) => {
+                if (medallionSvgCache[item.id]) return;
+                const res = await fetch(item.file);
+                if (res.ok) medallionSvgCache[item.id] = await res.text();
+            }));
+        }
+
+        function renderMedallions() {
+            const section = document.getElementById('serie-medalhao');
+            const paletteKey = section.dataset.medallionPalette || 'abbey-gold';
+            const pal = MEDALLION_PALETTES[paletteKey];
+            const grid = document.getElementById('medallion-grid');
+            const previewBorder = paletteKey === 'parchment-rubric' ? '#cfc5b0' : '#2a3d34';
+
+            grid.innerHTML = MEDALLION_ITEMS.map((item) => {
+                const raw = medallionSvgCache[item.id];
+                const colored = raw ? recolorMedallionSvg(raw, paletteKey) : '';
+                const svgDataUri = colored
+                    ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(colored)}`
+                    : item.file;
+                return `
+                <article class="bg-sheet border border-rule flex flex-col">
+                    <div class="p-4 border-b border-rule flex items-center justify-center transition-colors" style="background:${pal.bg};">
+                        <img src="${svgDataUri}" alt="${item.title}" class="w-full max-w-[280px] aspect-square object-contain">
+                    </div>
+                    <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <span class="folio-label text-rubric">${item.num} · ${item.frame}</span>
+                            <h3 class="font-display text-2xl font-semibold text-ink">${item.title}</h3>
+                            <p class="font-mono text-[11px] text-abbey leading-snug">${item.layers}</p>
+                            <p class="text-sm text-ink-muted leading-relaxed">${item.note}</p>
+                        </div>
+                        <div class="pt-4 border-t border-rule space-y-3">
+                            <div class="flex items-end justify-between gap-3">
+                                <div class="flex items-end gap-3">
+                                    <div class="flex flex-col items-center gap-1">
+                                        <img src="${svgDataUri}" alt="64px" class="w-14 h-14 object-cover border" style="border-color:${previewBorder};">
+                                        <span class="font-mono text-[10px] text-ink-muted">64 px</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-1">
+                                        <img src="${svgDataUri}" alt="32px" class="w-8 h-8 object-cover border" style="border-color:${previewBorder};">
+                                        <span class="font-mono text-[10px] text-ink-muted">32 px</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-1">
+                                        <img src="${svgDataUri}" alt="16px" class="w-4 h-4 object-cover border" style="border-color:${previewBorder};">
+                                        <span class="font-mono text-[10px] text-ink-muted">16 px</span>
+                                    </div>
+                                </div>
+                                <a href="${item.file}" target="_blank"
+                                    class="inline-flex items-center min-h-[44px] text-xs font-semibold text-abbey hover:text-rubric underline underline-offset-4 shrink-0">
+                                    Abrir SVG ↗
+                                </a>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" data-copy-medallion="${item.id}" class="ctrl-btn text-xs px-2">Copiar SVG</button>
+                                <button type="button" data-dl-medallion="${item.id}" class="ctrl-btn text-xs px-2">Baixar PNG 1024px</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+
+            grid.querySelectorAll('[data-copy-medallion]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const item = MEDALLION_ITEMS.find((m) => m.id === btn.dataset.copyMedallion);
+                    const raw = medallionSvgCache[item.id];
+                    if (!raw) return showToast('SVG ainda carregando.');
+                    copyText(recolorMedallionSvg(raw, paletteKey), `${item.title} (${paletteKey})`);
+                });
+            });
+
+            grid.querySelectorAll('[data-dl-medallion]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const item = MEDALLION_ITEMS.find((m) => m.id === btn.dataset.dlMedallion);
+                    const raw = medallionSvgCache[item.id];
+                    if (!raw) return showToast('SVG ainda carregando.');
+                    exportRawSvgAsPng(recolorMedallionSvg(raw, paletteKey), `${item.id}_${paletteKey}.png`);
+                });
+            });
+        }
+
+        document.querySelectorAll('[data-set-medallion-palette]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.getElementById('serie-medalhao').dataset.medallionPalette = btn.dataset.setMedallionPalette;
+                document.querySelectorAll('[data-set-medallion-palette]').forEach((b) => {
+                    b.setAttribute('aria-pressed', String(b === btn));
+                });
+                renderMedallions();
+            });
+        });
+
+        const MINIMAL_GROUPS = [
+            {
+                label: 'Grupo A · Cruz + Grafo',
+                subtitle: 'Três reduções geométricas da fé e da dedução lógica.',
+                items: [
+                    {
+                        id: 'min_01_cruz_nos',
+                        code: 'M01',
+                        title: 'Cruz de Nós',
+                        file: '../assets/propostas/min_01_cruz_nos.svg',
+                        note: 'Cruz latina com 4 nós vazados nas pontas e eixo central em rubrica.'
+                    },
+                    {
+                        id: 'min_02_cruz_turnstile',
+                        code: 'M02',
+                        title: 'Cruz-Dedução (⊢)',
+                        file: '../assets/propostas/min_02_cruz_turnstile.svg',
+                        note: 'O símbolo lógico de prova estendido em cruz apontando para a conclusão.'
+                    },
+                    {
+                        id: 'min_03_cruz_raiz_y',
+                        code: 'M03',
+                        title: 'Cruz-Raiz Mínima',
+                        file: '../assets/propostas/min_03_cruz_raiz_y.svg',
+                        note: 'Pequena cruz na base que se abre em dois ramos de grafo para cima.'
+                    }
+                ]
+            },
+            {
+                label: 'Grupo B · Cruz + Asas',
+                subtitle: 'Referência direta a Fides et Ratio: as duas asas que elevam à verdade.',
+                items: [
+                    {
+                        id: 'min_04_asas_abertas',
+                        code: 'M04',
+                        title: 'Duas Asas & Cruz',
+                        file: '../assets/propostas/min_04_asas_abertas.svg',
+                        note: 'Cruz fina central flanqueada por asas abertas em dois traços limpos.'
+                    },
+                    {
+                        id: 'min_05_asas_voo_v',
+                        code: 'M05',
+                        title: 'Voo Geométrico',
+                        file: '../assets/propostas/min_05_asas_voo_v.svg',
+                        note: 'Pares simétricos de curvas em V sustentando uma cruz suspensa.'
+                    },
+                    {
+                        id: 'min_06_asas_ogiva',
+                        code: 'M06',
+                        title: 'Asas em Arco Ogival',
+                        file: '../assets/propostas/min_06_asas_ogiva.svg',
+                        note: 'Duas asas curvas que evocam um arco gótico aberto abraçando a cruz.'
+                    }
+                ]
+            },
+            {
+                label: 'Grupo C · Cruz + Asas + Grafo',
+                subtitle: 'Três fusões simples reunindo os três símbolos no mesmo traço.',
+                items: [
+                    {
+                        id: 'min_07_asas_grafo',
+                        code: 'M07',
+                        title: 'Asas de Grafo',
+                        file: '../assets/propostas/min_07_asas_grafo.svg',
+                        note: 'Triângulos vazados com vértices nas pontas formando asas ao redor da cruz.'
+                    },
+                    {
+                        id: 'min_08_losango_alado',
+                        code: 'M08',
+                        title: 'Losango-Grafo Alado',
+                        file: '../assets/propostas/min_08_losango_alado.svg',
+                        note: 'Núcleo em losango com 4 nós, cruz interna e duas asas curvas externas.'
+                    },
+                    {
+                        id: 'min_09_cruz_prolog_asas',
+                        code: 'M09',
+                        title: 'Cruz, Asas & Dois Pontos',
+                        file: '../assets/propostas/min_09_cruz_prolog_asas.svg',
+                        note: 'Arcos leves de asa protegendo dois nós (Escritura e Tradição) ao lado da cruz.'
+                    }
+                ]
+            }
+        ];
+
+        const MINIMAL_PALETTES = {
+            'paper-abbey': { bg: '#fbf9f4', primary: '#1e3a2f', accent: '#8f3a2b', border: '#cfc5b0' },
+            'paper-rubric': { bg: '#fbf9f4', primary: '#8f3a2b', accent: '#1e3a2f', border: '#cfc5b0' },
+            'abbey-gold': { bg: '#132820', primary: '#f6f2e9', accent: '#c5a059', border: '#2a3d34' },
+            'night-ivory': { bg: '#131e19', primary: '#f0ece1', accent: '#9fe6c3', border: '#2a3d34' }
+        };
+
+        const minimalSvgCache = {};
+
+        function recolorMinimalSvg(rawSvg, paletteKey) {
+            const pal = MINIMAL_PALETTES[paletteKey] || MINIMAL_PALETTES['paper-abbey'];
+            if (paletteKey === 'paper-abbey') return rawSvg;
+            return rawSvg
+                .replaceAll('#1e3a2f', '__PRI__')
+                .replaceAll('#8f3a2b', '__ACC__')
+                .replaceAll('#fbf9f4', '__BG__')
+                .replaceAll('__PRI__', pal.primary)
+                .replaceAll('__ACC__', pal.accent)
+                .replaceAll('__BG__', pal.bg);
+        }
+
+        function exportMinimalSvgAsPng(svgText, bgHex, filename) {
+            const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1024;
+                canvas.height = 1024;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = bgHex;
+                ctx.fillRect(0, 0, 1024, 1024);
+                ctx.drawImage(img, 0, 0, 1024, 1024);
+                URL.revokeObjectURL(url);
+                canvas.toBlob((pngBlob) => {
+                    if (!pngBlob) return showToast('Falha ao gerar PNG.');
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(pngBlob);
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+                    showToast(`PNG 1024 px exportado: ${filename}`);
+                }, 'image/png');
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(url);
+                showToast('Erro ao renderizar SVG para PNG.');
+            };
+            img.src = url;
+        }
+
+        async function loadMinimalSvgs() {
+            const allItems = MINIMAL_GROUPS.flatMap((g) => g.items);
+            await Promise.all(allItems.map(async (item) => {
+                if (minimalSvgCache[item.id]) return;
+                const res = await fetch(item.file);
+                if (res.ok) minimalSvgCache[item.id] = await res.text();
+            }));
+        }
+
+        function renderMinimalStudies() {
+            const section = document.getElementById('estudos-minimalistas');
+            const paletteKey = section.dataset.minimalPalette || 'paper-abbey';
+            const pal = MINIMAL_PALETTES[paletteKey];
+            const container = document.getElementById('minimal-groups');
+            const allItems = MINIMAL_GROUPS.flatMap((g) => g.items);
+
+            container.innerHTML = MINIMAL_GROUPS.map((group) => `
+                <div class="space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-rule pb-3">
+                        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">${group.label}</h3>
+                        <p class="text-xs text-ink-muted">${group.subtitle}</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        ${group.items.map((item) => {
+                            const raw = minimalSvgCache[item.id];
+                            const colored = raw ? recolorMinimalSvg(raw, paletteKey) : '';
+                            const svgDataUri = colored
+                                ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(colored)}`
+                                : item.file;
+                            return `
+                            <article class="bg-sheet border border-rule flex flex-col">
+                                <div class="p-8 border-b border-rule flex items-center justify-center transition-colors" style="background:${pal.bg};">
+                                    <img src="${svgDataUri}" alt="${item.code} · ${item.title}" class="w-40 h-40 object-contain">
+                                </div>
+                                <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                                    <div class="space-y-1.5">
+                                        <span class="folio-label text-rubric">${item.code}</span>
+                                        <h4 class="font-display text-2xl font-semibold text-ink">${item.title}</h4>
+                                        <p class="text-sm text-ink-muted leading-relaxed">${item.note}</p>
+                                    </div>
+                                    <div class="pt-4 border-t border-rule space-y-3">
+                                        <div class="flex items-end justify-between gap-3">
+                                            <div class="flex items-end gap-3">
+                                                <div class="flex flex-col items-center gap-1">
+                                                    <div class="w-16 h-16 flex items-center justify-center border" style="background:${pal.bg}; border-color:${pal.border};">
+                                                        <img src="${svgDataUri}" alt="64px" class="w-14 h-14 object-contain">
+                                                    </div>
+                                                    <span class="font-mono text-[10px] text-ink-muted">64 px</span>
+                                                </div>
+                                                <div class="flex flex-col items-center gap-1">
+                                                    <div class="w-8 h-8 flex items-center justify-center border" style="background:${pal.bg}; border-color:${pal.border};">
+                                                        <img src="${svgDataUri}" alt="32px" class="w-7 h-7 object-contain">
+                                                    </div>
+                                                    <span class="font-mono text-[10px] text-ink-muted">32 px</span>
+                                                </div>
+                                                <div class="flex flex-col items-center gap-1">
+                                                    <div class="w-5 h-5 flex items-center justify-center border" style="background:${pal.bg}; border-color:${pal.border};">
+                                                        <img src="${svgDataUri}" alt="16px" class="w-4 h-4 object-contain">
+                                                    </div>
+                                                    <span class="font-mono text-[10px] text-ink-muted">16 px</span>
+                                                </div>
+                                            </div>
+                                            <a href="${item.file}" target="_blank"
+                                                class="inline-flex items-center min-h-[44px] text-xs font-semibold text-abbey hover:text-rubric underline underline-offset-4 shrink-0">
+                                                Abrir SVG ↗
+                                            </a>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <button type="button" data-copy-minimal="${item.id}" class="ctrl-btn text-xs px-2">Copiar SVG</button>
+                                            <button type="button" data-dl-minimal="${item.id}" class="ctrl-btn text-xs px-2">Baixar PNG 1024px</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>`;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            container.querySelectorAll('[data-copy-minimal]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const item = allItems.find((m) => m.id === btn.dataset.copyMinimal);
+                    const raw = minimalSvgCache[item.id];
+                    if (!raw) return showToast('SVG ainda carregando.');
+                    copyText(recolorMinimalSvg(raw, paletteKey), `${item.code} · ${item.title} (${paletteKey})`);
+                });
+            });
+
+            container.querySelectorAll('[data-dl-minimal]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const item = allItems.find((m) => m.id === btn.dataset.dlMinimal);
+                    const raw = minimalSvgCache[item.id];
+                    if (!raw) return showToast('SVG ainda carregando.');
+                    exportMinimalSvgAsPng(recolorMinimalSvg(raw, paletteKey), pal.bg, `${item.id}_${paletteKey}.png`);
+                });
+            });
+        }
+
+        document.querySelectorAll('[data-set-minimal-palette]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.getElementById('estudos-minimalistas').dataset.minimalPalette = btn.dataset.setMinimalPalette;
+                document.querySelectorAll('[data-set-minimal-palette]').forEach((b) => {
+                    b.setAttribute('aria-pressed', String(b === btn));
+                });
+                renderMinimalStudies();
+            });
+        });
+
+        const HYBRID_VARIATION_SERIES = [
+            {
+                num: 'Série 1',
+                title: 'Chaves + Grafo',
+                subtitle: 'Chaves de São Pedro cruzadas com rede epistêmica e cruz latina central.',
+                original: '../assets/propostas/fusao_chaves_grafo.png',
+                originalLabel: 'Original · fusao_chaves_grafo.png',
+                items: [
+                    {
+                        code: '1A',
+                        title: 'Chaves + Grafo Ultra-Limpo',
+                        file: '../assets/propostas/var1_chaves_grafo_a.svg',
+                        format: 'SVG',
+                        note: 'Chaves geométricas em ouro, nós amplos em marfim e cruz latina central destacada.'
+                    },
+                    {
+                        code: '1B',
+                        title: 'Escudo Heráldico',
+                        file: '../assets/propostas/var1_chaves_grafo_b.png',
+                        format: 'PNG',
+                        note: 'Chaves-grafo e cruz central emolduradas por escudo ogival duplo em ouro e marfim.'
+                    },
+                    {
+                        code: '1C',
+                        title: 'Chaves Aladas de Grafo',
+                        file: '../assets/propostas/var1_chaves_grafo_c.png',
+                        format: 'PNG',
+                        note: 'Dentes das chaves estilizados como asas geométricas (Fides et Ratio) em torno da rede.'
+                    },
+                    {
+                        code: '1D',
+                        title: 'Anel Orbital de Grafo',
+                        file: '../assets/propostas/var1_chaves_grafo_d.png',
+                        format: 'PNG',
+                        note: 'Círculo com 8 nós orbitais equilibrando as chaves e a cruz dourada no cruzamento.'
+                    }
+                ]
+            },
+            {
+                num: 'Série 2',
+                title: 'Arco Ogival + Árvore',
+                subtitle: 'Arco gótico de catedral abrigando árvore de prova formal e cruz.',
+                original: '../assets/propostas/fusao_arvore_catedral.png',
+                originalLabel: 'Original · fusao_arvore_catedral.png',
+                items: [
+                    {
+                        code: '2A',
+                        title: 'Cruz-Raiz no Arco',
+                        file: '../assets/propostas/var2_arvore_catedral_a.png',
+                        format: 'PNG',
+                        note: 'Cruz em marfim na base funcionando como raiz de uma árvore binária de 3 níveis.'
+                    },
+                    {
+                        code: '2B',
+                        title: 'Lanceta Minimalista',
+                        file: '../assets/propostas/var2_arvore_catedral_b.png',
+                        format: 'PNG',
+                        note: 'Arco único em ouro com árvore de 2 níveis e respiro amplo — nítida até em 24 px.'
+                    },
+                    {
+                        code: '2C',
+                        title: 'Vitral Alado',
+                        file: '../assets/propostas/var2_arvore_catedral_c.png',
+                        format: 'PNG',
+                        note: 'Nervuras curvas simétricas estilo vitral conectando os nós da demonstração.'
+                    },
+                    {
+                        code: '2D',
+                        title: 'Catedral 4 Camadas',
+                        file: '../assets/propostas/var2_arvore_catedral_d.png',
+                        format: 'PNG',
+                        note: 'Árvore de decisão em 4 níveis com losangos dourados internos e 8 folhas em marfim.'
+                    }
+                ]
+            },
+            {
+                num: 'Série 3',
+                title: 'Ex-Libris Octogonal & Hexagonal',
+                subtitle: 'Selo geométrico de biblioteca com chaves cruzadas e árvore de prova em Abadia & Ouro.',
+                original: '../assets/propostas/fusao_chaves_arvore_exlibris.png',
+                originalLabel: 'Original · fusao_chaves_arvore_exlibris.png',
+                items: [
+                    {
+                        code: '3A',
+                        title: 'Ex-Libris Clássico',
+                        file: '../assets/propostas/var3_exlibris_a.png',
+                        format: 'PNG',
+                        note: 'Octógono duplo com filetes clássicos, chaves em marfim e árvore em ouro e marfim.'
+                    },
+                    {
+                        code: '3B',
+                        title: 'Octógono Geométrico Puro',
+                        file: '../assets/propostas/var3_exlibris_b.png',
+                        format: 'PNG',
+                        note: 'Moldura octogonal limpa, chaves em ouro atrás da árvore em marfim e cruz no topo.'
+                    },
+                    {
+                        code: '3C',
+                        title: 'Octógono Cruz-Raiz',
+                        file: '../assets/propostas/var3_exlibris_c.png',
+                        format: 'PNG',
+                        note: 'Chaves em X cruzadas com cruz em marfim na base abrindo a árvore para o topo.'
+                    },
+                    {
+                        code: '3D',
+                        title: 'Selo Hexagonal Minimalista',
+                        file: '../assets/propostas/var3_exlibris_d.png',
+                        format: 'PNG',
+                        note: 'Moldura hexagonal dupla com chaves reduzidas, árvore de 5 nós e cruz superior.'
+                    }
+                ]
+            },
+            {
+                num: 'Série 4',
+                title: 'Astrolábio Magistério & Rede',
+                subtitle: 'Selo circular graduado unindo chaves cruzadas, constelações lógicas e cruz.',
+                original: '../assets/propostas/fusao_magisterio_rede.png',
+                originalLabel: 'Original · fusao_magisterio_rede.png',
+                items: [
+                    {
+                        code: '4A',
+                        title: 'Astrolábio Minimalista',
+                        file: '../assets/propostas/var4_magisterio_rede_a.png',
+                        format: 'PNG',
+                        note: 'Anel duplo limpo, chaves em ouro, cruz central em círculo e 4 nós cardinais.'
+                    },
+                    {
+                        code: '4B',
+                        title: 'Rosácea-Grafo & Chaves',
+                        file: '../assets/propostas/var4_magisterio_rede_b.svg',
+                        format: 'SVG',
+                        note: '4 constelações em losango convergindo no cubo central de cruz e chaves cruzadas.'
+                    },
+                    {
+                        code: '4C',
+                        title: 'Astrolábio & Asas Geométricas',
+                        file: '../assets/propostas/var4_magisterio_rede_c.svg',
+                        format: 'SVG',
+                        note: 'Cruz central em marfim com asas escalonadas de grafo dentro da bússola dourada.'
+                    },
+                    {
+                        code: '4D',
+                        title: 'Astrolábio & Árvore de Prova',
+                        file: '../assets/propostas/var4_magisterio_rede_d.svg',
+                        format: 'SVG',
+                        note: 'Chaves cruzadas enquadrando árvore de 3 níveis enraizada numa cruz na base.'
+                    }
+                ]
+            }
+        ];
+
+        function renderHybridVariations() {
+            const container = document.getElementById('hybrid-variations-container');
+            if (!container) return;
+
+            container.innerHTML = HYBRID_VARIATION_SERIES.map((series) => `
+                <div class="space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-rule pb-4">
+                        <div class="flex items-center gap-4">
+                            <a href="${series.original}" target="_blank" title="${series.originalLabel}" class="shrink-0">
+                                <img src="${series.original}" alt="${series.originalLabel}"
+                                    class="w-14 h-14 object-cover border border-studio-rule bg-[#132820]">
+                            </a>
+                            <div class="space-y-0.5">
+                                <span class="folio-label text-rubric">${series.num} · Base original</span>
+                                <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink leading-tight">${series.title}</h3>
+                                <p class="text-xs text-ink-muted">${series.subtitle}</p>
+                            </div>
+                        </div>
+                        <a href="${series.original}" target="_blank"
+                            class="inline-flex items-center min-h-[40px] text-xs font-semibold text-abbey hover:text-rubric underline underline-offset-4 shrink-0">
+                            Ver original ↗
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        ${series.items.map((item) => {
+                            const isSvg = item.format === 'SVG';
+                            const badgeStyle = isSvg
+                                ? 'background:#e5ecf2;color:#23435c;border:1px solid #b8cad8;'
+                                : 'background:#1e3a2f;color:#fbf9f4;';
+                            const downloadName = item.file.split('/').pop();
+                            return `
+                            <article class="bg-sheet border border-rule flex flex-col">
+                                <div class="aspect-square flex items-center justify-center border-b border-rule overflow-hidden" style="background:#132820;">
+                                    <img src="${item.file}" alt="${item.code} · ${item.title}" class="w-full h-full object-contain">
+                                </div>
+                                <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
+                                    <div class="space-y-1.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="folio-label text-rubric font-semibold">${item.code}</span>
+                                            <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5" style="${badgeStyle}">${isSvg ? 'SVG vetorial' : 'PNG 1024 px'}</span>
+                                        </div>
+                                        <h4 class="font-display text-xl font-semibold text-ink leading-snug">${item.title}</h4>
+                                        <p class="text-xs text-ink-muted leading-relaxed">${item.note}</p>
+                                    </div>
+                                    <div class="pt-3 border-t border-rule space-y-2.5">
+                                        <div class="flex items-end justify-between gap-2">
+                                            <div class="flex items-end gap-2">
+                                                <div class="flex flex-col items-center gap-0.5">
+                                                    <img src="${item.file}" alt="48px" class="w-12 h-12 object-cover border border-studio-rule bg-[#132820]">
+                                                    <span class="font-mono text-[10px] text-ink-muted">48</span>
+                                                </div>
+                                                <div class="flex flex-col items-center gap-0.5">
+                                                    <img src="${item.file}" alt="24px" class="w-6 h-6 object-cover border border-studio-rule bg-[#132820]">
+                                                    <span class="font-mono text-[10px] text-ink-muted">24</span>
+                                                </div>
+                                                <div class="flex flex-col items-center gap-0.5">
+                                                    <img src="${item.file}" alt="16px" class="w-4 h-4 object-cover border border-studio-rule bg-[#132820]">
+                                                    <span class="font-mono text-[10px] text-ink-muted">16</span>
+                                                </div>
+                                            </div>
+                                            <a href="${item.file}" target="_blank"
+                                                class="inline-flex items-center min-h-[36px] text-xs font-semibold text-abbey hover:text-rubric underline underline-offset-4 shrink-0">
+                                                Abrir ↗
+                                            </a>
+                                        </div>
+                                        ${isSvg
+                                            ? `<button type="button" data-dl-var-svg="${item.file}" data-dl-var-name="${downloadName.replace('.svg', '.png')}" class="ctrl-btn w-full text-xs px-2">Baixar PNG 1024px</button>`
+                                            : `<a href="${item.file}" download="${downloadName}" class="ctrl-btn w-full text-xs px-2">Baixar PNG</a>`
+                                        }
+                                    </div>
+                                </div>
+                            </article>`;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            container.querySelectorAll('[data-dl-var-svg]').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const url = btn.dataset.dlVarSvg;
+                    const outName = btn.dataset.dlVarName;
+                    try {
+                        const res = await fetch(url);
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        const svgText = await res.text();
+                        exportRawSvgAsPng(svgText, outName);
+                    } catch (err) {
+                        showToast('Erro ao carregar SVG para exportação.');
+                    }
+                });
+            });
+        }
+
+        renderHybridVariations();
+        loadMinimalSvgs().then(renderMinimalStudies);
+        loadMedallionSvgs().then(renderMedallions);
+        renderRootLogos();
+        renderFusionLogos();
+        renderFusionIcons();
+        renderLogos();
+        renderIcons();
+    </script>
+</body>
+
+</html>

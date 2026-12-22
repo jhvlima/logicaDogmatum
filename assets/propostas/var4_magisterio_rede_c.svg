@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" fill="#132820"/>
+  <!-- Graduated double-ring astrolabe -->
+  <circle cx="256" cy="256" r="212" stroke="#c5a059" stroke-width="7"/>
+  <circle cx="256" cy="256" r="186" stroke="#f6f2e9" stroke-width="4.5"/>
+  <!-- 20 compass tick marks -->
+  <g stroke="#c5a059" stroke-width="4" stroke-linecap="round">
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(15 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(30 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(45 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(60 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(75 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(105 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(120 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(135 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(150 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(165 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(195 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(210 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(225 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(240 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(255 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(285 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(300 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(315 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(330 256 256)"/>
+    <line x1="256" y1="70" x2="256" y2="54" transform="rotate(345 256 256)"/>
+  </g>
+  <!-- 4 Ivory cardinal diamonds -->
+  <polygon points="256,33 267,44 256,55 245,44" fill="#f6f2e9"/>
+  <polygon points="256,457 267,468 256,479 245,468" fill="#f6f2e9"/>
+  <polygon points="33,256 44,245 55,256 44,267" fill="#f6f2e9"/>
+  <polygon points="457,256 468,245 479,256 468,267" fill="#f6f2e9"/>
+  <!-- Symmetrical graph-wings edges (ivory) -->
+  <g stroke="#f6f2e9" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M256 256 L112 200 L128 264 L166 312 L256 256"/>
+    <path d="M256 256 L400 200 L384 264 L346 312 L256 256"/>
+  </g>
+  <!-- Stepped gold wing bars -->
+  <g stroke="#c5a059" stroke-width="11" stroke-linecap="round">
+    <!-- Left wing -->
+    <line x1="234" y1="244" x2="118" y2="202"/>
+    <line x1="228" y1="264" x2="134" y2="264"/>
+    <line x1="234" y1="284" x2="170" y2="309"/>
+    <!-- Right wing -->
+    <line x1="278" y1="244" x2="394" y2="202"/>
+    <line x1="284" y1="264" x2="378" y2="264"/>
+    <line x1="278" y1="284" x2="342" y2="309"/>
+  </g>
+  <!-- Wing tip nodes -->
+  <circle cx="112" cy="200" r="10" fill="#132820" stroke="#f6f2e9" stroke-width="5"/>
+  <circle cx="128" cy="264" r="10" fill="#132820" stroke="#f6f2e9" stroke-width="5"/>
+  <circle cx="166" cy="312" r="10" fill="#132820" stroke="#f6f2e9" stroke-width="5"/>
+  <circle cx="400" cy="200" r="10" fill="#132820" stroke="#f6f2e9" stroke-width="5"/>
+  <circle cx="384" cy="264" r="10" fill="#132820" stroke="#f6f2e9" stroke-width="5"/>
+  <circle cx="346" cy="312" r="10" fill="#132820" stroke="#f6f2e9" stroke-width="5"/>
+  <!-- Bold centered ivory Latin cross -->
+  <path d="M256 138 V374 M206 206 H306" stroke="#f6f2e9" stroke-width="15" stroke-linecap="square"/>
+  <!-- Central gold hub ring -->
+  <circle cx="256" cy="256" r="22" fill="#132820" stroke="#c5a059" stroke-width="8"/>
+  <circle cx="256" cy="256" r="7" fill="#f6f2e9"/>
+</svg>

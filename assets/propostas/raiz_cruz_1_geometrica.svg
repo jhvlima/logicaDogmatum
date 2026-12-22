@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <rect width="240" height="240" fill="#132820"/>
+
+  <!-- Subtle architectural axis hairline -->
+  <line x1="120" y1="24" x2="120" y2="216" stroke="#2a4338" stroke-width="0.9" stroke-dasharray="2 5"/>
+  <line x1="36" y1="184" x2="204" y2="184" stroke="#2a4338" stroke-width="0.9"/>
+
+  <!-- Tree branches: Cross root -> Diamond decision gates -> Leaf nodes -->
+  <g stroke="#c5a059" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Root stem to split pivot -->
+    <line x1="120" y1="90" x2="120" y2="104"/>
+    <!-- Pivot to Left & Right Decision Diamonds -->
+    <line x1="120" y1="104" x2="78" y2="126"/>
+    <line x1="120" y1="104" x2="162" y2="126"/>
+    <!-- Left Diamond to Leaves 1 & 2 -->
+    <line x1="78" y1="154" x2="48" y2="176"/>
+    <line x1="78" y1="154" x2="96" y2="176"/>
+    <!-- Right Diamond to Leaves 3 & 4 -->
+    <line x1="162" y1="154" x2="144" y2="176"/>
+    <line x1="162" y1="154" x2="192" y2="176"/>
+  </g>
+
+  <!-- Faint deductive connector hairlines between leaves -->
+  <g stroke="#f6f2e9" stroke-width="0.9" opacity="0.35">
+    <line x1="60" y1="184" x2="84" y2="184"/>
+    <line x1="108" y1="184" x2="132" y2="184"/>
+    <line x1="156" y1="184" x2="180" y2="184"/>
+  </g>
+
+  <!-- Root: Radiant Latin Cross (hollow ivory outline + matte gold core) -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M114 32 H126 V50 H144 V62 H126 V90 H114 V62 H96 V50 H114 Z" fill="#132820" stroke="#f6f2e9" stroke-width="2.6"/>
+    <path d="M120 39 V83 M103 56 H137" stroke="#c5a059" stroke-width="2"/>
+    <circle cx="120" cy="56" r="2.2" fill="#f6f2e9"/>
+  </g>
+
+  <!-- Small split pivot node -->
+  <circle cx="120" cy="104" r="4" fill="#c5a059"/>
+  <circle cx="120" cy="104" r="1.5" fill="#132820"/>
+
+  <!-- Two Diamond Decision Gates (◇) -->
+  <g stroke="#c5a059" stroke-width="2.4" stroke-linejoin="round">
+    <polygon points="78,122 94,138 78,154 62,138" fill="#132820"/>
+    <polygon points="162,122 178,138 162,154 146,138" fill="#132820"/>
+  </g>
+  <g fill="#f6f2e9">
+    <circle cx="78" cy="138" r="3"/>
+    <circle cx="162" cy="138" r="3"/>
+  </g>
+
+  <!-- Four Hollow Circular Leaf Nodes -->
+  <g fill="#132820" stroke="#f6f2e9" stroke-width="2.6">
+    <circle cx="48" cy="184" r="11"/>
+    <circle cx="96" cy="184" r="11"/>
+    <circle cx="144" cy="184" r="11"/>
+    <circle cx="192" cy="184" r="11"/>
+  </g>
+  <g fill="#c5a059">
+    <circle cx="48" cy="184" r="3.2"/>
+    <circle cx="96" cy="184" r="3.2"/>
+    <circle cx="144" cy="184" r="3.2"/>
+    <circle cx="192" cy="184" r="3.2"/>
+  </g>
+
+  <!-- Crisp base colophon line & diamond -->
+  <line x1="68" y1="208" x2="172" y2="208" stroke="#c5a059" stroke-width="1" opacity="0.65"/>
+  <polygon points="120,204.5 123.5,208 120,211.5 116.5,208" fill="#c5a059"/>
+</svg>

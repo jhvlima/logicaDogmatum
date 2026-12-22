@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" fill="none">
+  <rect width="320" height="320" fill="#132820"/>
+
+  <!-- Subtle Flanking Orbital Arcs & Dots -->
+  <g stroke="#c5a059" stroke-width="1.1" stroke-linecap="round" opacity="0.65">
+    <path d="M 78 72 A 128 128 0 0 0 78 248"/>
+    <path d="M 242 72 A 128 128 0 0 1 242 248"/>
+  </g>
+  <g fill="#c5a059">
+    <circle cx="32" cy="160" r="2.5"/>
+    <circle cx="288" cy="160" r="2.5"/>
+    <circle cx="78" cy="72" r="2"/>
+    <circle cx="242" cy="72" r="2"/>
+    <circle cx="78" cy="248" r="2"/>
+    <circle cx="242" cy="248" r="2"/>
+  </g>
+
+  <!-- Double Sacred Mandorla (Vesica Piscis) -->
+  <path d="M160 24 C236 74 260 120 260 160 C260 200 236 246 160 296 C84 246 60 200 60 160 C60 120 84 74 160 24 Z"
+        stroke="#c5a059" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M160 36 C227 81 248 123 248 160 C248 197 227 239 160 284 C93 239 72 197 72 160 C72 123 93 81 160 36 Z"
+        stroke="#f6f2e9" stroke-width="1.15" stroke-linejoin="round"/>
+
+  <!-- Tree Branches (Deep vertical 4-layer tree inside the Mandorla) -->
+  <g stroke="#c5a059" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="160" y1="108" x2="160" y2="122"/>
+    <line x1="160" y1="122" x2="124" y2="142"/>
+    <line x1="160" y1="122" x2="196" y2="142"/>
+    <!-- L1 -> L2 Internal Circular Nodes -->
+    <line x1="124" y1="162" x2="104" y2="180"/>
+    <line x1="124" y1="162" x2="142" y2="180"/>
+    <line x1="196" y1="162" x2="178" y2="180"/>
+    <line x1="196" y1="162" x2="216" y2="180"/>
+    <!-- L2 -> L3 Five Luminous Leaf Nodes converging into lower point -->
+    <line x1="104" y1="194" x2="112" y2="212"/>
+    <line x1="142" y1="194" x2="134" y2="226"/>
+    <line x1="142" y1="194" x2="160" y2="240"/>
+    <line x1="178" y1="194" x2="160" y2="240"/>
+    <line x1="178" y1="194" x2="186" y2="226"/>
+    <line x1="216" y1="194" x2="208" y2="212"/>
+  </g>
+
+  <!-- LEVEL 0: Root Cross (Luminous Ivory Outline) -->
+  <path d="M155.5 58 H164.5 V72 H178 V81 H164.5 V108 H155.5 V81 H142 V72 H155.5 Z"
+        fill="#132820" stroke="#f6f2e9" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- Split Pivot -->
+  <circle cx="160" cy="122" r="2.6" fill="#c5a059"/>
+
+  <!-- LEVEL 1: Two Decision Diamonds -->
+  <g fill="#132820" stroke="#c5a059" stroke-width="2.2" stroke-linejoin="round">
+    <polygon points="124,136 137,149 124,162 111,149"/>
+    <polygon points="196,136 209,149 196,162 183,149"/>
+  </g>
+  <g fill="#f6f2e9">
+    <circle cx="124" cy="149" r="2.3"/>
+    <circle cx="196" cy="149" r="2.3"/>
+  </g>
+
+  <!-- LEVEL 2: Four Internal Nodes -->
+  <g fill="#132820" stroke="#c5a059" stroke-width="2">
+    <circle cx="104" cy="186" r="7.5"/>
+    <circle cx="142" cy="186" r="7.5"/>
+    <circle cx="178" cy="186" r="7.5"/>
+    <circle cx="216" cy="186" r="7.5"/>
+  </g>
+  <g fill="#c5a059">
+    <circle cx="104" cy="186" r="2.1"/>
+    <circle cx="142" cy="186" r="2.1"/>
+    <circle cx="178" cy="186" r="2.1"/>
+    <circle cx="216" cy="186" r="2.1"/>
+  </g>
+
+  <!-- LEVEL 3: Five Luminous Leaf Nodes -->
+  <g fill="#132820" stroke="#f6f2e9" stroke-width="2.4">
+    <circle cx="112" cy="218" r="9"/>
+    <circle cx="134" cy="236" r="9"/>
+    <circle cx="160" cy="252" r="10"/>
+    <circle cx="186" cy="236" r="9"/>
+    <circle cx="208" cy="218" r="9"/>
+  </g>
+</svg>
