@@ -1,0 +1,19 @@
+{
+  "name": "dogmas-da-logica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fides et Ratio Computatrum — Base formal de dogmas católicos em Prolog e interface editorial estática",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/styles/main.css -o ./assets/css/site.css --minify",
+    "watch:css": "tailwindcss -i ./src/styles/main.css -o ./assets/css/site.css --watch",
+    "build": "npm run build:css",
+    "dev": "python3 tools/editor_local/servidor.py --port 8765",
+    "test:editor": "python3 -m unittest discover -s tests -p 'test_editor_local.py' -v",
+    "test:prolog": "LC_ALL=C.UTF-8 swipl -q -s tests/tracador_tests.pl",
+    "test:refs": "python3 scripts/organizar_referencias_livros.py --check",
+    "test": "npm run test:editor && npm run test:prolog && npm run test:refs"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

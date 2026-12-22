@@ -1,1061 +1,633 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="h-full scroll-smooth">
+<html lang="pt-BR" class="page-landing scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Fides et Ratio Computatrum: Análise Teológica Lógica</title>
-    <!-- Favicon Icon -->
+    <title>Fides et Ratio Computatrum — Dogmas da Lógica</title>
     <link rel="icon" type="image/png" href="assets/favicon.png">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cinzel, Inter, JetBrains Mono -->
+    <link rel="stylesheet" href="assets/css/site.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        abbey: {
-                            50: '#f4f1ea',
-                            100: '#eae5d9',
-                            200: '#d4ccb8',
-                            600: '#2d4a3e',
-                            700: '#1c3329',
-                            900: '#1a2421',
-                        },
-                        bronze: {
-                            400: '#d4af37',
-                            500: '#b8860b',
-                            600: '#8b6508',
-                        }
-                    },
-                    fontFamily: {
-                        cinzel: ['Cinzel', 'serif'],
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        html,
-        body {
-            height: 100%;
-            background-color: #f4f1ea;
-            /* Suavizador ajustável: altere o 0.80 para aumentar (ex: 0.90) ou diminuir a suavidade */
-            background-image: linear-gradient(rgba(244, 241, 234, 0.70), rgba(244, 241, 234, 0.70)), url('assets/sacred_pattern_bg.png');
-            background-repeat: repeat;
-            background-size: 400px 400px;
-            background-attachment: fixed;
-            color: #1a2421;
-            font-family: 'Inter', sans-serif;
-        }
-
-        h1,
-        h2,
-        h3,
-        .font-cinzel {
-            font-family: 'Cinzel', serif;
-        }
-
-        .abbey-gradient-text {
-            background: linear-gradient(135deg, #1c3329 0%, #2d4a3e 50%, #b8860b 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .monastery-card {
-            background: rgba(234, 229, 217, 0.93);
-            backdrop-filter: blur(4px);
-            border: 1px solid #d4ccb8;
-            box-shadow: 0 4px 20px rgba(28, 51, 41, 0.04);
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .monastery-card:hover {
-            border-color: #2d4a3e;
-            box-shadow: 0 8px 25px rgba(45, 74, 62, 0.08);
-        }
-
-        .nav-link {
-            transition: all 0.2s ease;
-            border-left: 3px solid transparent;
-            color: #52635c;
-        }
-
-        .nav-link.active {
-            background: linear-gradient(90deg, rgba(45, 74, 62, 0.12) 0%, rgba(234, 229, 217, 0) 100%);
-            color: #1c3329;
-            border-left-color: #2d4a3e;
-            font-weight: 700;
-        }
-
-        .nav-link:hover:not(.active) {
-            background: rgba(45, 74, 62, 0.04);
-            color: #1a2421;
-            border-left-color: rgba(45, 74, 62, 0.4);
-        }
-
-        .prolog-code {
-            background-color: #1c2622;
-            border: 1px solid #2d4a3e;
-            color: #a7f3d0;
-            font-family: 'JetBrains Mono', monospace;
-            word-break: break-word;
-            white-space: pre-wrap;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #f4f1ea;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #d4ccb8;
-            border-radius: 3px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #2d4a3e;
-        }
-    </style>
 </head>
 
-<body class="antialiased flex flex-col md:flex-row h-full overflow-hidden">
+<body class="antialiased min-h-screen flex flex-col">
 
-    <!-- Mobile Top Header Bar -->
-    <header
-        class="md:hidden flex items-center justify-between px-4 py-3 bg-[#eae5d9] border-b border-[#d4ccb8] shrink-0 z-30 shadow-xs">
-        <div class="flex items-center gap-2.5 min-w-0">
-            <div
-                class="w-8 h-8 rounded-full bg-[#2d4a3e]/10 border border-[#2d4a3e]/30 flex items-center justify-center text-[#2d4a3e] font-cinzel font-bold text-sm shrink-0">
-                ✝
-            </div>
-            <div class="truncate">
-                <h1 class="text-sm font-bold font-cinzel text-[#1a2421] leading-tight truncate">Fides et Ratio</h1>
-                <p class="text-[10px] text-[#2d4a3e] font-semibold tracking-wide uppercase">Computatrum</p>
-            </div>
+    <!-- Solid Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-paper border-b border-rule">
+        <div class="h-[2px] w-full bg-paper-alt">
+            <div id="scroll-progress" class="h-full bg-rubric w-0 transition-[width] duration-75"></div>
         </div>
-        <button id="mobile-menu-btn"
-            class="p-2 rounded-lg bg-[#dfd8c7] text-[#1a2421] hover:bg-[#d4ccb8] focus:outline-none shrink-0"
-            aria-label="Abrir Menu Nav">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
-                </path>
-            </svg>
-        </button>
-    </header>
 
-    <!-- Sidebar Mobile Backdrop -->
-    <div id="sidebar-backdrop"
-        class="fixed inset-0 bg-stone-900/50 backdrop-blur-xs z-40 hidden md:hidden transition-opacity"></div>
-
-    <!-- Sidebar Navigation -->
-    <aside id="sidebar"
-        class="fixed inset-y-0 left-0 z-50 w-72 sm:w-80 md:w-72 bg-[#eae5d9] border-r border-[#d4ccb8] transform -translate-x-full md:translate-x-0 md:static transition-transform duration-300 ease-in-out flex flex-col justify-between shrink-0 shadow-lg md:shadow-none h-full">
-        <div class="p-5 sm:p-6 overflow-y-auto">
-            <!-- Logo & Brand Header -->
-            <div class="hidden md:flex items-center gap-3 mb-8 pb-6 border-b border-[#d4ccb8]">
-                <img src="assets/favicon.png" alt="Fides et Ratio Logo" class="w-10 h-10 rounded-xl shadow-xs border border-[#d4ccb8]">
-                <div>
-                    <h1 class="text-xl font-bold font-cinzel text-[#1a2421] tracking-wide">Fides et Ratio</h1>
-                    <p class="text-xs text-[#2d4a3e] font-bold tracking-wider uppercase">Computatrum</p>
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-4">
+            <!-- Brand -->
+            <a href="#inicio" class="flex items-center gap-3 min-h-[44px] shrink-0 group">
+                <img src="assets/favicon.png" alt="Brasão Fides et Ratio"
+                    class="w-9 h-9 object-cover border border-rule">
+                <div class="leading-none">
+                    <span class="block font-display text-[1.35rem] font-semibold text-ink tracking-tight">Fides et Ratio</span>
+                    <span class="block folio-label text-xs text-rubric mt-1">Computatrum</span>
                 </div>
-            </div>
+            </a>
 
-            <!-- Mobile Close Button inside Drawer Header -->
-            <div class="flex md:hidden items-center justify-between mb-6 pb-4 border-b border-[#d4ccb8]">
-                <span class="text-xs font-bold uppercase tracking-wider text-[#2d4a3e]">Menu de Navegação</span>
-                <button id="mobile-close-btn" class="p-1.5 rounded-lg bg-[#dfd8c7] text-[#1a2421] hover:bg-[#d4ccb8]">
-                    ✕
+            <!-- Desktop Navigation -->
+            <nav id="top-nav" aria-label="Navegação principal" class="hidden lg:flex items-center gap-7 text-[0.86rem]">
+                <a href="#inicio" class="top-nav-link active">Início</a>
+                <a href="#metodo" class="top-nav-link">Método</a>
+                <a href="#estudos" class="top-nav-link">Estudos &amp; Leitura</a>
+                <a href="#dogmas" class="top-nav-link">Dogmas</a>
+                <a href="#ecossistema" class="top-nav-link">Ecossistema</a>
+                <a href="#contato" class="top-nav-link">Contato</a>
+            </nav>
+
+            <!-- Right CTA & Mobile Button -->
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="prova.html"
+                    class="hidden sm:inline-flex items-center justify-center gap-2 min-h-[44px] px-5 bg-abbey text-sheet text-[0.82rem] font-semibold tracking-wide hover:bg-abbey-dark transition-colors">
+                    <span>Provas &amp; Grafo</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+                <button id="mobile-nav-toggle" type="button"
+                    class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] border border-rule bg-paper-alt text-ink hover:border-abbey transition-colors"
+                    aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Abrir menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
                 </button>
             </div>
+        </div>
 
-            <nav id="navigation" class="space-y-5">
-                <div>
-                    <div
-                        class="text-[10px] sm:text-[11px] font-bold text-[#2d4a3e] tracking-widest uppercase px-3 mb-1.5">
-                        Visão Geral</div>
-                    <a href="#intro"
-                        class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-r-lg text-sm font-medium active">
-                        <svg class="w-4 h-4 text-[#2d4a3e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
-                            </path>
-                        </svg>
-                        <span>Introdução</span>
-                    </a>
-                </div>
-
-                <div>
-                    <div
-                        class="text-[10px] sm:text-[11px] font-bold text-[#2d4a3e] tracking-widest uppercase px-3 mb-1.5">
-                        Teoria & Lógica</div>
-                    <a href="#foundations"
-                        class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-r-lg text-sm font-medium">
-                        <svg class="w-4 h-4 text-[#2d4a3e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h4m-4 0V11m0 10V11m-4 10V11m8 10V11">
-                            </path>
-                        </svg>
-                        <span>Fundamentos</span>
-                    </a>
-                </div>
-
-                <div>
-                    <div
-                        class="text-[10px] sm:text-[11px] font-bold text-[#2d4a3e] tracking-widest uppercase px-3 mb-1.5">
-                        Exploração Doutrinária</div>
-                    <a href="#explorer"
-                        class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-r-lg text-sm font-medium">
-                        <svg class="w-4 h-4 text-[#2d4a3e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                        </svg>
-                        <span>Explorador de Dogmas</span>
-                    </a>
-                    <a href="#proofs"
-                        class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-r-lg text-sm font-medium">
-                        <svg class="w-4 h-4 text-[#2d4a3e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18"></path>
-                        </svg>
-                        <span>Árvores de Provas</span>
-                    </a>
-                    <a href="#sources"
-                        class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-r-lg text-sm font-medium">
-                        <svg class="w-4 h-4 text-[#2d4a3e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
-                            </path>
-                        </svg>
-                        <span>Fontes & Autoridade</span>
-                    </a>
-                </div>
-
-
-
-                <div>
-                    <div
-                        class="text-[10px] sm:text-[11px] font-bold text-[#2d4a3e] tracking-widest uppercase px-3 mb-1.5">
-                        Síntese & Contato</div>
-                    <a href="#conclusion"
-                        class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-r-lg text-sm font-medium">
-                        <svg class="w-4 h-4 text-[#2d4a3e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span>Conclusão</span>
-                    </a>
-                    <a href="#contact"
-                        class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-r-lg text-sm font-medium">
-                        <svg class="w-4 h-4 text-[#2d4a3e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
-                            </path>
-                        </svg>
-                        <span>Contato & Colaboração</span>
+        <!-- Mobile Dropdown -->
+        <div id="mobile-nav-panel" class="lg:hidden hidden border-t border-rule bg-paper-alt">
+            <nav aria-label="Navegação móvel" class="max-w-7xl mx-auto px-5 py-3 flex flex-col divide-y divide-rule text-sm font-medium">
+                <a href="#inicio" class="mobile-nav-link min-h-[44px] flex items-center text-ink">Início</a>
+                <a href="#metodo" class="mobile-nav-link min-h-[44px] flex items-center text-ink">Método</a>
+                <a href="#estudos" class="mobile-nav-link min-h-[44px] flex items-center text-ink">Estudos &amp; Leitura</a>
+                <a href="#dogmas" class="mobile-nav-link min-h-[44px] flex items-center text-ink">Dogmas</a>
+                <a href="#ecossistema" class="mobile-nav-link min-h-[44px] flex items-center text-ink">Ecossistema</a>
+                <a href="#contato" class="mobile-nav-link min-h-[44px] flex items-center text-ink">Contato</a>
+                <div class="pt-3 pb-1">
+                    <a href="prova.html"
+                        class="min-h-[44px] px-4 flex items-center justify-center bg-abbey text-sheet font-semibold">
+                        Abrir Provas &amp; Grafo →
                     </a>
                 </div>
             </nav>
         </div>
+    </header>
 
-        <!-- Footer info in Sidebar -->
-        <div class="p-4 sm:p-5 border-t border-[#d4ccb8] text-xs text-[#52635c] space-y-1.5 bg-[#eae5d9] shrink-0">
-            <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#2d4a3e] animate-pulse"></span>
-                <span class="font-semibold text-[#1a2421]">Engine Prolog v2.1</span>
-            </div>
-            <p class="text-[11px]">Modelo de Consistência Teológica</p>
-        </div>
-    </aside>
+    <main class="flex-1">
 
-    <!-- Main Content Area: Continuous Scrollable Page -->
-    <main id="main-content" class="flex-1 min-w-0 p-4 sm:p-6 md:p-10 lg:p-12 overflow-y-auto h-full scroll-smooth">
-        <div class="max-w-5xl mx-auto space-y-16 sm:space-y-24 pb-16">
-
-            <!-- Introduction Section -->
-            <section id="intro" class="content-section scroll-mt-6 sm:scroll-mt-10 space-y-6 sm:space-y-8">
-
-                <!-- Hero Banner Image -->
-                <div
-                    class="relative w-full h-56 sm:h-80 md:h-96 rounded-2xl overflow-hidden border border-[#d4ccb8] shadow-md group">
-                    <img src="assets/Gemini_Generated_Image_ncdj8uncdj8uncdj.jpeg"
-                        alt="Fides et Ratio Computatrum - A Catedral da Lógica e Fé"
-                        class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
-                    <div
-                        class="absolute inset-0 bg-gradient-to-t from-[#1a2421]/90 via-[#1a2421]/30 to-transparent flex items-end p-4 sm:p-8">
-                        <div class="space-y-1 text-white">
-                            <span
-                                class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#b8860b] bg-[#f4f1ea]/90 text-[#1a2421] px-2.5 py-1 rounded-md border border-[#d4ccb8] backdrop-blur-xs">Fides
-                                et Ratio Computatrum</span>
-                            <p class="text-xs sm:text-sm font-medium text-slate-200">A Catedral da Lógica Teológica em
-                                Prolog</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="space-y-3 sm:space-y-4">
-                    <span
-                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#dfd8c7] text-[#1c3329] border border-[#d4ccb8]">
-                        <span>✦</span> Fides Quaerens Intellectum Computatrum
-                    </span>
-                    <h2
-                        class="text-2xl sm:text-4xl md:text-5xl font-bold font-cinzel text-[#1a2421] tracking-tight leading-tight">
-                        A Fé que Procura a <span class="abbey-gradient-text">Compreensão Computacional</span>
-                    </h2>
-                    <p class="text-sm sm:text-base text-[#3a4742] leading-relaxed font-medium">
-                        Este projeto ousa aplicar o rigor da <strong>Programação Lógica em Prolog</strong> para mapear a
-                        estrutura formal da fé católica. Nosso objetivo não é "provar" Deus matematicamente, mas modelar
-                        a consistência interna das definições dogmáticas, revelando a teologia como um sistema coerente
-                        de proposições interconectadas, fundamentadas na Revelação e na Tradição.
-                    </p>
-                    <p class="text-sm sm:text-base text-[#52635c] leading-relaxed mt-4">
-                        Utilizando árvores de inferência, decompomos dogmas complexos em cadeias dedutivas. O sistema
-                        demonstra passo a passo como as verdades de fé se sustentam logicamente umas nas outras, unindo
-                        o estudo teológico clássico (Escrituras, Concílios, Padres da Igreja) aos fundamentos da Ciência
-                        da Computação de forma incremental e transparente.
-                    </p>
-                    <p class="text-sm sm:text-base text-[#52635c] leading-relaxed mt-4">
-                        Convidamos tanto o crente quanto o cético a percorrer esse caminho. Para o crente, é uma
-                        oportunidade de aprofundamento intelectual, descobrindo as ricas implicações lógicas daquilo que
-                        já se professa pela fé. Para o não-familiarizado, esta é uma janela para entender a
-                        racionalidade que sustenta o catolicismo: ao aceitar o "primeiro passo" do dogma, descobre-se
-                        todo um edifício de verdades que dele decorrem. Ressaltamos, contudo, que a fé precede a
-                        compreensão; a lógica é uma ferramenta de luz, mas a aceitação plena da Verdade é um dom do
-                        Espírito Santo.
-                    </p>
-                </div>
-
-                <!-- Highlight Quote Banner -->
-                <div
-                    class="monastery-card p-5 sm:p-8 rounded-2xl border-l-4 border-l-[#2d4a3e] relative overflow-hidden">
-                    <div
-                        class="absolute -right-6 -bottom-6 text-7xl sm:text-9xl text-[#2d4a3e]/5 select-none font-cinzel">
-                        ✝</div>
-                    <p class="text-base sm:text-xl font-cinzel text-[#1a2421] italic leading-relaxed mb-3">
-                        "Este trabalho dá continuidade, com as ferramentas do século XXI, à tradição de <span
-                            class="text-[#2d4a3e] font-bold">fides quaerens intellectum</span> — demonstrando a harmonia
-                        entre a razão formal e a revelação."
-                    </p>
-                    <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#2d4a3e]">— Princípio
-                        Epistemológico do Projeto</span>
-                </div>
-
-                <!-- Quick Stats Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6">
-                    <div class="monastery-card p-5 rounded-xl space-y-1.5">
-                        <div class="text-2xl sm:text-3xl font-bold font-cinzel text-[#2d4a3e]">44+</div>
-                        <div class="text-xs sm:text-sm font-semibold text-[#1a2421]">Dogmas Mapeados</div>
-                        <div class="text-[11px] text-[#52635c]">Divididos nas 8 categorias teológicas</div>
-                    </div>
-                    <div class="monastery-card p-5 rounded-xl space-y-1.5">
-                        <div class="text-2xl sm:text-3xl font-bold font-cinzel text-[#2d4a3e]">3 Níveis</div>
-                        <div class="text-xs sm:text-sm font-semibold text-[#1a2421]">Hierarquia Causal</div>
-                        <div class="text-[11px] text-[#52635c]">Axiomas ➔ Fundamentos ➔ Dogmas</div>
-                    </div>
-                    <div class="monastery-card p-5 rounded-xl space-y-1.5">
-                        <div class="text-2xl sm:text-3xl font-bold font-cinzel text-[#2d4a3e]">Prolog Engine</div>
-                        <div class="text-xs sm:text-sm font-semibold text-[#1a2421]">Inferência em Tempo Real</div>
-                        <div class="text-[11px] text-[#52635c]">Resolução de objeções e heresias</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Foundations Section -->
-            <section id="foundations"
-                class="content-section scroll-mt-6 sm:scroll-mt-10 pt-8 sm:pt-12 border-t border-[#d4ccb8] space-y-6 sm:space-y-8">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-[#2d4a3e]">Estrutura
-                        Epistemológica</span>
-                    <h2 class="text-2xl sm:text-4xl font-bold font-cinzel text-[#1a2421] mt-1">Os Pilares do Sistema
-                    </h2>
-                    <p class="text-[#3a4742] mt-2 text-sm sm:text-base leading-relaxed">
-                        Para formalizar proposições doutrinárias em código executável, o sistema estabelece uma analogia
-                        estrita entre dogmas teológicos e sistemas axiomáticos formais.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-                    <!-- Card 1 -->
-                    <div class="monastery-card p-5 sm:p-8 rounded-2xl space-y-3">
-                        <div
-                            class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#dfd8c7] border border-[#d4ccb8] flex items-center justify-center text-[#2d4a3e]">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
-                                </path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl sm:text-2xl font-bold font-cinzel text-[#1a2421]">O Que é um Dogma?</h3>
-                        <p class="text-[#3a4742] text-xs sm:text-sm leading-relaxed">
-                            No Catolicismo, um dogma é uma verdade divinamente revelada e proposta de forma infalível
-                            pelo Magistério. Possui propriedades lógicas idênticas aos axiomas de um sistema formal:
-                        </p>
-                        <ul class="space-y-2 text-xs sm:text-sm text-[#3a4742] pt-1">
-                            <li class="flex items-start gap-2">
-                                <span class="text-[#2d4a3e] font-bold">•</span>
-                                <span><strong class="text-[#1a2421]">Absoluto e Definitivo:</strong> Imutável, pois
-                                    deriva da Verdade Divina.</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-[#2d4a3e] font-bold">•</span>
-                                <span><strong class="text-[#1a2421]">Infalível:</strong> Sua formulação é imune ao erro
-                                    teológico.</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-[#2d4a3e] font-bold">•</span>
-                                <span><strong class="text-[#1a2421]">Irrevogável:</strong> Não admite contradição lógica
-                                    posterior.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Card 2 -->
-                    <div class="monastery-card p-5 sm:p-8 rounded-2xl space-y-3">
-                        <div
-                            class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#dfd8c7] border border-[#d4ccb8] flex items-center justify-center text-[#2d4a3e]">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
-                                </path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl sm:text-2xl font-bold font-cinzel text-[#1a2421]">A Ferramenta: Prolog</h3>
-                        <p class="text-[#3a4742] text-xs sm:text-sm leading-relaxed">
-                            A linguagem Prolog baseia-se na Lógica de Predicados de Primeira Ordem. Em vez de comandos
-                            imperativos, declara-se a base de fatos e regras de inferência:
-                        </p>
-                        <ul class="space-y-2 text-xs sm:text-sm text-[#3a4742] pt-1">
-                            <li class="flex items-start gap-2">
-                                <span class="text-[#2d4a3e] font-bold">•</span>
-                                <span><strong class="text-[#1a2421]">Predicados & Objetos:</strong> Representação de
-                                    identidades (`jesus`, `maria`) e atributos (`divino(X)`).</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-[#2d4a3e] font-bold">•</span>
-                                <span><strong class="text-[#1a2421]">Resolução de Horn:</strong> O motor Prolog deduza
-                                    verdades automaticamente através de unificação e retrocesso.</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-[#2d4a3e] font-bold">•</span>
-                                <span><strong class="text-[#1a2421]">Consistência:</strong> Detecção imediata de
-                                    incongruências e objeções resolvidas.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Dogma Explorer Section -->
-            <section id="explorer"
-                class="content-section scroll-mt-6 sm:scroll-mt-10 pt-8 sm:pt-12 border-t border-[#d4ccb8] space-y-6 sm:space-y-8">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-[#2d4a3e]">Base de Conhecimento
-                        Cadastrada</span>
-                    <h2 class="text-2xl sm:text-4xl font-bold font-cinzel text-[#1a2421] mt-1">Explorador de Dogmas</h2>
-                    <p class="text-[#3a4742] mt-2 text-xs sm:text-base leading-relaxed">
-                        Selecione uma categoria abaixo para visualizar os dogmas modelados e catalogados na base
-                        oficial.
-                    </p>
-                </div>
-
-                <div id="dogma-container" class="grid grid-cols-1 gap-4">
-                    <!-- Dynamic JavaScript insertion -->
-                </div>
-            </section>
-
-            <!-- Proofs Explorer Section -->
-            <section id="proofs"
-                class="content-section scroll-mt-6 sm:scroll-mt-10 pt-8 sm:pt-12 border-t border-[#d4ccb8] space-y-6 sm:space-y-8">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-[#2d4a3e]">Grafos de Causalidade
-                        Lógica</span>
-                    <h2 class="text-2xl sm:text-4xl font-bold font-cinzel text-[#1a2421] mt-1">Explorador de Provas</h2>
-                    <p class="text-[#3a4742] mt-2 text-xs sm:text-base leading-relaxed">
-                        Navegue visualmente pelas cadeias dedutivas que ligam axiomas e versículos bíblicos às
-                        definições dogmáticas finais.
-                    </p>
-                </div>
-
-                <div class="monastery-card p-6 sm:p-8 rounded-2xl space-y-5 text-center">
-                    <div
-                        class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#dfd8c7] border border-[#d4ccb8] flex items-center justify-center text-[#2d4a3e] mx-auto">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18"></path>
+        <!-- 1. HERO — MONUMENTAL EDITORIAL -->
+        <section id="inicio" class="hero-epigraph-wrap scroll-mt-20">
+            <div class="hero-broadside">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-rule folio-label text-ink-muted">
+                    <span class="inline-flex items-center gap-2">
+                        <svg class="w-3.5 h-3.5 text-rubric shrink-0" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M8 1.5v17M3 6.5h10"/>
                         </svg>
+                        <span>Ad Maiorem Dei Gloriam · Santa Igreja Católica</span>
+                    </span>
+                    <span>44 Dogmas · 149 Referências · SWI-Prolog</span>
+                </div>
+
+                <div class="hero-masthead-banner">
+                    <img src="assets/Gemini_Generated_Image_ncdj8uncdj8uncdj.jpeg"
+                        alt="A Catedral da Lógica Teológica em Prolog"
+                        class="banner-bg">
+                    <div class="banner-veil" aria-hidden="true"></div>
+                    <div class="banner-inner">
+                        <span class="banner-kicker">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 20" fill="none" stroke="#f0bfb3" stroke-width="1.5" aria-hidden="true">
+                                <path d="M8 1.5v17M3 6.5h10"/>
+                            </svg>
+                            <span>Fides Quaerens Intellectum Computatrum</span>
+                        </span>
+                        <h1 class="banner-title">
+                            A Fé que Procura a <em>Compreensão Lógica</em>
+                        </h1>
+                        <p class="banner-motto">
+                            Credo ut intelligam · Intelligo ut credam — Santo Agostinho &amp; Santo&nbsp;Anselmo
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4 pt-1">
+                            <a href="#dogmas" class="banner-cta-primary">
+                                <span>Explorar os 44 Dogmas</span>
+                                <span aria-hidden="true">↓</span>
+                            </a>
+                            <a href="prova.html" class="banner-cta-secondary">
+                                <span>Abrir Grafo Geral</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
                     </div>
-                    <div class="max-w-2xl mx-auto space-y-2">
-                        <h3 class="text-xl sm:text-2xl font-bold font-cinzel text-[#1a2421]">Explorador Epistêmico & Grafo Geral</h3>
-                        <p class="text-[#3a4742] text-xs sm:text-sm leading-relaxed">
-                            Acesse a interface dedicada com <strong>Dossiê Epistêmico</strong> imediato, <strong>Grafo Geral da Doutrina (estilo Obsidian)</strong> com filtros de cores para dogmas, revelações e pressupostos, e árvores de causalidade D3.
+                </div>
+
+                <figure class="epigraph-panel">
+                    <svg class="w-4 h-5 shrink-0" viewBox="0 0 16 20" fill="none" stroke="#e8c982" stroke-width="1.6" aria-hidden="true">
+                        <path d="M8 1.5v17M3 6.5h10"/>
+                    </svg>
+                    <p class="epigraph-quote">
+                        «A Verdade divina… goza de uma <strong class="font-semibold text-[#f0d796]">inteligibilidade própria, logicamente tão coerente</strong> que
+                        se deve propor como um autêntico&nbsp;saber.»
+                    </p>
+                    <figcaption class="folio-label text-xs text-[#d8e2dc]">São João Paulo II · Fides et Ratio, §&nbsp;66</figcaption>
+                </figure>
+
+                <div class="epigraph-lower">
+                    <div class="space-y-3 border-t border-rule pt-5">
+                        <span class="folio-label text-rubric">Apresentação</span>
+                        <p class="editorial-prose text-ink-muted max-w-[60ch]">
+                            O <strong class="key-abbey">Dogmas da Lógica</strong> reúne o estudo rigoroso dos
+                            <span class="key-highlight">44 dogmas da fé católica</span> e a programação lógica em SWI-Prolog. Sem pretender reduzir o
+                            mistério ao cálculo, o projeto explicita <span class="key-rubric">definições magisteriais, pressupostos, fontes
+                            aprovadas e objeções históricas</span> em uma edição clara, aberta e&nbsp;auditável.
                         </p>
                     </div>
-                    <div class="pt-2 flex flex-wrap justify-center gap-3">
-                        <a href="prova.html" target="_blank"
-                            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold bg-[#2d4a3e] text-white shadow-md hover:bg-[#1c3329] transition-all text-xs sm:text-sm w-full sm:w-auto">
-                            <span>Abrir Dossiê Epistêmico</span>
-                            <span>→</span>
-                        </a>
-                        <a href="prova.html#global" target="_blank" onclick="window.open('prova.html', '_blank')"
-                            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold bg-[#dfd8c7] border border-[#d4ccb8] text-[#1a2421] shadow-xs hover:bg-[#d4ccb8] transition-all text-xs sm:text-sm w-full sm:w-auto">
-                            <span>🌐 Abrir Grafo Geral (Obsidian)</span>
-                        </a>
+                    <dl class="epigraph-dl">
+                        <div class="bg-sheet border border-rule border-t-2 border-t-rubric p-4"><dt class="folio-label text-xs text-ink-muted">Dogmas</dt><dd class="font-display text-4xl font-semibold text-rubric mt-1">44</dd></div>
+                        <div class="bg-sheet border border-rule border-t-2 border-t-abbey p-4"><dt class="folio-label text-xs text-ink-muted">Referências</dt><dd class="font-display text-4xl font-semibold text-abbey mt-1">149</dd></div>
+                        <div class="bg-sheet border border-rule border-t-2 border-t-rubric p-4"><dt class="folio-label text-xs text-ink-muted">Camadas</dt><dd class="font-display text-4xl font-semibold text-rubric mt-1">04</dd></div>
+                        <div class="bg-sheet border border-rule border-t-2 border-t-abbey p-4"><dt class="folio-label text-xs text-ink-muted">Motor</dt><dd class="font-display text-3xl sm:text-4xl font-semibold text-abbey mt-1">Prolog</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. METHOD — I · O MÉTODO -->
+        <section id="metodo" class="scroll-mt-20">
+            <!-- Upper Light Editorial Spread -->
+            <div class="sacred-band border-t border-rule py-16 sm:py-24">
+                <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                    <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+                        <span class="folio-label text-rubric">I · O Método</span>
+                        <h2 class="section-title text-ink">Fé, Razão &amp; Arquitetura Lógica</h2>
+                        <p class="editorial-prose text-ink-muted max-w-[42ch]">
+                            Em vez de reduzir um dogma a deduções privadas de versículos isolados, o modelo posiciona a
+                            <strong class="font-medium text-ink">definição magisterial e sua fonte aprovada</strong> no
+                            núcleo, cercadas por pressupostos e objeções históricas&nbsp;resolvidas.
+                        </p>
+                        <div class="callout-rubric p-5 space-y-2.5 max-w-[42ch]">
+                            <span class="folio-label text-xs text-rubric block">Princípio Patrístico</span>
+                            <p class="font-reading italic text-sm text-ink leading-relaxed">
+                                «A razão não é chamada a exprimir um juízo sobre os conteúdos da fé; a sua tarefa é
+                                encontrar um sentido e descobrir razões que permitam algum&nbsp;entendimento.»
+                            </p>
+                            <p class="folio-label text-xs text-ink-muted">Santo Anselmo · <em>Fides et Ratio</em>, n.&nbsp;42</p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 divide-y divide-rule border-t border-b border-rule">
+                        <article class="py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
+                            <div class="sm:col-span-2 folio-label text-rubric pt-1">01</div>
+                            <div class="sm:col-span-10 space-y-3">
+                                <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">O que é um Dogma</h3>
+                                <p class="editorial-prose text-ink-muted max-w-[60ch]">
+                                    Uma verdade divinamente revelada e proposta de modo definitivo pelo Magistério. No
+                                    formalismo lógico, comporta-se como axioma&nbsp;estável:
+                                </p>
+                                <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2 text-sm">
+                                    <div class="bg-sheet border border-rule border-t-2 border-t-rubric p-4">
+                                        <dt class="font-semibold text-rubric">Imutável</dt>
+                                        <dd class="text-ink-muted text-xs mt-1 leading-relaxed">Preserva o mesmo sentido ao longo da&nbsp;história.</dd>
+                                    </div>
+                                    <div class="bg-sheet border border-rule border-t-2 border-t-abbey p-4">
+                                        <dt class="font-semibold text-abbey">Infalível</dt>
+                                        <dd class="text-ink-muted text-xs mt-1 leading-relaxed">Imune a erro naquilo que solenemente&nbsp;define.</dd>
+                                    </div>
+                                    <div class="bg-sheet border border-rule border-t-2 border-t-[#b88b35] p-4">
+                                        <dt class="font-semibold text-[#6e5013]">Irrevogável</dt>
+                                        <dd class="text-ink-muted text-xs mt-1 leading-relaxed">Não admite contradição lógica&nbsp;posterior.</dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </article>
+
+                        <article class="py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
+                            <div class="sm:col-span-2 folio-label text-rubric pt-1">02</div>
+                            <div class="sm:col-span-10 space-y-3">
+                                <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">As 4 Camadas Epistêmicas</h3>
+                                <ol class="space-y-3 text-sm text-ink-muted max-w-[60ch]">
+                                    <li class="flex gap-3"><span class="font-mono text-xs text-rubric font-semibold pt-0.5">1.</span><span><strong class="text-ink">Pressupostos de assentimento:</strong> condições naturais, históricas, revelacionais e eclesiais.</span></li>
+                                    <li class="flex gap-3"><span class="font-mono text-xs text-rubric font-semibold pt-0.5">2.</span><span><strong class="text-ink">Revelações base:</strong> verdades elementares que o dogma explicita.</span></li>
+                                    <li class="callout-abbey px-4 py-3 flex gap-3 items-start"><span class="font-mono text-xs text-abbey font-semibold pt-0.5">3.</span><span><strong class="key-abbey">Definição magisterial:</strong> <span class="badge-abbey ml-1.5 mr-1 align-middle">Núcleo</span> núcleo doutrinário vinculado a fonte aprovada.</span></li>
+                                    <li class="flex gap-3"><span class="font-mono text-xs text-rubric font-semibold pt-0.5">4.</span><span><strong class="text-ink">Sustentações &amp; Objeções:</strong> Escritura, concílios e resoluções históricas.</span></li>
+                                </ol>
+                            </div>
+                        </article>
+
+                        <article class="py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
+                            <div class="sm:col-span-2 folio-label text-rubric pt-1">03</div>
+                            <div class="sm:col-span-10 space-y-3">
+                                <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Vereditos de Modelagem</h3>
+                                <p class="editorial-prose text-ink-muted max-w-[60ch]">
+                                    O motor Prolog avalia apenas o <strong class="font-medium text-ink">estado dos dados modelados</strong>
+                                    — <span class="key-highlight">nunca a verdade objetiva da fé católica</span>. Assim, um dogma ainda não documentado
+                                    recebe <code class="badge-gold mx-1 align-middle">nao_modelado</code>,
+                                    enquanto um dogma com definição aprovada e objeções resolvidas alcança
+                                    <code class="badge-abbey mx-1 align-middle">definicao_magisterial_resistente</code>.
+                                </p>
+                            </div>
+                        </article>
                     </div>
                 </div>
-            </section>
+            </div>
 
-
-
-            <!-- Sources & Authority Section -->
-            <section id="sources"
-                class="content-section scroll-mt-6 sm:scroll-mt-10 pt-8 sm:pt-12 border-t border-[#d4ccb8] space-y-6 sm:space-y-8">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-[#2d4a3e]">Fundamentação
-                        Doutrinária</span>
-                    <h2 class="text-2xl sm:text-4xl font-bold font-cinzel text-[#1a2421] mt-1">Fontes Primárias &
-                        Compêndios Oficiais</h2>
-                    <p class="text-[#3a4742] mt-2 text-xs sm:text-base leading-relaxed">
-                        A escolha e catalogação dos 44 dogmas principais e a validação de cada proposição apoiam-se
-                        rigorosamente no Magistério da Igreja Católica, em documentos conciliares e compêndios
-                        teológicos de referência universal.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-                    <!-- Source Card 1 -->
-                    <div
-                        class="monastery-card p-5 sm:p-6 rounded-2xl space-y-3 border border-[#d4ccb8] flex flex-col justify-between">
-                        <div class="space-y-2">
-                            <div
-                                class="w-10 h-10 rounded-xl bg-[#dfd8c7] border border-[#d4ccb8] flex items-center justify-center text-[#2d4a3e] font-bold text-sm">
-                                DH
-                            </div>
-                            <h3 class="text-lg font-bold font-cinzel text-[#1a2421]">Denzinger-Hünermann (DH)</h3>
-                            <p class="text-xs text-[#52635c] leading-relaxed">
-                                <em>Enchiridion Symbolorum, Definitionum et Declarationum de Rebus Fidei et Morum</em>.
-                                É a compilação oficial de todos os credos, cânones de Concílios Ecumênicos e declarações
-                                papais ex cathedra da história da Igreja.
+            <!-- Lower Dark Band — Interactive Prolog Laboratory -->
+            <div class="bg-studio text-studio-ink py-16 sm:py-24">
+                <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#2a3d34] pb-6">
+                        <div class="space-y-2 max-w-2xl">
+                            <span class="folio-label text-studio-code">Laboratório Interativo · SWI-Prolog</span>
+                            <h3 class="section-title text-studio-ink">Consultas em Tempo Real</h3>
+                            <p class="text-sm text-studio-muted leading-relaxed">
+                                Alterne entre os três exemplos didáticos e execute uma consulta para observar como fatos
+                                e regras de Horn validam a coerência&nbsp;interna.
                             </p>
                         </div>
-                        <div class="pt-3 border-t border-[#d4ccb8] text-[11px] font-mono text-[#2d4a3e] font-semibold">
-                            Citações: DH 125, DH 301, DH 3074
+
+                        <div class="flex flex-wrap gap-6" role="group" aria-label="Casos do laboratório Prolog">
+                            <button type="button" class="lab-case-btn tab-underline-dark text-sm" data-case="trinity" aria-pressed="true">01 Santíssima Trindade</button>
+                            <button type="button" class="lab-case-btn tab-underline-dark text-sm" data-case="hypostatic" aria-pressed="false">02 União Hipostática</button>
+                            <button type="button" class="lab-case-btn tab-underline-dark text-sm" data-case="baptism" aria-pressed="false">03 Eficácia do Batismo</button>
                         </div>
                     </div>
 
-                    <!-- Source Card 2 -->
-                    <div
-                        class="monastery-card p-5 sm:p-6 rounded-2xl space-y-3 border border-[#d4ccb8] flex flex-col justify-between">
-                        <div class="space-y-2">
-                            <div
-                                class="w-10 h-10 rounded-xl bg-[#dfd8c7] border border-[#d4ccb8] flex items-center justify-center text-[#2d4a3e] font-bold text-sm">
-                                CIC
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                        <!-- Source buffer -->
+                        <div class="lg:col-span-7 space-y-3">
+                            <div class="flex items-center justify-between border-b border-[#2a3d34] pb-2 folio-label text-xs text-studio-muted">
+                                <span id="lab-filename">modelo_trindade.pl</span>
+                                <span>Fatos &amp; Regras de Horn</span>
                             </div>
-                            <h3 class="text-lg font-bold font-cinzel text-[#1a2421]">Catecismo da Igreja Católica</h3>
-                            <p class="text-xs text-[#52635c] leading-relaxed">
-                                Promulgado pela Constituição Apostólica <em>Fidei Depositum</em> (1992) pelo Papa São
-                                João Paulo II. Constitui o texto de referência autêntico para o ensino da doutrina e
-                                exposição orgânica da Fé Católica.
-                            </p>
+                            <pre id="prolog-code-display" class="prolog-buffer text-[13px] py-2 overflow-x-auto"></pre>
                         </div>
-                        <div class="pt-3 border-t border-[#d4ccb8] text-[11px] font-mono text-[#2d4a3e] font-semibold">
-                            Vaticano: CIC §§ 88-90, 253, 467, 891
-                        </div>
-                    </div>
 
-                    <!-- Source Card 3 -->
-                    <div
-                        class="monastery-card p-5 sm:p-6 rounded-2xl space-y-3 border border-[#d4ccb8] flex flex-col justify-between">
-                        <div class="space-y-2">
-                            <div
-                                class="w-10 h-10 rounded-xl bg-[#dfd8c7] border border-[#d4ccb8] flex items-center justify-center text-[#2d4a3e] font-bold text-sm">
-                                OTT
+                        <!-- Query list & output -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <div>
+                                <div class="folio-label text-xs text-studio-muted border-b border-[#2a3d34] pb-2 mb-1">Consultas sugeridas</div>
+                                <div id="queries-container" class="divide-y divide-[#2a3d34]"></div>
                             </div>
-                            <h3 class="text-lg font-bold font-cinzel text-[#1a2421]">Ludwig Ott (Compêndio)</h3>
-                            <p class="text-xs text-[#52635c] leading-relaxed">
-                                <em>Fundamentals of Catholic Dogma</em> (1952). Obra clássica de Teologia Dogmática que
-                                sistematiza as definições da Igreja em 44 dogmas fundamentais classificados sob nota
-                                teológica <em>De Fide Definita</em>.
-                            </p>
-                        </div>
-                        <div class="pt-3 border-t border-[#d4ccb8] text-[11px] font-mono text-[#2d4a3e] font-semibold">
-                            Sistematização em 8 Categorias
-                        </div>
-                    </div>
-                </div>
 
-                <div class="monastery-card p-5 sm:p-6 rounded-2xl border-l-4 border-l-[#2d4a3e] space-y-2">
-                    <h4 class="text-sm font-bold font-cinzel text-[#1a2421]">Ferramenta Auxiliar: Magisterium REST API &
-                        Pesquisa Oficial</h4>
-                    <p class="text-xs sm:text-sm text-[#3a4742] leading-relaxed">
-                        Para garantir a fidelidade das citações e links públicos dos documentos do Vaticano, o projeto
-                        utiliza consultas automatizadas via <strong>Magisterium API</strong> (REST). Todas as fontes
-                        retornadas passam por curadoria e aprovação manual antes de serem promovidas como fatos
-                        aprovados na base de conhecimento em Prolog.
-                    </p>
-                </div>
-            </section>
-            <section id="conclusion"
-                class="content-section scroll-mt-6 sm:scroll-mt-10 pt-8 sm:pt-12 border-t border-[#d4ccb8] space-y-6 sm:space-y-8">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-[#2d4a3e]">Síntese e Futuro</span>
-                    <h2 class="text-2xl sm:text-4xl font-bold font-cinzel text-[#1a2421] mt-1">Novas Vistas para uma
-                        Ciência Antiga</h2>
-                </div>
-
-                <div class="monastery-card p-5 sm:p-8 rounded-2xl space-y-5">
-                    <p class="text-[#3a4742] text-sm sm:text-base leading-relaxed">
-                        A aplicação da lógica computacional à teologia não visa substituir o mistério da fé pela razão
-                        instrumental, mas sim utilizar o rigor do formalismo para demonstrar a extraordinária
-                        consistência e não-contradição da doutrina católica.
-                    </p>
-
-                    <div class="border-t border-[#d4ccb8] pt-5 space-y-3">
-                        <h3 class="text-lg sm:text-xl font-bold font-cinzel text-[#2d4a3e]">Perspectivas e Próximos
-                            Passos</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                            <div class="p-4 rounded-xl bg-[#dfd8c7]/60 border border-[#d4ccb8] space-y-1">
-                                <div class="font-semibold text-[#1a2421] text-xs sm:text-sm">🔍 Expansão da Base</div>
-                                <p class="text-[11px] sm:text-xs text-[#52635c] leading-relaxed">Catalogação contínua de
-                                    todas as definições dos 21 Concílios Ecumênicos.</p>
-                            </div>
-                            <div class="p-4 rounded-xl bg-[#dfd8c7]/60 border border-[#d4ccb8] space-y-1">
-                                <div class="font-semibold text-[#1a2421] text-xs sm:text-sm">⚙️ Lógicas Modal & Deôntica
+                            <div class="bg-[#1a2a23] border border-[#2a3d34] border-t-2 border-t-[#c5a059] p-5 space-y-2 min-h-[124px]">
+                                <div class="folio-label text-xs text-[#e8c982]">Saída da inferência</div>
+                                <div id="result-display" class="text-sm text-studio-muted italic">
+                                    Selecione uma consulta acima para disparar a inferência.
                                 </div>
-                                <p class="text-[11px] sm:text-xs text-[#52635c] leading-relaxed">Modelagem de obrigações
-                                    morais e verdades necessárias vs. contingentes.</p>
                             </div>
                         </div>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- Contact & Contribution Section -->
-            <section id="contact"
-                class="content-section scroll-mt-6 sm:scroll-mt-10 pt-8 sm:pt-12 border-t border-[#d4ccb8] space-y-6 sm:space-y-8">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-[#2d4a3e]">Diálogo &
-                        Colaboração</span>
-                    <h2 class="text-2xl sm:text-4xl font-bold font-cinzel text-[#1a2421] mt-1">Entre em Contato</h2>
-                    <p class="text-[#3a4742] mt-2 text-xs sm:text-base leading-relaxed">
-                        Este é um projeto aberto de estudo e pesquisa. Se você deseja enviar sugestões, recomendações
-                        teológicas, correções de conteúdo ou colaborar com o desenvolvimento, será muito bem-vindo!
+        <!-- 3. STUDIES & READING — II · ESTUDOS & LEITURA -->
+        <section id="estudos" class="scroll-mt-20 py-16 sm:py-24 border-t border-rule">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-20">
+                <div class="max-w-3xl space-y-4">
+                    <span class="folio-label text-rubric">II · Estudos &amp; Leitura</span>
+                    <h2 class="section-title text-ink">Como o Estudo é Feito na Prática</h2>
+                    <p class="editorial-prose text-ink-muted max-w-[62ch]">
+                        Nenhum dogma é promovido por automação. Cada ficha nasce da leitura direta das fontes, passa
+                        por verificação documental e revisão humana manual antes de se tornar código&nbsp;Prolog.
                     </p>
                 </div>
 
-                <div class="monastery-card p-6 sm:p-8 rounded-2xl space-y-6 border border-[#d4ccb8]">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="space-y-3">
-                            <h3 class="text-lg font-bold font-cinzel text-[#1a2421] flex items-center gap-2">
-                                <svg class="w-5 h-5 text-[#2d4a3e]" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
-                                    </path>
-                                </svg>
-                                Contato via E-mail
-                            </h3>
-                            <p class="text-xs sm:text-sm text-[#52635c] leading-relaxed">
-                                Envie uma mensagem para trocar ideias sobre a modelagem dos dogmas, sugerir novas fontes
-                                do Magistério ou tirar dúvidas.
-                            </p>
-                            <a href="mailto:joao30henrique@gmail.com?subject=Dogmas%20da%20L%C3%B3gica%20-%20Contato%20/%20Sugest%C3%A3o"
-                                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold bg-[#2d4a3e] text-white hover:bg-[#1c3329] transition-all text-xs sm:text-sm shadow-xs">
-                                <span>Enviar E-mail (joao30henrique@gmail.com)</span>
-                                <span>→</span>
-                            </a>
+                <!-- 4-step workflow separated by vertical hairline rules -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-rule divide-y sm:divide-y-0 lg:divide-x divide-rule">
+                    <article class="py-7 lg:pr-7 space-y-2.5">
+                        <div class="font-display text-4xl font-medium text-rubric">01</div>
+                        <h3 class="font-display text-xl font-semibold text-ink">Leitura nas fontes</h3>
+                        <p class="text-sm text-ink-muted leading-relaxed">
+                            Estudo das passagens em Ott, Denzinger, Catecismo, encíclicas e clássicos guardados em
+                            <code class="font-mono text-xs text-abbey">books/</code>.
+                        </p>
+                    </article>
+                    <article class="py-7 sm:pl-6 lg:px-7 space-y-2.5">
+                        <div class="font-display text-4xl font-medium text-rubric">02</div>
+                        <h3 class="font-display text-xl font-semibold text-ink">Verificação documental</h3>
+                        <p class="text-sm text-ink-muted leading-relaxed">
+                            Apoio da Magisterium API para localizar referências, sempre conferidas diretamente nos
+                            textos e URLs oficiais do&nbsp;Vaticano.
+                        </p>
+                    </article>
+                    <article class="callout-rubric p-6 lg:px-7 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="font-display text-4xl font-medium text-rubric">03</div>
+                            <span class="badge-rubric">Regra de ouro</span>
                         </div>
+                        <h3 class="font-display text-xl font-semibold text-ink">Curadoria humana</h3>
+                        <p class="text-sm text-ink-muted leading-relaxed">
+                            Apenas registros revisados pelo autor recebem o selo
+                            <code class="badge-abbey ml-1 mt-1">aprovado_manual</code>.
+                        </p>
+                    </article>
+                    <article class="py-7 sm:pl-6 lg:pl-7 space-y-2.5">
+                        <div class="font-display text-4xl font-medium text-rubric">04</div>
+                        <h3 class="font-display text-xl font-semibold text-ink">Formalização &amp; Grafo</h3>
+                        <p class="text-sm text-ink-muted leading-relaxed">
+                            Modelagem nas bases Prolog, validação pela suíte de testes e exportação JSON para o Dossiê
+                            e o Grafo&nbsp;Geral.
+                        </p>
+                    </article>
+                </div>
 
-                        <div class="space-y-3">
-                            <h3 class="text-lg font-bold font-cinzel text-[#1a2421] flex items-center gap-2">
-                                <svg class="w-5 h-5 text-[#2d4a3e]" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-                                </svg>
-                                Repositório GitHub
-                            </h3>
-                            <p class="text-xs sm:text-sm text-[#52635c] leading-relaxed">
-                                Acompanhe o código-fonte em Prolog, abra issues ou contribua diretamente via Pull
-                                Requests no GitHub.
-                            </p>
-                            <a href="https://github.com/jhvlima/dogmaslogica" target="_blank" rel="noopener noreferrer"
-                                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold bg-[#dfd8c7] text-[#1a2421] border border-[#d4ccb8] hover:bg-[#d4ccb8] transition-all text-xs sm:text-sm">
-                                <span>Ver Repositório no GitHub</span>
-                                <span>↗</span>
-                            </a>
+                <!-- Library & Sources -->
+                <div class="space-y-8">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-rule pb-4">
+                        <div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Biblioteca &amp; Fontes</h3>
+                            <p class="text-sm text-ink-muted mt-1">Os seis pilares filosóficos, éticos e dogmáticos do&nbsp;projeto.</p>
+                        </div>
+                        <div id="reading-filters" class="flex flex-wrap gap-5" role="group" aria-label="Filtrar leituras">
+                            <button type="button" class="tab-underline text-sm" data-filter="Todas" aria-pressed="true">Todas</button>
+                            <button type="button" class="tab-underline text-sm" data-filter="Encíclicas" aria-pressed="false">Encíclicas</button>
+                            <button type="button" class="tab-underline text-sm" data-filter="Clássicos" aria-pressed="false">Clássicos</button>
+                            <button type="button" class="tab-underline text-sm" data-filter="Compêndios" aria-pressed="false">Compêndios</button>
                         </div>
                     </div>
-                </div>
-            </section>
 
-        </div>
+                    <div id="reading-shelf" class="grid grid-cols-1 md:grid-cols-2 gap-x-12 divide-y divide-rule border-b border-rule"></div>
+                </div>
+
+                <!-- Reading Room — Tufte-style Monograph Sheet -->
+                <div class="bg-sheet border border-rule p-6 sm:p-10 lg:p-12 space-y-8">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-rule pb-5">
+                        <div>
+                            <span class="folio-label text-rubric">Sala de Leitura · Folha de Monografia</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink mt-1">Prévia de Ficha Modelada</h3>
+                            <p class="text-sm text-ink-muted mt-1">Dados carregados ao vivo a partir dos JSONs gerados pelo motor&nbsp;Prolog.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-5" role="group" aria-label="Escolher dogma para leitura">
+                            <button type="button" class="room-btn tab-underline text-sm" data-proof="trindade" aria-pressed="true">Santíssima Trindade</button>
+                            <button type="button" class="room-btn tab-underline text-sm" data-proof="maternidade_divina" aria-pressed="false">Maternidade Divina</button>
+                        </div>
+                    </div>
+
+                    <div id="reading-room-body">
+                        <p class="editorial-prose italic text-ink-muted">Carregando folha de&nbsp;leitura…</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. DOGMAS INDEX — III · ÍNDICE DOS 44 DOGMAS -->
+        <section id="dogmas" class="scroll-mt-20 py-16 sm:py-24 sacred-band border-t border-rule">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <span class="folio-label text-rubric">III · Catálogo Doutrinário</span>
+                        <h2 class="section-title text-ink">Índice dos 44 Dogmas</h2>
+                        <p class="editorial-prose text-ink-muted">
+                            Busque por título, passagem ou código DH/CIC, ou filtre pelas oito categorias&nbsp;dogmáticas.
+                        </p>
+                    </div>
+                    <div class="w-full lg:w-80">
+                        <label for="dogma-search" class="sr-only">Buscar dogma</label>
+                        <input id="dogma-search" type="search"
+                            placeholder="Buscar dogma, CIC ou DH…"
+                            class="w-full min-h-[46px] px-4 bg-sheet border border-rule text-sm text-ink placeholder-ink-muted/70 focus:border-abbey">
+                    </div>
+                </div>
+
+                <!-- Category underline filters -->
+                <div id="dogma-categories" class="flex flex-wrap gap-x-6 gap-y-1 border-b border-rule pb-2" role="group" aria-label="Filtrar por categoria"></div>
+
+                <!-- Count -->
+                <div id="dogma-count" class="folio-label text-xs text-ink-muted"></div>
+
+                <!-- Indexed Editorial List -->
+                <div id="dogma-grid" class="divide-y divide-rule border-t border-b border-rule"></div>
+
+                <!-- Expand/Collapse Toggle -->
+                <div id="dogma-toggle-wrap" class="pt-4 hidden">
+                    <button id="dogma-show-all" type="button"
+                        class="min-h-[46px] px-7 border border-ink text-ink text-sm font-semibold hover:bg-ink hover:text-sheet transition-colors">
+                        Mostrar todos os 44 dogmas
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ECOSYSTEM — IV · ECOSSISTEMA & PESQUISA -->
+        <section id="ecossistema" class="scroll-mt-20 py-16 sm:py-24 border-t border-rule">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <!-- Primary highlight (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="focal-abbey p-7 sm:p-9 space-y-6">
+                        <span class="folio-label text-[#e8c982]">IV · Ecossistema &amp; Pesquisa</span>
+                        <h2 class="section-title text-[#f6f2e9]">Dossiê Epistêmico &amp; Grafo Geral</h2>
+                        <p class="editorial-prose text-[#e7e2d6]">
+                            Explore as árvores de causalidade em D3 e o grafo doutrinário estilo Obsidian com filtros
+                            simultâneos para <strong class="font-medium text-[#f0d796]">dogmas, revelações base e pressupostos de assentimento</strong>.
+                        </p>
+                        <a href="prova.html"
+                            class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 bg-sheet text-ink text-sm font-semibold hover:bg-paper-alt transition-colors">
+                            <span>Abrir prova.html</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+
+                    <figure class="space-y-2.5">
+                        <div class="border border-rule bg-sheet p-2">
+                            <img src="assets/Gemini_Generated_Image_ncdj8uncdj8uncdj.jpeg"
+                                alt="Fides et Ratio Computatrum — A Catedral da Lógica Teológica em Prolog"
+                                loading="lazy"
+                                class="w-full aspect-[16/10] object-cover block">
+                        </div>
+                        <figcaption class="flex items-start justify-between gap-4 pt-1 border-t border-rule text-xs text-ink-muted">
+                            <span class="font-reading italic text-[0.9rem] text-ink">Prancha II — A Catedral da Lógica Teológica.</span>
+                            <span class="folio-label text-xs shrink-0 pt-0.5">Fig. 02</span>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <!-- Hairline-ruled editorial list (7 cols) -->
+                <div class="lg:col-span-7 divide-y divide-rule border-t border-b border-rule">
+                    <article class="py-8 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <div class="space-y-2 max-w-[54ch]">
+                            <span class="folio-label text-xs text-ink-muted">Console no Navegador</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Terminal Web Prolog</h3>
+                            <p class="text-sm text-ink-muted leading-relaxed">
+                                Execute consultas do tribunal lógico diretamente no navegador e inspecione cadeias
+                                causais, objeções e&nbsp;diagnósticos.
+                            </p>
+                        </div>
+                        <a href="terminalWeb.html"
+                            class="inline-flex items-center min-h-[44px] text-sm font-semibold text-abbey hover:text-rubric underline underline-offset-4 shrink-0">
+                            Abrir →
+                        </a>
+                    </article>
+
+                    <article class="py-8 space-y-2 max-w-[60ch]">
+                        <span class="badge-marian">Estado da Arte</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Pesquisa Acadêmica Correlata</h3>
+                        <p class="text-sm text-ink-muted leading-relaxed">
+                            O projeto dialoga com quatro frentes consolidadas: <span class="key-highlight">Teologia Analítica</span>
+                            (Pawl, Leftow, Stump), <span class="key-abbey">Metafísica Computacional</span> (Benzmüller
+                            / Gödel), o <span class="key-rubric">Círculo de Cracóvia</span> (Bocheński, Salamucha) e a
+                            <span class="key-abbey">Ontologia Formal</span> (UFO / OntoUML — NEMO/UFES).
+                        </p>
+                    </article>
+
+                    <article class="py-8 space-y-3 max-w-[60ch]">
+                        <span class="badge-gold">Rigor Documental</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Fontes Primárias &amp; Magisterium API</h3>
+                        <p class="text-sm text-ink-muted leading-relaxed">
+                            As definições apoiam-se em <span class="key-abbey">Denzinger–Hünermann (DH)</span>,
+                            <span class="key-abbey">Catecismo da Igreja Católica (CIC)</span> e
+                            <span class="key-abbey">Ludwig Ott</span>. A API do Magisterium apoia a pesquisa sem
+                            substituir a revisão&nbsp;humana.
+                        </p>
+                        <div class="pt-3 border-t border-rule flex flex-wrap gap-2">
+                            <span class="folio-label text-[11px] bg-paper-alt border border-rule px-2.5 py-1 text-rubric">Niceia (325)</span>
+                            <span class="folio-label text-[11px] bg-paper-alt border border-rule px-2.5 py-1 text-rubric">Éfeso (431)</span>
+                            <span class="folio-label text-[11px] bg-paper-alt border border-rule px-2.5 py-1 text-rubric">Calcedônia (451)</span>
+                            <span class="folio-label text-[11px] bg-paper-alt border border-rule px-2.5 py-1 text-rubric">Latrão IV (1215)</span>
+                            <span class="folio-label text-[11px] bg-paper-alt border border-rule px-2.5 py-1 text-rubric">Trento (1547)</span>
+                            <span class="folio-label text-[11px] bg-paper-alt border border-rule px-2.5 py-1 text-rubric">Vaticano I (1870)</span>
+                            <span class="folio-label text-[11px] bg-paper-alt border border-rule px-2.5 py-1 text-rubric">Vaticano II (1965)</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT -->
+        <section id="contato" class="scroll-mt-20 py-16 sm:py-24 border-t border-rule">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+                <div class="lg:col-span-5 space-y-3">
+                    <span class="folio-label text-rubric">Diálogo &amp; Colaboração</span>
+                    <h2 class="section-title text-ink">Entre em Contato</h2>
+                    <p class="editorial-prose text-ink-muted max-w-[44ch]">
+                        Sugestões teológicas, referências do Magistério, correções de tradução ou melhorias na
+                        modelagem em Prolog são sempre&nbsp;bem-vindas.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 border-t border-b border-rule divide-y sm:divide-y-0 sm:divide-x divide-rule">
+                    <div class="py-7 sm:pr-8 space-y-4">
+                        <h3 class="font-display text-2xl font-semibold text-ink flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-rubric shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14"/>
+                                <path d="M3 7l9 6 9-6"/>
+                            </svg>
+                            <span>E-mail</span>
+                        </h3>
+                        <p class="text-sm text-ink-muted leading-relaxed">
+                            Para dialogar sobre fontes oficiais, estudo dos dogmas ou colaboração&nbsp;editorial.
+                        </p>
+                        <a href="mailto:joao30henrique@gmail.com?subject=Dogmas%20da%20L%C3%B3gica%20-%20Contato"
+                            class="inline-flex items-center gap-2 min-h-[44px] px-5 bg-abbey text-sheet text-sm font-semibold hover:bg-abbey-dark transition-colors">
+                            <span>Enviar e-mail</span><span aria-hidden="true">→</span>
+                        </a>
+                        <p class="font-mono text-xs text-ink-muted break-all">joao30henrique@gmail.com</p>
+                    </div>
+
+                    <div class="py-7 sm:pl-8 space-y-4">
+                        <h3 class="font-display text-2xl font-semibold text-ink flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-abbey shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="6" cy="6" r="2.2"/>
+                                <circle cx="18" cy="6" r="2.2"/>
+                                <circle cx="6" cy="18" r="2.2"/>
+                                <path d="M6 8.2v7.6M18 8.2c0 4-6 3.5-12 7.6"/>
+                            </svg>
+                            <span>GitHub</span>
+                        </h3>
+                        <p class="text-sm text-ink-muted leading-relaxed">
+                            Explore o código-fonte em Prolog, abra issues ou contribua via Pull&nbsp;Requests.
+                        </p>
+                        <a href="https://github.com/jhvlima/dogmaslogica" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 min-h-[44px] px-5 border border-ink text-ink text-sm font-semibold hover:bg-ink hover:text-sheet transition-colors">
+                            <span>Ver repositório</span><span aria-hidden="true">↗</span>
+                        </a>
+                        <p class="font-mono text-xs text-ink-muted break-all">github.com/jhvlima/dogmaslogica</p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- JavaScript Application Logic -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const navigationLinks = document.querySelectorAll('.nav-link');
-            const contentSections = document.querySelectorAll('.content-section');
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileCloseBtn = document.getElementById('mobile-close-btn');
-            const sidebar = document.getElementById('sidebar');
-            const sidebarBackdrop = document.getElementById('sidebar-backdrop');
-            const mainContent = document.getElementById('main-content');
+    <!-- Classical Colophon Footer -->
+    <footer class="sacred-band border-t border-rule py-12">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col lg:flex-row justify-between gap-8 items-start lg:items-end">
+            <div class="max-w-[58ch] space-y-2.5">
+                <p class="font-display italic text-xl sm:text-2xl text-ink leading-snug">
+                    «A fé e a razão (<em>fides et ratio</em>) constituem como que as
+                    <strong class="font-semibold text-rubric">duas asas pelas quais o espírito humano se eleva para a contemplação da verdade</strong>.»
+                </p>
+                <p class="folio-label text-xs text-ink-muted">São João Paulo II · Fides et Ratio,&nbsp;Introdução</p>
+                <p class="pt-2 flex items-center gap-2 text-xs text-ink-muted">
+                    <svg class="w-3.5 h-3.5 text-rubric shrink-0" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="M8 1.5v17M3 6.5h10"/>
+                    </svg>
+                    <span>Para a glória de Deus e aprofundamento da fé da Igreja Católica.</span>
+                </p>
+            </div>
+            <nav aria-label="Links do rodapé" class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-abbey">
+                <a href="lab/index_legado.html" class="inline-flex items-center min-h-[44px] hover:text-rubric underline underline-offset-4">Versão legada (menu lateral)</a>
+                <a href="prova.html" class="inline-flex items-center min-h-[44px] hover:text-rubric underline underline-offset-4">Provas &amp; Grafo</a>
+                <a href="terminalWeb.html" class="inline-flex items-center min-h-[44px] hover:text-rubric underline underline-offset-4">Terminal Web</a>
+            </nav>
+        </div>
+    </footer>
 
-            function toggleMobileMenu() {
-                const isOpen = !sidebar.classList.contains('-translate-x-full');
-                if (isOpen) {
-                    sidebar.classList.add('-translate-x-full');
-                    sidebarBackdrop.classList.add('hidden');
-                } else {
-                    sidebar.classList.remove('-translate-x-full');
-                    sidebarBackdrop.classList.remove('hidden');
-                }
-            }
-
-            if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMobileMenu);
-            if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', toggleMobileMenu);
-            if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', toggleMobileMenu);
-
-            // Smooth scroll & anchor transport
-            const navigation = document.getElementById('navigation');
-            navigation.addEventListener('click', (e) => {
-                const linkElement = e.target.closest('.nav-link');
-                if (linkElement && linkElement.tagName === 'A') {
-                    e.preventDefault();
-                    const targetId = linkElement.getAttribute('href').substring(1);
-                    const targetSection = document.getElementById(targetId);
-
-                    if (targetSection) {
-                        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-
-                    // Close sidebar on mobile
-                    if (window.innerWidth < 768) {
-                        sidebar.classList.add('-translate-x-full');
-                        sidebarBackdrop.classList.add('hidden');
-                    }
-                }
-            });
-
-            // Scrollspy using IntersectionObserver
-            const observerOptions = {
-                root: mainContent,
-                rootMargin: '-15% 0px -65% 0px',
-                threshold: 0
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const id = entry.target.getAttribute('id');
-                        navigationLinks.forEach(link => {
-                            if (link.getAttribute('href') === `#${id}`) {
-                                link.classList.add('active');
-                            } else {
-                                link.classList.remove('active');
-                            }
-                        });
-                    }
-                });
-            }, observerOptions);
-
-            contentSections.forEach(section => observer.observe(section));
-
-            // Base detalhada com descricoes teologicas e referencias conciliares/Catecismo (Modelo 1)
-            const dogmasDetailed = {
-                "Sobre Deus": [
-                    { id: "existencia_deus_razao", title: "A Existência de Deus (pela Razão)", ref: "CIC § 31 • Concílio Vaticano I", def: "A existência de Deus pode ser demonstrada pela razão natural através da contemplação do universo criado.", quote: "A Santa Mãe Igreja professa que Deus, princípio e fim de todas as coisas, pode ser conhecido com certeza pela luz natural da razão humana a partir das coisas criadas. — Vaticano I (DH 3004)." },
-                    { id: "existencia_deus_fe", title: "A Existência de Deus (pela Fé)", ref: "CIC § 33 • Heb 11,6", def: "Além da luz natural da razão, Deus revelou-se a Si mesmo como objeto supremo de fé salvífica.", quote: "Sem a fé é impossível agradar a Deus; quem dele se aproxima deve crer que Ele existe. — Hebreus 11, 6." },
-                    { id: "unidade_deus", title: "A Unidade de Deus", ref: "CIC § 228 • DH 800", def: "Há um só e único Deus verdadeiro, substância infinita, imutável, eterno e onipotente.", quote: "Cremos firmemente e professamos que há um só e único Deus verdadeiro, eterno, imenso e incompreensível. — Concílio de Latrão IV (1215)." },
-                    { id: "deus_eterno", title: "Deus é Eterno", ref: "CIC § 205 • Salmo 90,2", def: "Deus existe acima de toda sucessão temporal, sem princípio, meio ou fim.", quote: "Antes que os montes fossem gerados, de eternidade a eternidade Tu és Deus. — Salmo 90, 2." },
-                    { id: "trindade", title: "A Santíssima Trindade", ref: "CIC §§ 253-256 • DH 125", def: "Um só Deus subsiste em três Pessoas distintas e consubstanciais: Pai, Filho e Espírito Santo.", quote: "Confessamos um só Deus em três Pessoas coeternas e consubstanciais, sem divisão de substância nem confusão de Pessoas. — Concílio de Niceia I (325)." }
-                ],
-                "Sobre Jesus Cristo": [
-                    { id: "jesus_deus_essencia", title: "Jesus é Deus por Essência", ref: "CIC § 464 • Jo 1,1", def: "Jesus Cristo é o Filho Único de Deus por essência eterna, não por adoção ou mera graça.", quote: "No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus. — São João 1, 1." },
-                    { id: "duas_naturezas", title: "Duas Naturezas (União Hipostática)", ref: "CIC §§ 467-469 • DH 301", def: "Cristo possui duas naturezas perfeitas (divina e humana) unidas em uma só Pessoa divina, sem confusão ou separação.", quote: "Um só e mesmo Cristo, Senhor, Filho Único, que se deve reconhecer em duas naturezas, sem confusão, sem mudança, sem divisão e sem separação. — Concílio de Calcedônia (451)." },
-                    { id: "vontade_propria", title: "Duas Vontades em Cristo", ref: "CIC § 475 • DH 556", def: "Cristo possui duas vontades naturais (divina e humana), atuando em perfeita harmonia salvífica.", quote: "Professamos em Cristo duas vontades naturais e duas operações naturais sem divisão nem mudança. — Concílio de Constantinopla III (681)." },
-                    { id: "filho_natural", title: "Filho Natural de Deus", ref: "CIC § 442 • Mt 16,16", def: "Jesus é o Filho natural do Pai eternamente gerado, distinguindo-se dos filhos por adoção.", quote: "Tu és o Cristo, o Filho do Deus vivo! — São Mateus 16, 16." },
-                    { id: "sacrificio_cruz", title: "Sacrifício da Cruz", ref: "CIC § 613 • DH 1740", def: "A morte de Cristo na Cruz foi um verdadeiro, livre e perfeito sacrifício expiatório por toda a humanidade.", quote: "Cristo nosso Deus ofereceu-se a Si mesmo a Deus Pai no altar da Cruz para operar a redenção eterna. — Concílio de Trento (1562)." },
-                    { id: "redencao", title: "A Redenção da Humanidade", ref: "CIC § 517 • 1 Tim 2,5", def: "Cristo resgatou a humanidade da escravidão do pecado e reconciliou o homem com Deus.", quote: "Há um só Deus e um só Mediador entre Deus e os homens, Jesus Cristo homem. — 1 Timóteo 2, 5." },
-                    { id: "ressurreicao", title: "Ressurreição ao 3º Dia", ref: "CIC §§ 638-644 • 1 Cor 15", def: "Cristo ressuscitou corporalmente dos mortos no terceiro dia com Seu corpo glorioso.", quote: "Se Cristo não ressuscitou, é vã a nossa pregação e vã a vossa fé. — 1 Coríntios 15, 14." },
-                    { id: "ascensao", title: "Ascensão aos Céus", ref: "CIC § 659 • Mc 16,19", def: "Jesus ascendeu em Corpo e Alma aos Céus e senta-Se à direita de Deus Pai Onipotente.", quote: "O Senhor Jesus foi elevado ao Céu e sentou-Se à direita de Deus. — São Marcos 16, 19." }
-                ],
-                "Sobre a Criação": [
-                    { id: "criacao_ex_nihilo", title: "Criação ex nihilo", ref: "CIC § 296 • DH 800", def: "Deus criou todo o universo do Nada, sem utilizar matéria preexistente.", quote: "Deus criou o mundo do nada pelo Seu livre arbítrio e poder infinito. — Concílio de Latrão IV." },
-                    { id: "mundo_inicio_tempo", title: "Início no Tempo", ref: "CIC § 290 • Gên 1,1", def: "O universo criado teve um começo no tempo e não é eterno.", quote: "No princípio Deus criou o céu e a terra. — Gênesis 1, 1." },
-                    { id: "conservacao_existencia", title: "Conservação na Existência", ref: "CIC § 301 • Sab 11,25", def: "Deus sustenta continuamente a existência de todas as criaturas no universo.", quote: "Como poderia subsistir qualquer coisa se Tu não a tivesses querido? — Sabedoria 11, 25." }
-                ],
-                "Sobre o Ser Humano": [
-                    { id: "corpo_e_alma", title: "Composição Corpo e Alma", ref: "CIC §§ 362-366 • DH 902", def: "O homem é uma unidade substancial de corpo material e alma espiritual imortal.", quote: "A alma humana espiritual e imortal é a forma substancial do corpo humano. — Concílio de Vienne (1312)." },
-                    { id: "pecado_original", title: "Pecado Original por Geração", ref: "CIC §§ 402-406 • DH 1512", def: "O pecado de Adão transmite-se a todos os homens por propagação da natureza.", quote: "Por um só homem entrou o pecado no mundo, e pelo pecado a morte. — Romanos 5, 12." },
-                    { id: "homem_nao_se_redime", title: "Incapacidade de Auto-Redenção", ref: "CIC § 1989 • DH 1521", def: "O homem caído não pode justificar-se perante Deus sem a graça preveniente de Cristo.", quote: "Sem Mim, nada podeis fazer. — São João 15, 5." }
-                ],
-                "Dogmas Marianos": [
-                    { id: "maternidade_divina", title: "Maternidade Divina (Theotokos)", ref: "CIC §§ 495, 509 • DH 251", def: "Maria é verdadeiramente Mãe de Deus por ter gerado a Pessoa Divina do Filho na carne.", quote: "Se alguém não confessar que a Santíssima Virgem é verdadeiramente Mãe de Deus (Theotokos)... seja anátema. — Concílio de Éfeso (431)." },
-                    { id: "virgindade_perpetua", title: "Virgindade Perpétua de Maria", ref: "CIC §§ 499-501 • DH 501", def: "Maria permaneceu virgem antes, durante e perpetuamente após o parto de Jesus.", quote: "Maria concebeu sem sêmen, deu à luz sem corrupção e permaneceu Virgem perpetuamente. — Concílio de Latrão (649)." },
-                    { id: "imaculada_conceicao", title: "Imaculada Conceição", ref: "CIC §§ 490-493 • Bula Ineffabilis Deus", def: "Maria foi preservada imune de toda mancha do pecado original no primeiro instante de sua concepção.", quote: "A Beatíssima Virgem Maria foi preservada imune de toda a mancha do pecado original por singular graça de Deus. — Papa Pio IX (1854)." },
-                    { id: "assuncao_maria", title: "Assunção em Corpo e Alma", ref: "CIC §§ 966, 974 • Bula Munificentissimus Deus", def: "Ao fim de sua vida terrena, Maria foi elevada em corpo e alma à glória celestial.", quote: "A Imaculada Mãe de Deus, a sempre Virgem Maria, terminado o curso da vida terrestre, foi elevada em corpo e alma à glória celestial. — Papa Pio XII (1950)." }
-                ],
-                "Sobre o Papa e a Igreja": [
-                    { id: "fundacao_igreja", title: "Fundação da Igreja por Cristo", ref: "CIC § 763 • Mt 16,18", def: "Jesus Cristo fundou a Sua Igreja única para prosseguir a missão de salvação na terra.", quote: "Tu és Pedro, e sobre esta pedra edificarei a Minha Igreja. — São Mateus 16, 18." },
-                    { id: "primado_pedro", title: "Primado de Jurisdição de Pedro", ref: "CIC § 881 • DH 3055", def: "Cristo conferiu a São Pedro o primado de jurisdição real e supremo sobre toda a Igreja.", quote: "O Apóstolo Pedro recebeu diretamente de Cristo Senhor o primado de jurisdição sobre toda a Igreja de Deus. — Vaticano I (1870)." },
-                    { id: "jurisdicao_papa", title: "Jurisdição Plena do Papa", ref: "CIC § 882 • DH 3064", def: "O Bispo de Roma possui poder supremo, pleno, ordinário e imediato sobre todos os fiéis.", quote: "O Romano Pontífice tem o poder supremo e pleno de jurisdição sobre toda a Igreja. — Concílio Vaticano I." },
-                    { id: "infalibilidade_papa", title: "Infalibilidade Papal ex cathedra", ref: "CIC § 891 • DH 3074", def: "O Papa é infalível quando define ex cathedra matérias de fé ou costumes para a Igreja Universal.", quote: "O Romano Pontífice goza daquela infalibilidade com que o Divino Redentor quis dotar a Sua Igreja. — Concílio Vaticano I." },
-                    { id: "infalibilidade_igreja", title: "Infalibilidade da Igreja", ref: "CIC § 889 • DH 3011", def: "A Igreja é infalível ao propor e conservar inalterado o depósito da Fé revelada.", quote: "A totalidade dos fiéis não pode enganar-se na fé graças ao sentido sobrenatural da fé de todo o povo. — Vaticano II (Lumen Gentium 12)." }
-                ],
-                "Sobre os Sacramentos": [
-                    { id: "batismo_sacramento", title: "Sacramento do Batismo", ref: "CIC § 1213 • DH 1614", def: "O Batismo é o sacramento da regeneração que perdoa o pecado original e incorpora a alma na Igreja.", quote: "Quem não renascer da água e do Espírito não pode entrar no Reino de Deus. — São João 3, 5." },
-                    { id: "confirmacao_sacramento", title: "Sacramento da Confirmação", ref: "CIC § 1285 • DH 1628", def: "A Confirmação (Crisma) confere a plenitude do Espírito Santo para o testemunho cristão.", quote: "A Confirmação imprime caráter e confere a força do Espírito Santo. — Concílio de Trento." },
-                    { id: "poder_perdoar_pecados", title: "Poder de Perdoar Pecados", ref: "CIC § 1441 • Jo 20,23", def: "A Igreja possui o poder divinamente delegado de perdoar os pecados cometidos após o Batismo.", quote: "Àqueles a quem perdoardes os pecados, lhes são perdoados. — São João 20, 23." },
-                    { id: "confissao_necessaria", title: "Necessidade da Confissão", ref: "CIC § 1456 • DH 1679", def: "A confissão auricular individual dos pecados graves é de direito divino e necessária à salvação.", quote: "Se alguém disser que a confissão sacramental não foi instituída por direito divino... seja anátema. — Concílio de Trento." },
-                    { id: "eucaristia_sacramento", title: "Sacramento da Eucaristia", ref: "CIC § 1322 • DH 1636", def: "A Eucaristia é a fonte e o ápice de toda a vida cristã, contendo o próprio Cristo Nosso Senhor.", quote: "Isto é o Meu Corpo, que é dado por vós. — São Lucas 22, 19." },
-                    { id: "presenca_real", title: "Transubstanciação Eucarística", ref: "CIC § 1376 • DH 1642", def: "Pela consagração converte-se toda a substância do pão no Corpo e a do vinho no Sangue de Cristo.", quote: "Pela consagração opera-se a conversão de toda a substância do pão na substância do Corpo de Cristo. — Concílio de Trento (1551)." },
-                    { id: "uncao_enfermos", title: "Unção dos Enfermos", ref: "CIC § 1511 • Tiago 5,14", def: "Sacramento que confere a graça de alívio e fortalecimento espiritual aos enfermos graves.", quote: "Está alguém enfermo? Chame os presbíteros da Igreja e orem sobre ele, ungindo-o com óleo. — Tiago 5, 14." },
-                    { id: "ordem_sacramento", title: "Sacramento da Ordem", ref: "CIC § 1536 • DH 1764", def: "Sacramento pelo qual a missão confiada por Cristo aos Apóstolos continua a ser exercida na Igreja.", quote: "A Ordem Sagrada é um verdadeiro sacramento instituído por Cristo. — Concílio de Trento." },
-                    { id: "matrimonio_sacramento", title: "Sacramento do Matrimônio", ref: "CIC § 1601 • Ef 5,31", def: "A aliança matrimonial entre homem e mulher batizados é elevada por Cristo à dignidade de sacramento.", quote: "O matrimônio cristão é sinal da união indissolúvel entre Cristo e a Igreja. — Concílio de Trento." }
-                ],
-                "Sobre as Últimas Coisas": [
-                    { id: "morte_pecado", title: "Morte como Consequência", ref: "CIC § 1008 • Rom 6,23", def: "A morte física entrou no mundo como consequência e castigo do pecado de Adão.", quote: "O salário do pecado é a morte, mas o dom de Deus é a vida eterna. — Romanos 6, 23." },
-                    { id: "ceu_justos", title: "O Céu e a Visão Beatífica", ref: "CIC § 1023 • DH 1000", def: "As almas dos justos sem mancha contemplam a Deus face a face na felicidade perfeita e eterna.", quote: "As almas dos justos veem a essência divina com uma visão intuitiva e face a face. — Papa Bento XII (1336)." },
-                    { id: "inferno_eterno", title: "Existência do Inferno", ref: "CIC § 1035 • Mt 25,41", def: "Aqueles que morrem voluntariamente em pecado mortal sem arrependimento sofrem a penas eternas.", quote: "Apartai-vos de Mim, malditos, para o fogo eterno. — São Mateus 25, 41." },
-                    { id: "purgatorio_existencia", title: "Existência do Purgatório", ref: "CIC § 1030 • DH 1580", def: "Estado de purificação final para as almas falecidas na graça de Deus mas imperfeitamente purificadas.", quote: "Existe o Purgatório e as almas nele detidas são ajudadas pelos sufrágios dos fiéis. — Concílio de Trento." },
-                    { id: "volta_cristo", title: "A Parusia e Volta de Cristo", ref: "CIC § 675 • Atos 1,11", def: "No fim dos tempos, Jesus Cristo voltará visivelmente em glória para estabelecer o Seu Reino supremo.", quote: "Este Jesus voltará do mesmo modo que O vistes subir ao Céu. — Atos 1, 11." },
-                    { id: "ressurreicao_mortos", title: "Ressurreição no Último Dia", ref: "CIC § 998 • 1 Cor 15", def: "No Juízo Final, todos os seres humanos ressuscitarão com os seus próprios corpos para a eternidade.", quote: "Todos os homens ressuscitarão com os seus próprios corpos que agora possuem. — Concílio de Latrão IV." },
-                    { id: "juizo_universal", title: "O Juízo Universal", ref: "CIC § 1038 • Mt 25,31", def: "Haverá um Juízo Universal em que os segredos dos corações serão revelados e o destino definitivo pronunciado.", quote: "Quando o Filho do Homem vier na Sua glória, todas as nações serão reunidas diante d'Ele. — São Mateus 25, 31." }
-                ]
-            };
-
-            const dogmaContainer = document.getElementById('dogma-container');
-            if (dogmaContainer) {
-                Object.keys(dogmasDetailed).forEach(category => {
-                    const categoryDiv = document.createElement('div');
-                    categoryDiv.className = 'monastery-card rounded-2xl overflow-hidden shadow-xs border border-[#d4ccb8]';
-
-                    const header = document.createElement('div');
-                    header.className = 'p-4 sm:p-5 flex justify-between items-center cursor-pointer select-none hover:bg-[#dfd8c7]/50 transition-colors border-b border-[#d4ccb8]/60';
-                    header.innerHTML = `
-                        <h3 class="text-base sm:text-lg font-bold font-cinzel text-[#1a2421] flex items-center gap-2">
-                            <span class="text-[#2d4a3e]">✦</span> ${category}
-                            <span class="text-xs font-mono font-normal text-[#52635c] ml-1">(${dogmasDetailed[category].length})</span>
-                        </h3>
-                        <span class="w-7 h-7 rounded-full bg-[#dfd8c7] border border-[#d4ccb8] flex items-center justify-center text-[#2d4a3e] font-bold text-xs transform transition-transform duration-300">+</span>
-                    `;
-
-                    const content = document.createElement('div');
-                    content.className = 'p-4 sm:p-5 hidden space-y-3 bg-[#f4f1ea]/40 border-t border-[#d4ccb8]/40';
-
-                    const grid = document.createElement('div');
-                    grid.className = 'grid grid-cols-1 gap-3';
-
-                    dogmasDetailed[category].forEach(item => {
-                        const card = document.createElement('div');
-                        card.className = 'p-3.5 sm:p-4 rounded-xl bg-[#eae5d9] border border-[#d4ccb8] flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-[#2d4a3e] transition-all';
-                        card.innerHTML = `
-                            <div class="space-y-1">
-                                <div class="flex items-center gap-2">
-                                    <h4 class="font-bold font-cinzel text-sm text-[#1a2421]">${item.title}</h4>
-                                    <span class="text-[10px] font-mono text-[#2d4a3e] bg-[#dfd8c7] px-1.5 py-0.5 rounded font-semibold">${item.ref}</span>
-                                </div>
-                                <p class="text-xs text-[#52635c] line-clamp-1 leading-relaxed">${item.def}</p>
-                            </div>
-                            <button onclick="openDogmaModal('${item.id}', '${category.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#2d4a3e] text-white text-xs font-semibold hover:bg-[#1c3329] transition-all shadow-2xs text-center">
-                                Dossiê →
-                            </button>
-                        `;
-                        grid.appendChild(card);
-                    });
-
-                    content.appendChild(grid);
-                    categoryDiv.appendChild(header);
-                    categoryDiv.appendChild(content);
-
-                    header.addEventListener('click', () => {
-                        const isHidden = content.classList.toggle('hidden');
-                        const icon = header.querySelector('span:last-child');
-                        icon.textContent = isHidden ? '+' : '−';
-                        icon.classList.toggle('rotate-180', !isHidden);
-                    });
-
-                    dogmaContainer.appendChild(categoryDiv);
-                });
-            }
-
-            // Logic Lab Data
-            const labData = {
-                trinity: {
-                    code: `% --- FACTOS (Axiomas) ---\nsubstância(divina).\npessoa(pai).\npessoa(filho).\npessoa(espírito_santo).\n\npossui_substância(pai, divina).\npossui_substância(filho, divina).\npossui_substância(espírito_santo, divina).\n\n% --- REGRAS (Teoremas) ---\né_deus(X) :- pessoa(X), possui_substância(X, divina).\n\nconsubstancial(X, Y) :-\n    pessoa(X),\n    pessoa(Y),\n    possui_substância(X, S),\n    possui_substância(Y, S).\n\ndistinto(X, Y) :- X \\= Y.`,
-                    queries: [
-                        { text: "O Filho é Deus?", query: "?- é_deus(filho).", result: "true.", explanation: "A regra `é_deus(X)` é satisfeita porque `filho` é `pessoa` e possui a substância `divina`." },
-                        { text: "O Pai e o Filho são distintos?", query: "?- distinto(pai, filho).", result: "true.", explanation: "Os átomos `pai` e `filho` são distintos no universo de discurso (`\\=`)." },
-                        { text: "O Pai e o Filho são consubstanciais?", query: "?- consubstancial(pai, filho).", result: "true.", explanation: "Ambos compartilham a mesma e única substância `divina`." },
-                        { text: "Existe mais de um Deus?", query: "?- findall(S, substância(S), L), length(L, N).", result: "L = [divina], N = 1.", explanation: "Retorna `N = 1`, provando computacionalmente a ausência de politeísmo." }
-                    ]
-                },
-                hypostatic: {
-                    code: `% --- FACTOS ---\npessoa(jesus).\né_divino(jesus).\nnatureza(divina).\nnatureza(humana).\n\npossui_natureza(jesus, divina).\npossui_natureza(jesus, humana).\n\npropriedade(divina, eterno).\npropriedade(humana, mortal).\n\n% --- REGRAS ---\npode_fazer(jesus, Ação) :-\n    possui_natureza(jesus, Natureza),\n    ação_possível(Natureza, Ação).\n\nação_possível(divina, perdoar_pecados).\nação_possível(humana, sofrer_na_cruz).`,
-                    queries: [
-                        { text: "Jesus pode perdoar pecados?", query: "?- pode_fazer(jesus, perdoar_pecados).", result: "true.", explanation: "Pela natureza divina de Cristo." },
-                        { text: "Jesus pode sofrer na cruz?", query: "?- pode_fazer(jesus, sofrer_na_cruz).", result: "true.", explanation: "Pela natureza humana de Cristo." },
-                        { text: "A natureza humana é eterna?", query: "?- propriedade(humana, eterno).", result: "false.", explanation: "Evita a confusão de naturezas definida no Concílio de Calcedônia." }
-                    ]
-                },
-                baptism: {
-                    code: `% --- ESTADO INICIAL ---\nhumano(joão).\npossui_pecado(P, original) :- humano(P), \\+ batizado(P).\n\n% --- REGRAS DE EFICÁCIA ---\nremove_pecado(joão) :- assertz(batizado(joão)).`,
-                    queries: [
-                        { text: "João tem pecado original (antes)?", query: "?- possui_pecado(joão, original).", result: "true.", explanation: "Pois ainda não foi batizado." },
-                        { text: "Administrar o batismo a João.", query: "?- remove_pecado(joão).", result: "true.", explanation: "Adiciona dinamicamente `batizado(joão)`." },
-                        { text: "João tem pecado original (depois)?", query: "?- possui_pecado(joão, original).", result: "false.", explanation: "Demonstra a eficácia causal do sacramento no modelo." }
-                    ]
-                }
-            };
-
-            const labCaseButtons = document.querySelectorAll('.lab-case-btn');
-            const codeDisplay = document.getElementById('prolog-code-display');
-            const queriesContainer = document.getElementById('queries-container');
-            const resultDisplay = document.getElementById('result-display');
-
-            function loadLabCase(caseName) {
-                const caseData = labData[caseName];
-                if (!caseData) return;
-
-                codeDisplay.textContent = caseData.code;
-                queriesContainer.innerHTML = '';
-
-                caseData.queries.forEach(q => {
-                    const btn = document.createElement('button');
-                    btn.className = 'w-full text-left p-2.5 sm:p-3 rounded-xl font-medium text-xs bg-[#dfd8c7]/80 border border-[#d4ccb8] hover:border-[#2d4a3e] hover:bg-[#dfd8c7] transition-all text-[#1a2421] flex flex-col gap-0.5 shadow-2xs';
-                    btn.innerHTML = `<span class="font-bold text-[#1a2421] text-xs">${q.text}</span><span class="font-mono text-[#2d4a3e] text-[11px] font-semibold break-all">${q.query}</span>`;
-
-                    btn.addEventListener('click', () => {
-                        resultDisplay.innerHTML = `
-                            <div class="space-y-1">
-                                <div class="font-mono text-xs text-[#2d4a3e] font-bold break-all">${q.query}</div>
-                                <div class="font-mono text-xs sm:text-sm font-bold text-emerald-800">${q.result}</div>
-                                <p class="text-xs text-[#3a4742] leading-relaxed pt-1 border-t border-[#d4ccb8]">${q.explanation}</p>
-                            </div>
-                        `;
-                    });
-                    queriesContainer.appendChild(btn);
-                });
-
-                resultDisplay.innerHTML = `<p class="text-[#52635c] italic text-xs">Clique em uma das consultas acima para disparar o raciocínio formal.</p>`;
-            }
-
-            labCaseButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    labCaseButtons.forEach(b => {
-                        b.className = 'lab-case-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#dfd8c7] text-[#1a2421] hover:bg-[#d4ccb8] text-left sm:text-center';
-                    });
-                    btn.className = 'lab-case-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#2d4a3e] text-white text-left sm:text-center shadow-xs';
-                    loadLabCase(btn.dataset.case);
-                });
-            });
-
-        });
-
-        // Funcoes globais para o Modal Dossie do Modelo 1
-        function openDogmaModal(id, categoryName) {
-            const items = dogmasDetailed[categoryName];
-            if (!items) return;
-            const item = items.find(d => d.id === id);
-            if (!item) return;
-
-            document.getElementById('modal-dogma-cat').textContent = categoryName;
-            document.getElementById('modal-dogma-title').textContent = item.title;
-            document.getElementById('modal-dogma-ref').textContent = item.ref;
-            document.getElementById('modal-dogma-def').textContent = item.def;
-            document.getElementById('modal-dogma-quote').textContent = item.quote;
-
-            // Atualizar o link do botao para abrir diretamente a rota especifica do dogma no Proof Browser
-            const proofBtn = document.getElementById('modal-proof-link');
-            if (proofBtn) {
-                proofBtn.href = `prova.html#${item.id}`;
-            }
-
-            document.getElementById('dogma-dossier-modal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeDogmaModal() {
-            document.getElementById('dogma-dossier-modal').classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-    </script>
-
-    <!-- Modal Dossie Teologico (Modelo 1) -->
-    <div id="dogma-dossier-modal"
-        class="fixed inset-0 bg-stone-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 transition-opacity">
-        <div
-            class="monastery-card w-full max-w-2xl rounded-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto shadow-2xl relative border border-[#d4ccb8]">
-            <button onclick="closeDogmaModal()"
-                class="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#dfd8c7] text-[#1a2421] font-bold text-sm flex items-center justify-center hover:bg-[#d4ccb8] transition-colors"
-                aria-label="Fechar Modal">✕</button>
-
-            <div class="space-y-1 pr-8">
-                <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-[#2d4a3e]" id="modal-dogma-cat">Dossiê
-                        Teológico</span>
-                    <span class="text-[10px] font-mono text-[#2d4a3e] bg-[#dfd8c7] px-2 py-0.5 rounded font-semibold"
-                        id="modal-dogma-ref">CIC</span>
+    <!-- Native Monograph Modal Dialog -->
+    <dialog id="dogma-dossier-modal" aria-labelledby="modal-dogma-title">
+        <div class="flex flex-col max-h-[90vh]">
+            <div class="flex items-start justify-between gap-4 px-6 sm:px-8 py-5 border-b border-rule bg-paper">
+                <div class="space-y-1.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span id="modal-dogma-cat" class="folio-label text-rubric">Categoria</span>
+                        <span id="modal-dogma-ref" class="font-mono text-xs text-ink-muted">CIC</span>
+                    </div>
+                    <h2 id="modal-dogma-title" class="font-display text-2xl sm:text-3xl font-semibold text-ink leading-tight">Título</h2>
                 </div>
-                <h2 class="text-2xl sm:text-3xl font-bold font-cinzel text-[#1a2421]" id="modal-dogma-title">Título do
-                    Dogma</h2>
+                <button id="modal-close-btn" type="button"
+                    class="w-[44px] h-[44px] shrink-0 border border-rule bg-sheet text-ink flex items-center justify-center hover:border-ink transition-colors"
+                    aria-label="Fechar dossiê">
+                    <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                        <path d="M5 5l10 10M15 5L5 15"/>
+                    </svg>
+                </button>
             </div>
 
-            <div class="space-y-5 text-xs sm:text-sm text-[#3a4742] leading-relaxed">
-                <div class="space-y-1">
-                    <h4 class="font-bold uppercase text-xs text-[#b8860b] tracking-wider">Definição Dogmática Detalhada
-                    </h4>
-                    <p id="modal-dogma-def" class="text-sm leading-relaxed text-[#1a2421]">
-                        Descrição teológica detalhada.
-                    </p>
+            <div class="overflow-y-auto px-6 sm:px-8 py-6 space-y-6 editorial-prose text-ink-muted">
+                <div class="callout-gold p-5 space-y-1.5">
+                    <h3 class="folio-label text-xs text-[#6e5013]">Definição</h3>
+                    <p id="modal-dogma-def" class="text-ink max-w-[64ch]"></p>
                 </div>
 
-                <div class="p-4 rounded-xl bg-[#f4f1ea] border border-[#d4ccb8] space-y-2">
-                    <h4 class="font-bold uppercase text-xs text-[#2d4a3e] tracking-wider flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-[#2d4a3e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
-                            </path>
-                        </svg>
-                        <span>Fonte do Magistério / Citação Conciliar</span>
-                    </h4>
-                    <blockquote id="modal-dogma-quote"
-                        class="text-xs sm:text-sm italic text-[#1a2421] border-l-2 border-[#2d4a3e] pl-3 py-1">
-                        Citação conciliar ou escriturística.
-                    </blockquote>
+                <div class="border-t border-b border-rule py-4 space-y-2">
+                    <h3 class="folio-label text-xs text-rubric">Fonte / Citação</h3>
+                    <blockquote id="modal-dogma-quote" class="italic text-ink max-w-[62ch]"></blockquote>
                 </div>
+
+                <div id="modal-editorial" class="text-sm font-ui text-ink-muted"></div>
             </div>
 
-            <div class="pt-4 border-t border-[#d4ccb8] flex flex-col sm:flex-row justify-between items-center gap-3">
-                <span class="text-xs text-[#52635c]">Validação Lógica: <strong class="text-[#2d4a3e]">Resistente
-                        (Modelada)</strong></span>
-                <div class="flex gap-2 w-full sm:w-auto">
-                    <button onclick="closeDogmaModal()"
-                        class="px-4 py-2 rounded-xl bg-[#dfd8c7] text-[#1a2421] text-xs font-semibold hover:bg-[#d4ccb8] transition-all flex-1 sm:flex-initial text-center">Fechar</button>
-                    <a id="modal-proof-link" href="prova.html" target="_blank"
-                        class="px-4 py-2 rounded-xl bg-[#2d4a3e] text-white text-xs font-semibold hover:bg-[#1c3329] transition-all flex-1 sm:flex-initial text-center shadow-xs">Navegar
-                        na Prova Lógica →</a>
+            <div class="px-6 sm:px-8 py-4 border-t border-rule bg-paper flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <span class="text-xs text-ink-muted">Consulte o grafo e as camadas lógicas deste dogma.</span>
+                <div class="flex gap-3">
+                    <button id="modal-close-secondary" type="button"
+                        class="flex-1 sm:flex-initial min-h-[44px] px-5 border border-rule bg-sheet text-ink text-xs font-semibold hover:border-ink transition-colors">
+                        Fechar
+                    </button>
+                    <a id="modal-proof-link" href="prova.html" target="_blank" rel="noopener noreferrer"
+                        class="flex-1 sm:flex-initial inline-flex items-center justify-center min-h-[44px] px-5 bg-abbey text-sheet text-xs font-semibold hover:bg-abbey-dark transition-colors">
+                        Navegar na Prova Lógica →
+                    </a>
                 </div>
             </div>
         </div>
-    </div>
+    </dialog>
+
+    <script src="assets/conteudo.js"></script>
+    <script src="src/js/landing.js"></script>
 </body>
 
 </html>

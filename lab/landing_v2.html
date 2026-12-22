@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Fides et Ratio — Monografia Suíça (Modelo 02)</title>
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#f7f6f2',
+                        stone: '#ebece8',
+                        whitepaper: '#fdfcfa',
+                        graphite: '#111315',
+                        slateink: '#474d54',
+                        cobalt: '#1b3a6b',
+                        'cobalt-dark': '#12284d',
+                        ochre: '#8a5a00',
+                        hairline: '#cfd3d6',
+                        bench: '#151b24',
+                        'bench-rule': '#293445',
+                        'bench-ink': '#ecf0f5',
+                        'bench-muted': '#9aa8bd',
+                        'bench-code': '#b8d8ff',
+                    },
+                    fontFamily: {
+                        display: ['Fraunces', 'Georgia', 'serif'],
+                        reading: ['"Source Serif 4"', 'Georgia', 'serif'],
+                        ui: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --ivory: #f7f6f2;
+            --stone: #ebece8;
+            --graphite: #111315;
+            --slateink: #474d54;
+            --cobalt: #1b3a6b;
+            --ochre: #8a5a00;
+            --hairline: #cfd3d6;
+            --bench: #151b24;
+            --bench-code: #b8d8ff;
+        }
+        html, body {
+            background-color: var(--ivory);
+            color: var(--graphite);
+            font-family: 'IBM Plex Sans', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .swiss-h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+            line-height: 1.03;
+            letter-spacing: -0.03em;
+            font-weight: 600;
+        }
+        .swiss-h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            font-weight: 600;
+        }
+        .swiss-prose {
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 1.06rem;
+            line-height: 1.68;
+        }
+        .idx {
+            font-family: 'IBM Plex Mono', ui-monospace, monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        :where(a, button, input, summary):focus-visible {
+            outline: 2px solid var(--cobalt);
+            outline-offset: 2px;
+        }
+        .nav-item {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            color: var(--slateink);
+            border-bottom: 2px solid transparent;
+            transition: color 0.16s ease, border-color 0.16s ease;
+        }
+        .nav-item:hover, .nav-item.active {
+            color: var(--cobalt);
+        }
+        .nav-item.active {
+            border-bottom-color: var(--cobalt);
+            font-weight: 600;
+        }
+        .seg-tab {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 0.85rem;
+            border: 1px solid var(--hairline);
+            background: var(--ivory);
+            color: var(--slateink);
+            font-size: 0.82rem;
+            font-weight: 500;
+            transition: all 0.16s ease;
+        }
+        .seg-tab:hover { border-color: var(--cobalt); color: var(--graphite); }
+        .seg-tab[aria-pressed="true"] {
+            background: var(--cobalt);
+            border-color: var(--cobalt);
+            color: #fdfcfa;
+            font-weight: 600;
+        }
+        .seg-tab-dark {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 0.9rem;
+            border: 1px solid #293445;
+            background: transparent;
+            color: #9aa8bd;
+            font-size: 0.8rem;
+            font-family: 'IBM Plex Mono', monospace;
+            transition: all 0.16s ease;
+        }
+        .seg-tab-dark:hover { border-color: #b8d8ff; color: #ecf0f5; }
+        .seg-tab-dark[aria-pressed="true"] {
+            background: #b8d8ff;
+            border-color: #b8d8ff;
+            color: #111315;
+            font-weight: 600;
+        }
+        .code-buf {
+            font-family: 'IBM Plex Mono', ui-monospace, monospace;
+            color: var(--bench-code);
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.7;
+        }
+        dialog#dogma-dossier-modal {
+            border: 1px solid var(--graphite);
+            background: #fdfcfa;
+            color: var(--graphite);
+            padding: 0;
+            max-width: 48rem;
+            width: calc(100% - 2rem);
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(17, 19, 21, 0.28);
+        }
+        dialog#dogma-dossier-modal::backdrop { background: rgba(17, 19, 21, 0.72); }
+        #modal-editorial h3 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--graphite);
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--hairline);
+        }
+        #modal-editorial article { border: none; border-top: 1px solid var(--hairline); border-radius: 0; padding: 0.9rem 0; margin: 0; }
+        #modal-editorial blockquote { border-left: 1px solid var(--cobalt); padding-left: 1rem; font-family: 'Source Serif 4', Georgia, serif; font-style: italic; }
+        #modal-editorial a { color: var(--cobalt); text-decoration: underline; }
+        details.spec-disc > summary { list-style: none; cursor: pointer; }
+        details.spec-disc > summary::-webkit-details-marker { display: none; }
+        details.spec-disc > summary .mark::after { content: '[+]'; }
+        details.spec-disc[open] > summary .mark::after { content: '[−]'; }
+    </style>
+</head>
+
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Top Swiss Bar -->
+    <header class="sticky top-0 z-40 bg-ivory border-b border-graphite">
+        <div class="h-[2px] w-full bg-stone">
+            <div id="scroll-progress" class="h-full bg-cobalt w-0 transition-[width] duration-75"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="#inicio" class="flex items-center gap-3 min-h-[44px] shrink-0">
+                <img src="../assets/favicon.png" alt="Logo Fides et Ratio" class="w-8 h-8 object-cover border border-hairline">
+                <div class="leading-none">
+                    <span class="block font-display text-lg font-semibold tracking-tight text-graphite">Fides et Ratio</span>
+                    <span class="block idx text-[10px] text-cobalt mt-0.5">COMPUTATRUM · 02</span>
+                </div>
+            </a>
+
+            <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-6 text-[0.82rem]">
+                <a href="#inicio" class="nav-item active">[01] Início</a>
+                <a href="#metodo" class="nav-item">[02] Método</a>
+                <a href="#estudos" class="nav-item">[03] Estudos</a>
+                <a href="#dogmas" class="nav-item">[04] Dogmas</a>
+                <a href="#ecossistema" class="nav-item">[05] Sistema</a>
+                <a href="#contato" class="nav-item">[06] Contato</a>
+            </nav>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="../prova.html" class="hidden sm:inline-flex items-center min-h-[44px] px-4 bg-cobalt text-whitepaper text-xs font-semibold tracking-wide hover:bg-cobalt-dark transition-colors">
+                    Provas &amp; Grafo →
+                </a>
+                <button id="mobile-nav-toggle" type="button"
+                    class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] border border-graphite bg-ivory text-graphite"
+                    aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Abrir menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-nav-panel" class="lg:hidden hidden border-t border-hairline bg-stone">
+            <nav class="max-w-7xl mx-auto px-5 py-2 flex flex-col divide-y divide-hairline text-sm">
+                <a href="#inicio" class="min-h-[44px] flex items-center text-graphite">[01] Início</a>
+                <a href="#metodo" class="min-h-[44px] flex items-center text-graphite">[02] Método</a>
+                <a href="#estudos" class="min-h-[44px] flex items-center text-graphite">[03] Estudos &amp; Leitura</a>
+                <a href="#dogmas" class="min-h-[44px] flex items-center text-graphite">[04] Dogmas</a>
+                <a href="#ecossistema" class="min-h-[44px] flex items-center text-graphite">[05] Ecossistema</a>
+                <a href="#contato" class="min-h-[44px] flex items-center text-graphite">[06] Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1">
+
+        <!-- [01] HERO: Typographic Left + Structured Spec & Plate Right -->
+        <section id="inicio" class="scroll-mt-20 border-b border-graphite">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12">
+                <div class="lg:col-span-7 py-12 sm:py-20 lg:pr-12 lg:border-r lg:border-hairline space-y-8">
+                    <div class="idx text-cobalt">[01] Monografia Computacional · Edição Aberta</div>
+                    <h1 class="swiss-h1 text-graphite">
+                        Dogmas da Lógica: a arquitetura <em class="italic font-medium text-cobalt">formal</em> da fé católica.
+                    </h1>
+                    <p class="swiss-prose text-slateink max-w-[58ch]">
+                        Um repositório estruturado em <strong class="font-semibold text-graphite">SWI-Prolog</strong>
+                        para estudar os 44 dogmas católicos com rigor documental: definições magisteriais, pressupostos
+                        de assentimento, fontes aprovadas e refutações históricas.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-1">
+                        <a href="#dogmas" class="inline-flex items-center justify-center min-h-[46px] px-6 bg-cobalt text-whitepaper text-sm font-semibold hover:bg-cobalt-dark transition-colors">
+                            Índice dos 44 Dogmas ↓
+                        </a>
+                        <a href="../prova.html" class="inline-flex items-center justify-center min-h-[46px] px-6 border border-graphite text-graphite text-sm font-semibold hover:bg-graphite hover:text-whitepaper transition-colors">
+                            Grafo Geral ↗
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 py-10 lg:py-16 lg:pl-10 space-y-6">
+                    <div class="border border-hairline bg-whitepaper p-2">
+                        <img src="../assets/hero_cover.png" alt="Ilustração do projeto Dogmas da Lógica" class="w-full aspect-[4/3] object-cover block">
+                    </div>
+                    <table class="w-full text-xs border-t border-b border-hairline divide-y divide-hairline">
+                        <tbody>
+                            <tr><th class="py-2.5 text-left idx text-slateink font-normal">Escopo</th><td class="py-2.5 text-right font-mono text-graphite">44 dogmas / 8 categorias</td></tr>
+                            <tr><th class="py-2.5 text-left idx text-slateink font-normal">Corpus</th><td class="py-2.5 text-right font-mono text-graphite">149 referências (Ott, DH)</td></tr>
+                            <tr><th class="py-2.5 text-left idx text-slateink font-normal">Motor</th><td class="py-2.5 text-right font-mono text-graphite">SWI-Prolog v2.1</td></tr>
+                            <tr><th class="py-2.5 text-left idx text-slateink font-normal">Epistemologia</th><td class="py-2.5 text-right font-mono text-cobalt">Fides et Ratio, n. 66</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Horizontal Epigraph Band -->
+            <div class="border-t border-hairline bg-stone">
+                <div class="max-w-7xl mx-auto px-5 sm:px-8 py-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+                    <div class="md:col-span-2 idx text-ochre">[FR § 66]</div>
+                    <blockquote class="md:col-span-10 space-y-2">
+                        <p class="swiss-prose italic text-lg sm:text-xl text-graphite max-w-[66ch]">
+                            «A Verdade divina, “que nos é proposta nas Sagradas Escrituras, interpretadas correctamente pela doutrina da Igreja”, goza de uma inteligibilidade própria, logicamente tão coerente que se deve propor como um autêntico saber.»
+                        </p>
+                        <footer class="idx text-[10px] text-slateink">São João Paulo II · Fides et Ratio (1998), n. 66</footer>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- [02] METHOD: 3-Col Matrix + Slate Prolog Bench -->
+        <section id="metodo" class="scroll-mt-20 border-b border-graphite">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20 space-y-12">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-hairline pb-5">
+                    <div class="space-y-2">
+                        <span class="idx text-cobalt">[02] Arquitetura Formal</span>
+                        <h2 class="swiss-h2 text-graphite">Método &amp; Camadas do Modelo</h2>
+                    </div>
+                    <p class="text-sm text-slateink max-w-[46ch]">
+                        O sistema audita a <strong>modelagem registrada</strong> — nunca a verdade objetiva da fé (cf. Santo Anselmo em <em>Fides et Ratio</em>, n. 42).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 border-t border-b border-hairline divide-y md:divide-y-0 md:divide-x divide-hairline">
+                    <article class="py-8 md:pr-8 space-y-3">
+                        <div class="idx text-ochre">M.01 — Conceito</div>
+                        <h3 class="font-display text-2xl font-semibold text-graphite">O que é um Dogma</h3>
+                        <p class="text-sm text-slateink leading-relaxed">
+                            Verdade revelada e proposta definitivamente pelo Magistério: <strong>imutável</strong>,
+                            <strong>infalível</strong> e <strong>irrevogável</strong> naquilo que define.
+                        </p>
+                    </article>
+                    <article class="py-8 md:px-8 space-y-3">
+                        <div class="idx text-ochre">M.02 — Estrutura</div>
+                        <h3 class="font-display text-2xl font-semibold text-graphite">4 Camadas Epistêmicas</h3>
+                        <ol class="text-sm text-slateink space-y-1.5 font-mono text-xs">
+                            <li>01. Pressupostos de assentimento</li>
+                            <li>02. Revelações base</li>
+                            <li>03. Definição magisterial + fonte</li>
+                            <li>04. Sustentações &amp; Objeções</li>
+                        </ol>
+                    </article>
+                    <article class="py-8 md:pl-8 space-y-3">
+                        <div class="idx text-ochre">M.03 — Validação</div>
+                        <h3 class="font-display text-2xl font-semibold text-graphite">Vereditos de Modelagem</h3>
+                        <p class="text-sm text-slateink leading-relaxed">
+                            Estados claros como <code class="font-mono text-xs bg-stone px-1 py-0.5 text-cobalt">nao_modelado</code>,
+                            <code class="font-mono text-xs bg-stone px-1 py-0.5 text-cobalt">incompleto</code> e
+                            <code class="font-mono text-xs bg-stone px-1 py-0.5 text-cobalt">definicao_magisterial_resistente</code>.
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Dark Slate Prolog Bench -->
+            <div class="bg-bench text-bench-ink py-14 sm:py-20">
+                <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-8">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-bench-rule pb-5">
+                        <div class="space-y-1.5">
+                            <span class="idx text-bench-code">Bancada Interativa · SWI-Prolog</span>
+                            <h3 class="swiss-h2 text-bench-ink">Testar Inferências de Exemplo</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2" role="group" aria-label="Selecionar caso Prolog">
+                            <button type="button" class="lab-case-btn seg-tab-dark" data-case="trinity" aria-pressed="true">trindade.pl</button>
+                            <button type="button" class="lab-case-btn seg-tab-dark" data-case="hypostatic" aria-pressed="false">calcedonia.pl</button>
+                            <button type="button" class="lab-case-btn seg-tab-dark" data-case="baptism" aria-pressed="false">batismo.pl</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-7 border border-bench-rule bg-[#10151c] p-5">
+                            <div class="idx text-[10px] text-bench-muted border-b border-bench-rule pb-2 mb-3 flex justify-between">
+                                <span id="lab-filename">trindade.pl</span>
+                                <span>CLAUSULAS DE HORN</span>
+                            </div>
+                            <pre id="prolog-code-display" class="code-buf text-xs sm:text-[13px] overflow-x-auto"></pre>
+                        </div>
+
+                        <div class="lg:col-span-5 space-y-5">
+                            <div class="idx text-[10px] text-bench-muted">Executar consulta</div>
+                            <div id="queries-container" class="space-y-2"></div>
+                            <div class="border border-bench-rule p-4 bg-[#10151c] min-h-[112px]">
+                                <div class="idx text-[10px] text-bench-code mb-2">Resultado</div>
+                                <div id="result-display" class="text-xs text-bench-muted italic">Clique em uma consulta acima.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [03] STUDIES & READING -->
+        <section id="estudos" class="scroll-mt-20 py-16 sm:py-24 bg-ivory border-b border-graphite">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-hairline pb-6">
+                    <div class="lg:col-span-7 space-y-2">
+                        <span class="idx text-cobalt">[03] Protocolo de Pesquisa</span>
+                        <h2 class="swiss-h2 text-graphite">Estudos &amp; Sala de Leitura</h2>
+                    </div>
+                    <p class="lg:col-span-5 text-sm text-slateink leading-relaxed">
+                        Fluxo em quatro etapas rigorosas: nenhuma fonte entra no modelo público sem verificação e aprovação manual.
+                    </p>
+                </div>
+
+                <!-- 4-step protocol grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-hairline divide-y sm:divide-y-0 sm:divide-x divide-hairline bg-whitepaper">
+                    <div class="p-6 space-y-2"><span class="idx text-cobalt">01 / Fontes</span><h3 class="font-display text-lg font-semibold">Leitura direta</h3><p class="text-xs text-slateink leading-relaxed">Ott, Denzinger, Catecismo, encíclicas e clássicos locais em <code>books/</code>.</p></div>
+                    <div class="p-6 space-y-2"><span class="idx text-cobalt">02 / Checagem</span><h3 class="font-display text-lg font-semibold">Verificação</h3><p class="text-xs text-slateink leading-relaxed">Apoio da Magisterium API e conferência manual das URLs do Vaticano.</p></div>
+                    <div class="p-6 space-y-2"><span class="idx text-cobalt">03 / Revisão</span><h3 class="font-display text-lg font-semibold">Curadoria humana</h3><p class="text-xs text-slateink leading-relaxed">Apenas registros revisados recebem o selo <code>aprovado_manual</code>.</p></div>
+                    <div class="p-6 space-y-2"><span class="idx text-cobalt">04 / Código</span><h3 class="font-display text-lg font-semibold">Formalização</h3><p class="text-xs text-slateink leading-relaxed">Registro em Prolog, testes e exportação JSON para o Grafo Geral.</p></div>
+                </div>
+
+                <!-- Reading Shelf -->
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <h3 class="font-display text-2xl font-semibold text-graphite">Estante de Referência</h3>
+                        <div id="reading-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filtrar leituras">
+                            <button type="button" class="seg-tab" data-filter="Todas" aria-pressed="true">Todas</button>
+                            <button type="button" class="seg-tab" data-filter="Encíclicas" aria-pressed="false">Encíclicas</button>
+                            <button type="button" class="seg-tab" data-filter="Clássicos" aria-pressed="false">Clássicos</button>
+                            <button type="button" class="seg-tab" data-filter="Compêndios" aria-pressed="false">Compêndios</button>
+                        </div>
+                    </div>
+                    <div id="reading-shelf" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-hairline"></div>
+                </div>
+
+                <!-- Reading Room Spec Sheet -->
+                <div class="border border-graphite bg-whitepaper">
+                    <div class="px-6 py-4 bg-stone border-b border-graphite flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="idx text-cobalt text-[10px]">Sala de Leitura · Especificação Viva</span>
+                            <h3 class="font-display text-xl font-semibold text-graphite">Prévia de Ficha Modelada</h3>
+                        </div>
+                        <div class="flex gap-2" role="group" aria-label="Escolher dogma">
+                            <button type="button" class="room-btn seg-tab" data-proof="trindade" aria-pressed="true">Trindade</button>
+                            <button type="button" class="room-btn seg-tab" data-proof="maternidade_divina" aria-pressed="false">Maternidade Divina</button>
+                        </div>
+                    </div>
+                    <div id="reading-room-body" class="p-6 sm:p-8">
+                        <p class="swiss-prose italic text-slateink">Carregando especificação…</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [04] 44 DOGMAS — 3-COL ARCHITECTURAL GRID -->
+        <section id="dogmas" class="scroll-mt-20 py-16 sm:py-24 bg-stone border-b border-graphite">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+                    <div class="space-y-2">
+                        <span class="idx text-cobalt">[04] Índice Sistemático</span>
+                        <h2 class="swiss-h2 text-graphite">Os 44 Dogmas</h2>
+                    </div>
+                    <div class="w-full lg:w-80">
+                        <label for="dogma-search" class="sr-only">Buscar dogma</label>
+                        <input id="dogma-search" type="search" placeholder="Filtrar título, CIC ou DH…"
+                            class="w-full min-h-[46px] px-4 bg-whitepaper border border-graphite text-sm text-graphite placeholder-slateink/70">
+                    </div>
+                </div>
+
+                <div id="dogma-categories" class="flex flex-wrap gap-2" role="group" aria-label="Filtrar categorias"></div>
+                <div id="dogma-count" class="idx text-[11px] text-slateink"></div>
+                <div id="dogma-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-hairline bg-whitepaper"></div>
+
+                <div id="dogma-toggle-wrap" class="pt-2 hidden">
+                    <button id="dogma-show-all" type="button"
+                        class="min-h-[46px] px-6 border border-graphite bg-whitepaper text-graphite text-sm font-semibold hover:bg-graphite hover:text-whitepaper transition-colors">
+                        Mostrar todos os 44 dogmas
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- [05] ECOSYSTEM -->
+        <section id="ecossistema" class="scroll-mt-20 py-16 sm:py-24 bg-ivory border-b border-graphite">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
+                <div class="space-y-2">
+                    <span class="idx text-cobalt">[05] Ferramentas &amp; Literatura</span>
+                    <h2 class="swiss-h2 text-graphite">Ecossistema Técnico e Acadêmico</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-hairline bg-whitepaper">
+                    <article class="p-7 border-r border-b border-hairline flex flex-col justify-between gap-4">
+                        <div class="space-y-2"><span class="idx text-[10px] text-cobalt">Visualização</span><h3 class="font-display text-2xl font-semibold">Dossiê Epistêmico &amp; Grafo Geral</h3><p class="text-sm text-slateink leading-relaxed">Árvores dedutivas em D3 e grafo geral estilo Obsidian com filtros por camada.</p></div>
+                        <a href="../prova.html" class="inline-flex items-center min-h-[44px] text-sm font-semibold text-cobalt hover:underline">Abrir prova.html →</a>
+                    </article>
+                    <article class="p-7 border-r border-b border-hairline flex flex-col justify-between gap-4">
+                        <div class="space-y-2"><span class="idx text-[10px] text-cobalt">Console</span><h3 class="font-display text-2xl font-semibold">Terminal Web Prolog</h3><p class="text-sm text-slateink leading-relaxed">Execute consultas do tribunal lógico diretamente no navegador.</p></div>
+                        <a href="../terminalWeb.html" class="inline-flex items-center min-h-[44px] text-sm font-semibold text-cobalt hover:underline">Abrir terminalWeb.html →</a>
+                    </article>
+                    <article class="p-7 border-r border-b border-hairline space-y-2">
+                        <span class="idx text-[10px] text-ochre">Estado da Arte</span>
+                        <h3 class="font-display text-2xl font-semibold">Trabalhos Correlatos</h3>
+                        <p class="text-sm text-slateink leading-relaxed">Teologia Analítica (Pawl, Leftow, Stump), Metafísica Computacional (Benzmüller/Gödel), Círculo de Cracóvia (Bocheński, Salamucha) e Ontologia Formal (UFO/OntoUML — NEMO/UFES).</p>
+                    </article>
+                    <article class="p-7 border-r border-b border-hairline space-y-2">
+                        <span class="idx text-[10px] text-ochre">Fontes</span>
+                        <h3 class="font-display text-2xl font-semibold">Magisterium API &amp; Compêndios</h3>
+                        <p class="text-sm text-slateink leading-relaxed">Denzinger–Hünermann (DH), Catecismo (CIC) e Ludwig Ott apoiados pela Magisterium REST API com aprovação estritamente humana.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- [06] CONTACT -->
+        <section id="contato" class="scroll-mt-20 py-16 sm:py-20 bg-ivory">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5 space-y-2">
+                    <span class="idx text-cobalt">[06] Colaboração</span>
+                    <h2 class="swiss-h2 text-graphite">Contato &amp; Código</h2>
+                    <p class="text-sm text-slateink leading-relaxed">Envie sugestões doutrinárias, referências do Magistério ou contribuições em Prolog.</p>
+                </div>
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 border border-hairline bg-whitepaper divide-y sm:divide-y-0 sm:divide-x divide-hairline">
+                    <div class="p-6 space-y-3">
+                        <div class="idx text-[10px] text-slateink">E-mail</div>
+                        <a href="mailto:joao30henrique@gmail.com" class="inline-flex items-center min-h-[44px] px-5 bg-cobalt text-whitepaper text-sm font-semibold hover:bg-cobalt-dark transition-colors">Enviar e-mail →</a>
+                        <p class="font-mono text-xs text-slateink break-all">joao30henrique@gmail.com</p>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="idx text-[10px] text-slateink">Repositório</div>
+                        <a href="https://github.com/jhvlima/dogmaslogica" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] px-5 border border-graphite text-graphite text-sm font-semibold hover:bg-graphite hover:text-whitepaper transition-colors">GitHub ↗</a>
+                        <p class="font-mono text-xs text-slateink break-all">github.com/jhvlima/dogmaslogica</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-stone border-t border-graphite py-10">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col lg:flex-row justify-between gap-6 items-start lg:items-end">
+            <div class="max-w-[58ch] space-y-1.5">
+                <p class="swiss-prose italic text-graphite">«A fé e a razão (<em>fides et ratio</em>) constituem como que as duas asas pelas quais o espírito humano se eleva para a contemplação da verdade.»</p>
+                <p class="idx text-[10px] text-slateink">São João Paulo II · Fides et Ratio, Introdução</p>
+            </div>
+            <div class="flex flex-wrap gap-5 text-sm font-medium text-cobalt">
+                <a href="../index.html" class="min-h-[44px] inline-flex items-center hover:underline">Versão lateral</a>
+                <a href="../prova.html" class="min-h-[44px] inline-flex items-center hover:underline">Provas &amp; Grafo</a>
+                <a href="../terminalWeb.html" class="min-h-[44px] inline-flex items-center hover:underline">Terminal Web</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Dossier -->
+    <dialog id="dogma-dossier-modal" aria-labelledby="modal-dogma-title">
+        <div class="flex flex-col max-h-[90vh]">
+            <div class="px-6 py-4 bg-stone border-b border-graphite flex items-start justify-between gap-4">
+                <div class="space-y-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span id="modal-dogma-cat" class="idx text-cobalt">Categoria</span>
+                        <span id="modal-dogma-ref" class="font-mono text-xs text-slateink">CIC</span>
+                    </div>
+                    <h2 id="modal-dogma-title" class="font-display text-2xl sm:text-3xl font-semibold text-graphite leading-tight">Título</h2>
+                </div>
+                <button id="modal-close-btn" type="button" class="w-[44px] h-[44px] shrink-0 border border-graphite bg-whitepaper text-graphite text-lg" aria-label="Fechar dossiê">✕</button>
+            </div>
+            <div class="overflow-y-auto px-6 py-6 space-y-5 swiss-prose text-slateink">
+                <div class="space-y-1"><div class="idx text-[10px] text-slateink">Definição</div><p id="modal-dogma-def" class="text-graphite max-w-[64ch]"></p></div>
+                <div class="border-t border-b border-hairline py-4 space-y-1.5"><div class="idx text-[10px] text-cobalt">Fonte / Citação</div><blockquote id="modal-dogma-quote" class="italic text-graphite"></blockquote></div>
+                <div id="modal-editorial" class="text-sm font-ui text-slateink"></div>
+            </div>
+            <div class="px-6 py-4 border-t border-graphite bg-stone flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
+                <span class="text-xs text-slateink">Consulte a modelagem formal no explorador de provas.</span>
+                <div class="flex gap-2">
+                    <button id="modal-close-secondary" type="button" class="flex-1 sm:flex-initial min-h-[44px] px-4 border border-graphite bg-whitepaper text-graphite text-xs font-semibold">Fechar</button>
+                    <a id="modal-proof-link" href="../prova.html" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center min-h-[44px] px-5 bg-cobalt text-whitepaper text-xs font-semibold">Prova Lógica →</a>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="../assets/conteudo.js"></script>
+    <script>
+        const esc = (v) => window.ConteudoDogmas ? window.ConteudoDogmas.escape(v) : String(v ?? '');
+        const progressBar = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const doc = document.documentElement;
+            const total = doc.scrollHeight - doc.clientHeight;
+            progressBar.style.width = `${total > 0 ? Math.min(100, (doc.scrollTop / total) * 100) : 0}%`;
+        }, { passive: true });
+
+        const mobileToggle = document.getElementById('mobile-nav-toggle');
+        const mobilePanel = document.getElementById('mobile-nav-panel');
+        mobileToggle?.addEventListener('click', () => {
+            const hidden = mobilePanel.classList.toggle('hidden');
+            mobileToggle.setAttribute('aria-expanded', String(!hidden));
+        });
+        mobilePanel?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+            mobilePanel.classList.add('hidden');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+        }));
+
+        const navLinks = document.querySelectorAll('.nav-item');
+        const spy = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                navLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${entry.target.id}`));
+            });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+        document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
+
+        const labCases = {
+            trinity: {
+                file: 'trindade.pl',
+                code: `substancia(divina).\npessoa(pai). pessoa(filho). pessoa(espirito_santo).\npossui_substancia(pai, divina).\npossui_substancia(filho, divina).\npossui_substancia(espirito_santo, divina).\n\ne_deus(X) :- pessoa(X), possui_substancia(X, divina).\nconsubstancial(X, Y) :- pessoa(X), pessoa(Y), possui_substancia(X, S), possui_substancia(Y, S).\ndistinto(X, Y) :- X \\= Y.`,
+                queries: [
+                    { text: 'O Filho é Deus?', query: '?- e_deus(filho).', result: 'true.', explanation: 'Satisfaz pessoa(filho) e possui_substancia(filho, divina).' },
+                    { text: 'Pai e Filho são distintos?', query: '?- distinto(pai, filho).', result: 'true.', explanation: 'Átomos distintos no domínio (\\=).' },
+                    { text: 'Pai e Filho são consubstanciais?', query: '?- consubstancial(pai, filho).', result: 'true.', explanation: 'Compartilham a mesma substância divina.' },
+                    { text: 'Quantas substâncias divinas?', query: '?- findall(S, substancia(S), L), length(L, N).', result: 'L = [divina], N = 1.', explanation: 'Unidade divina preservada (N = 1).' }
+                ]
+            },
+            hypostatic: {
+                file: 'calcedonia.pl',
+                code: `pessoa(jesus).\nnatureza(divina). natureza(humana).\npossui_natureza(jesus, divina).\npossui_natureza(jesus, humana).\npropriedade(divina, eterno).\npropriedade(humana, mortal).\n\npode_fazer(jesus, Acao) :- possui_natureza(jesus, Nat), acao_possivel(Nat, Acao).\nacao_possivel(divina, perdoar_pecados).\nacao_possivel(humana, sofrer_na_cruz).`,
+                queries: [
+                    { text: 'Jesus pode perdoar pecados?', query: '?- pode_fazer(jesus, perdoar_pecados).', result: 'true.', explanation: 'Operação da natureza divina.' },
+                    { text: 'Jesus pode sofrer na cruz?', query: '?- pode_fazer(jesus, sofrer_na_cruz).', result: 'true.', explanation: 'Operação da natureza humana.' },
+                    { text: 'A natureza humana é eterna?', query: '?- propriedade(humana, eterno).', result: 'false.', explanation: 'Evita confusão de naturezas (Calcedônia, 451).' }
+                ]
+            },
+            baptism: {
+                file: 'batismo.pl',
+                code: `humano(joao).\npossui_pecado(P, original) :- humano(P), \\+ batizado(P).\nremove_pecado(joao) :- assertz(batizado(joao)).`,
+                queries: [
+                    { text: 'Pecado original antes?', query: '?- possui_pecado(joao, original).', result: 'true.', explanation: 'batizado(joao) ainda ausente.' },
+                    { text: 'Administrar o batismo.', query: '?- remove_pecado(joao).', result: 'true.', explanation: 'Registra batizado(joao) na base.' },
+                    { text: 'Pecado original depois?', query: '?- possui_pecado(joao, original).', result: 'false.', explanation: 'Modela o efeito sacramental.' }
+                ]
+            }
+        };
+
+        function renderLabCase(key) {
+            const c = labCases[key];
+            document.getElementById('lab-filename').textContent = c.file;
+            document.getElementById('prolog-code-display').textContent = c.code;
+            const qBox = document.getElementById('queries-container');
+            const resBox = document.getElementById('result-display');
+            qBox.replaceChildren();
+            c.queries.forEach((q) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'w-full min-h-[48px] text-left p-3 border border-bench-rule hover:border-bench-code transition-colors';
+                btn.innerHTML = `<span class="block text-xs font-semibold text-bench-ink">${esc(q.text)}</span><span class="block font-mono text-[11px] text-bench-code mt-0.5 break-all">${esc(q.query)}</span>`;
+                btn.addEventListener('click', () => {
+                    resBox.className = 'not-italic space-y-1.5';
+                    resBox.innerHTML = `<div class="font-mono text-xs text-bench-muted">${esc(q.query)}</div><div class="font-mono text-sm font-semibold text-bench-code">${esc(q.result)}</div><p class="text-xs text-bench-ink leading-relaxed">${esc(q.explanation)}</p>`;
+                });
+                qBox.appendChild(btn);
+            });
+            resBox.className = 'text-xs text-bench-muted italic';
+            resBox.textContent = 'Clique em uma consulta acima.';
+        }
+        const labBtns = document.querySelectorAll('.lab-case-btn');
+        labBtns.forEach((b) => b.addEventListener('click', () => {
+            labBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+            renderLabCase(b.dataset.case);
+        }));
+        renderLabCase('trinity');
+
+        const readingItems = [
+            { categoria: 'Encíclicas', titulo: 'Fides et Ratio', autor: 'São João Paulo II (1998)', papel: 'Alicerce epistemológico: auditus/intellectus fidei (§§ 65–66) e não-contradição (§ 34).', url: 'https://www.vatican.va/content/john-paul-ii/pt/encyclicals/documents/hf_jp-ii_enc_14091998_fides-et-ratio.html' },
+            { categoria: 'Encíclicas', titulo: 'Magnifica Humanitas', autor: 'Papa Leão XIV (2026)', papel: 'Dignidade humana, verdade como bem comum e discernimento ético na era da IA.', url: 'https://www.vatican.va/content/leo-xiv/pt/encyclicals/documents/20260515-magnifica-humanitas.html' },
+            { categoria: 'Clássicos', titulo: 'Proslogion', autor: 'Santo Anselmo de Cantuária', papel: 'Tradição de fides quaerens intellectum presente em books/.', url: '' },
+            { categoria: 'Clássicos', titulo: 'Suma Teológica I, Q1–Q3', autor: 'São Tomás de Aquino', papel: 'Cinco Vias e demonstração pelos efeitos para os pressupostos naturais.', url: '' },
+            { categoria: 'Compêndios', titulo: 'Fundamentals of Catholic Dogma', autor: 'Ludwig Ott (1952)', papel: 'Sistematização clássica das definições dogmáticas em 8 categorias.', url: '' },
+            { categoria: 'Compêndios', titulo: 'Denzinger–Hünermann (DH)', autor: 'Enchiridion Symbolorum', papel: 'Coletânea documental bilíngue de credos, cânones e definições pontifícias.', url: '' }
+        ];
+        function renderReading(filter) {
+            const box = document.getElementById('reading-shelf');
+            box.replaceChildren();
+            (filter === 'Todas' ? readingItems : readingItems.filter((i) => i.categoria === filter)).forEach((item) => {
+                const el = document.createElement('article');
+                el.className = 'p-6 border-r border-b border-hairline bg-whitepaper flex flex-col justify-between gap-4';
+                el.innerHTML = `<div class="space-y-2"><span class="idx text-[10px] text-ochre">${esc(item.categoria)}</span><h4 class="font-display text-xl font-semibold text-graphite">${esc(item.titulo)}</h4><p class="text-xs font-medium text-cobalt">${esc(item.autor)}</p><p class="text-xs text-slateink leading-relaxed">${esc(item.papel)}</p></div>${item.url ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] text-xs font-semibold text-cobalt hover:underline">Ler no Vaticano ↗</a>` : `<span class="idx text-[10px] text-slateink">books/</span>`}`;
+                box.appendChild(el);
+            });
+        }
+        const rfBtns = document.querySelectorAll('#reading-filters button');
+        rfBtns.forEach((b) => b.addEventListener('click', () => {
+            rfBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+            renderReading(b.dataset.filter);
+        }));
+        renderReading('Todas');
+
+        const verdictMap = {
+            definicao_magisterial_resistente: 'definicao_magisterial_resistente',
+            definicao_magisterial_presente: 'definicao_magisterial_presente',
+            incompleto: 'incompleto',
+            nao_modelado: 'nao_modelado',
+            conflito_nos_dados: 'conflito_nos_dados'
+        };
+        async function loadRoom(id) {
+            const box = document.getElementById('reading-room-body');
+            try {
+                const r = await fetch(`../data/proofs/${id}.json`);
+                if (!r.ok) throw new Error('Prova indisponível.');
+                const p = await r.json();
+                const def = p.definicao_dogmatica || {};
+                const refs = p.referencias_magisteriais || [];
+                const press = p.pressupostos_assentimento || [];
+                const revs = p.revelacoes_base || [];
+                const objs = p.objecoes || [];
+                const safeUrl = (u) => /^https?:\/\//i.test(u || '') ? u : '';
+                box.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-4">
+                                <div><h4 class="font-display text-2xl sm:text-3xl font-semibold text-graphite">${esc(p.nome)}</h4><span class="font-mono text-xs text-slateink">id: ${esc(p.dogma)}</span></div>
+                                <span class="font-mono text-[11px] px-2.5 py-1 border border-cobalt text-cobalt">${esc(verdictMap[p.veredito] || p.veredito)}</span>
+                            </div>
+                            ${def.texto ? `<div class="space-y-1.5"><div class="idx text-[10px] text-ochre">Definição (${esc(def.grau)})</div><p class="swiss-prose text-graphite max-w-[62ch]">${esc(def.texto)}</p></div>` : ''}
+                            ${refs.map((ref) => `<div class="border-t border-hairline pt-4 space-y-1"><div class="idx text-[10px] text-cobalt">Fonte aprovada</div><div class="font-semibold text-sm">${safeUrl(ref.url) ? `<a class="underline text-cobalt" href="${esc(safeUrl(ref.url))}" target="_blank" rel="noopener noreferrer">${esc(ref.titulo)} (${esc(ref.referencia)}) ↗</a>` : esc(ref.titulo)}</div>${(ref.citacoes || []).map((c) => `<blockquote class="swiss-prose italic text-sm text-graphite pl-3 border-l border-cobalt">${esc(c.texto)}</blockquote>`).join('')}</div>`).join('')}
+                            <div class="border-t border-hairline pt-4 space-y-2">
+                                <div class="idx text-[10px] text-slateink">Objeções (${objs.filter((o) => o.resolvida).length}/${objs.length} resolvidas)</div>
+                                ${objs.length ? objs.map((o) => `<details class="spec-disc border-b border-hairline py-1"><summary class="min-h-[44px] flex items-center justify-between gap-3 text-sm font-medium text-graphite"><span>${esc(o.tipo_heresia || o.argumento)}</span><span class="mark font-mono text-xs text-cobalt"></span></summary><p class="text-xs text-slateink pb-3 leading-relaxed">${esc(o.resolucao?.texto || 'Sem resolução.')}</p></details>`).join('') : '<p class="text-xs text-slateink italic">Nenhuma objeção cadastrada.</p>'}
+                            </div>
+                            <a href="../prova.html#${esc(p.dogma)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] px-5 bg-cobalt text-whitepaper text-xs font-semibold">Abrir árvore em prova.html →</a>
+                        </div>
+                        <div class="lg:col-span-5 space-y-6 text-xs">
+                            <div>
+                                <div class="idx text-[10px] text-cobalt mb-2">Pressupostos (${press.length})</div>
+                                <table class="w-full border-t border-hairline divide-y divide-hairline">${press.map((pr) => `<tr><td class="py-2 pr-3 font-mono text-ochre align-top">${esc(pr.nivel)}</td><td class="py-2 text-graphite">${esc(pr.proposicao)}</td></tr>`).join('')}</table>
+                            </div>
+                            <div>
+                                <div class="idx text-[10px] text-cobalt mb-2">Revelações Base (${revs.length})</div>
+                                <table class="w-full border-t border-hairline divide-y divide-hairline">${revs.map((rv) => `<tr><td class="py-2 pr-3 font-mono text-ochre align-top">${esc(rv.tipo)}</td><td class="py-2 text-graphite">${esc(rv.proposicao)}</td></tr>`).join('')}</table>
+                            </div>
+                        </div>
+                    </div>`;
+            } catch (e) {
+                box.innerHTML = `<p class="text-sm text-ochre">Erro ao carregar ficha: ${esc(e.message)}</p>`;
+            }
+        }
+        const roomBtns = document.querySelectorAll('.room-btn');
+        roomBtns.forEach((b) => b.addEventListener('click', () => {
+            roomBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+            loadRoom(b.dataset.proof);
+        }));
+        loadRoom('trindade');
+
+        let categoriasMap = {}, selectedCat = 'Todas', showAll = false;
+        const searchEl = document.getElementById('dogma-search');
+        const flat = () => Object.entries(categoriasMap).flatMap(([category, items]) => items.map((i) => ({ ...i, category })));
+        function renderCats() {
+            const bar = document.getElementById('dogma-categories');
+            bar.replaceChildren();
+            ['Todas', ...Object.keys(categoriasMap)].forEach((cat) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'seg-tab';
+                btn.setAttribute('aria-pressed', String(cat === selectedCat));
+                btn.textContent = `${cat} (${cat === 'Todas' ? flat().length : categoriasMap[cat].length})`;
+                btn.addEventListener('click', () => { selectedCat = cat; showAll = false; renderCats(); renderDogmas(); });
+                bar.appendChild(btn);
+            });
+        }
+        function renderDogmas() {
+            const term = searchEl.value.trim().toLocaleLowerCase();
+            const list = flat().filter((d) => (selectedCat === 'Todas' || d.category === selectedCat) && (!term || `${d.title} ${d.ref} ${d.def} ${d.category}`.toLocaleLowerCase().includes(term)));
+            const limited = selectedCat === 'Todas' && !term && !showAll && list.length > 9;
+            const visible = limited ? list.slice(0, 9) : list;
+            document.getElementById('dogma-count').textContent = `${visible.length} / ${list.length} registros`;
+            const grid = document.getElementById('dogma-grid');
+            grid.replaceChildren();
+            visible.forEach((item, i) => {
+                const card = document.createElement('article');
+                card.className = 'p-6 border-r border-b border-hairline flex flex-col justify-between gap-4 hover:bg-ivory transition-colors';
+                card.innerHTML = `<div class="space-y-2"><div class="flex justify-between gap-2 idx text-[10px]"><span class="text-cobalt">[${String(i + 1).padStart(2, '0')}] ${esc(item.category)}</span><span class="text-slateink">${esc(item.ref)}</span></div><h3 class="font-display text-xl font-semibold text-graphite leading-snug">${esc(item.title)}</h3><p class="text-xs text-slateink line-clamp-2 leading-relaxed">${esc(item.def)}</p></div><div class="flex items-center justify-between pt-3 border-t border-hairline"><button type="button" class="open-btn min-h-[44px] px-3 text-xs font-semibold text-cobalt hover:underline">Ler dossiê</button><a href="../prova.html#${esc(item.id)}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center px-2 text-xs font-semibold text-graphite hover:text-cobalt">Prova →</a></div>`;
+                card.querySelector('.open-btn').addEventListener('click', () => openModal(item));
+                grid.appendChild(card);
+            });
+            const wrap = document.getElementById('dogma-toggle-wrap');
+            const btn = document.getElementById('dogma-show-all');
+            if (selectedCat === 'Todas' && !term && list.length > 9) {
+                wrap.classList.remove('hidden');
+                btn.textContent = showAll ? 'Mostrar apenas 9' : `Mostrar todos os ${list.length} dogmas`;
+            } else wrap.classList.add('hidden');
+        }
+        searchEl.addEventListener('input', renderDogmas);
+        document.getElementById('dogma-show-all').addEventListener('click', () => { showAll = !showAll; renderDogmas(); });
+
+        const dialog = document.getElementById('dogma-dossier-modal');
+        function openModal(item) {
+            document.getElementById('modal-dogma-cat').textContent = item.category;
+            document.getElementById('modal-dogma-ref').textContent = item.ref || '—';
+            document.getElementById('modal-dogma-title').textContent = item.title;
+            document.getElementById('modal-dogma-def').textContent = item.def || '';
+            document.getElementById('modal-dogma-quote').textContent = item.quote || '';
+            document.getElementById('modal-editorial').innerHTML = window.ConteudoDogmas.render(item);
+            document.getElementById('modal-proof-link').href = `prova.html#${item.id}`;
+            dialog.showModal();
+        }
+        document.getElementById('modal-close-btn').addEventListener('click', () => dialog.close());
+        document.getElementById('modal-close-secondary').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+        (async () => {
+            try {
+                categoriasMap = (await window.ConteudoDogmas.load()).categorias || {};
+                renderCats();
+                renderDogmas();
+            } catch (e) {
+                document.getElementById('dogma-grid').innerHTML = `<div class="p-6 text-sm text-ochre col-span-full">${esc(e.message)}</div>`;
+            }
+        })();
+    </script>
+</body>
+
+</html>

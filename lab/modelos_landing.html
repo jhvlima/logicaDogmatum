@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Modelos de Landing Page · Dogmas da Lógica</title>
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bar-bg: #171b19;
+            --bar-surface: #222825;
+            --bar-rule: #333c37;
+            --bar-ink: #f3efe6;
+            --bar-muted: #b0b8b3;
+            --accent: #cfa85c;
+            --stage-bg: #272c2a;
+        }
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            height: 100%;
+            background: var(--stage-bg);
+            color: var(--bar-ink);
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            overflow: hidden;
+        }
+        .chrome {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        header {
+            background: var(--bar-bg);
+            border-bottom: 1px solid var(--bar-rule);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .brand span {
+            color: var(--accent);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        .models, .viewports {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        button, a.open-full {
+            min-height: 36px;
+            padding: 0 12px;
+            border: 1px solid var(--bar-rule);
+            background: var(--bar-surface);
+            color: var(--bar-ink);
+            font: 500 12px 'Plus Jakarta Sans', system-ui, sans-serif;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+        }
+        button:hover, a.open-full:hover {
+            border-color: var(--accent);
+        }
+        button[aria-pressed="true"] {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #141715;
+            font-weight: 700;
+        }
+        a.open-full {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        a.open-full:hover {
+            background: var(--accent);
+            color: #141715;
+        }
+        .spec-strip {
+            background: var(--bar-surface);
+            border-bottom: 1px solid var(--bar-rule);
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: var(--bar-muted);
+        }
+        .spec-main {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .spec-main strong { color: var(--bar-ink); }
+        .swatches {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .swatch {
+            width: 14px;
+            height: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            display: inline-block;
+        }
+        .mono { font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
+        .stage {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            padding: 0;
+            overflow: auto;
+            background: var(--stage-bg);
+        }
+        .stage.framed {
+            padding: 16px;
+        }
+        iframe {
+            border: none;
+            width: 100%;
+            height: 100%;
+            background: #f6f2e9;
+            transition: width 0.25s ease;
+        }
+        .stage.framed iframe {
+            border: 1px solid var(--bar-rule);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+        }
+        @media (max-width: 720px) {
+            .viewports { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="chrome">
+        <header>
+            <div class="brand">
+                Dogmas da Lógica <span>IMPECCABLE GALLERY</span>
+            </div>
+
+            <div class="models" id="model-buttons" role="group" aria-label="Escolher modelo de landing page"></div>
+
+            <div class="viewports" role="group" aria-label="Largura da prévia">
+                <button type="button" data-width="100%" aria-pressed="true">Desktop</button>
+                <button type="button" data-width="820px" aria-pressed="false">Tablet</button>
+                <button type="button" data-width="390px" aria-pressed="false">Mobile</button>
+                <a id="open-full-link" class="open-full" href="../index.html" target="_blank" rel="noopener noreferrer">Abrir em tela cheia ↗</a>
+            </div>
+        </header>
+
+        <div class="spec-strip">
+            <div class="spec-main">
+                <strong id="spec-title">01 Códice Editorial</strong>
+                <span class="swatches" id="spec-swatches"></span>
+                <span class="mono" id="spec-fonts"></span>
+                <span id="spec-desc"></span>
+            </div>
+            <span class="mono">Atalhos: teclas 1–5</span>
+        </div>
+
+        <main class="stage" id="stage">
+            <iframe id="preview-frame" src="landing.html" title="Prévia do modelo de landing page"></iframe>
+        </main>
+    </div>
+
+    <script>
+        const MODELS = [
+            {
+                key: '1',
+                file: 'landing.html',
+                label: '01 Códice Editorial',
+                colors: ['#f6f2e9', '#1e3a2f', '#8f3a2b', '#131e19'],
+                fonts: 'Cormorant Garamond + Newsreader',
+                desc: 'Papel arquivístico, faixa escura Prolog e Sala de Leitura estilo Tufte.'
+            },
+            {
+                key: '2',
+                file: 'landing_v2.html',
+                label: '02 Monografia Suíça',
+                colors: ['#f7f6f2', '#1b3a6b', '#8a5a00', '#151b24'],
+                fonts: 'Fraunces + Source Serif 4 + IBM Plex',
+                desc: 'Grade estrutural rígida [01–06], azul ultramarino e catálogo em 3 colunas.'
+            },
+            {
+                key: '3',
+                file: 'landing_v3.html',
+                label: '03 Scriptorium Noturno',
+                colors: ['#121513', '#1e2420', '#cfa85c', '#8ec4a8'],
+                fonts: 'Playfair Display + Lora',
+                desc: 'Dark editorial sereno em obsidiana quente com filetes em ouro-velho.'
+            },
+            {
+                key: '4',
+                file: 'landing_v4.html',
+                label: '04 Caderno de Estudos',
+                colors: ['#faf6ee', '#6e2226', '#2e473b', '#211d1a'],
+                fonts: 'Libre Baskerville + Source Serif 4',
+                desc: 'Revista literária centrada na leitura guiada e índice enciclopédico.'
+            },
+            {
+                key: '5',
+                file: 'index.html',
+                label: 'Atual (index.html)',
+                colors: ['#f4f1ea', '#2d4a3e', '#b8860b', '#1a2421'],
+                fonts: 'Cinzel + Inter',
+                desc: 'Versão original com menu lateral fixo para comparação.'
+            }
+        ];
+
+        const btnWrap = document.getElementById('model-buttons');
+        const frame = document.getElementById('preview-frame');
+        const stage = document.getElementById('stage');
+        const fullLink = document.getElementById('open-full-link');
+
+        let activeFile = 'landing.html';
+
+        function selectModel(file) {
+            const m = MODELS.find((x) => x.file === file) || MODELS[0];
+            activeFile = m.file;
+            frame.src = m.file;
+            fullLink.href = m.file;
+            document.getElementById('spec-title').textContent = m.label;
+            document.getElementById('spec-fonts').textContent = m.fonts;
+            document.getElementById('spec-desc').textContent = m.desc;
+            const sw = document.getElementById('spec-swatches');
+            sw.replaceChildren();
+            m.colors.forEach((hex) => {
+                const s = document.createElement('span');
+                s.className = 'swatch';
+                s.style.background = hex;
+                s.title = hex;
+                sw.appendChild(s);
+            });
+            btnWrap.querySelectorAll('button').forEach((b) => {
+                b.setAttribute('aria-pressed', String(b.dataset.file === m.file));
+            });
+            const url = new URL(location.href);
+            url.searchParams.set('modelo', m.file);
+            history.replaceState(null, '', url);
+        }
+
+        MODELS.forEach((m) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.file = m.file;
+            btn.textContent = m.label;
+            btn.addEventListener('click', () => selectModel(m.file));
+            btnWrap.appendChild(btn);
+        });
+
+        const vpBtns = document.querySelectorAll('.viewports button');
+        vpBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const w = btn.dataset.width;
+                vpBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+                frame.style.width = w;
+                stage.classList.toggle('framed', w !== '100%');
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+            const m = MODELS.find((x) => x.key === e.key);
+            if (m) selectModel(m.file);
+        });
+
+        const params = new URLSearchParams(location.search);
+        selectModel(params.get('modelo') || location.hash.slice(1) || 'landing.html');
+    </script>
+</body>
+
+</html>

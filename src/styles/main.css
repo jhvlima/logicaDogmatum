@@ -1,0 +1,846 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --paper: #f6f2e9;
+    --paper-alt: #ece5d5;
+    --sheet: #fbf9f4;
+    --ink: #17201c;
+    --ink-muted: #45524c;
+    --abbey: #1e3a2f;
+    --abbey-dark: #132820;
+    --rubric: #8f3a2b;
+    --gold: #b88b35;
+    --gold-bright: #e8c982;
+    --gold-wash: #f5edd9;
+    --rubric-wash: #f3e4de;
+    --abbey-wash: #e4ede8;
+    --marian: #23435c;
+    --marian-wash: #e5ecf2;
+    --rule: #cfc5b0;
+    --studio: #131e19;
+    --studio-rule: #2a3d34;
+    --studio-ink: #f0ece1;
+    --studio-muted: #b8c4bc;
+    --studio-code: #9fe6c3;
+}
+
+/* Base typography & page-scoped sizing */
+html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--paper);
+    color: var(--ink);
+}
+
+html.page-landing {
+    font-size: clamp(16px, 0.28vw + 13.5px, 19px);
+}
+
+html.page-landing body {
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(rgba(246, 242, 233, 0.72), rgba(246, 242, 233, 0.74)),
+        url('../sacred_pattern_bg.png');
+    background-repeat: repeat;
+    background-size: 400px 400px;
+    background-attachment: fixed;
+    color: var(--ink);
+}
+
+html.page-prova,
+html.page-prova body {
+    height: 100%;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+html.page-terminal,
+html.page-terminal body {
+    min-height: 100%;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4, h5,
+.section-title,
+.banner-title,
+.epigraph-quote {
+    text-wrap: balance;
+}
+
+p, dd, li, blockquote, figcaption,
+.editorial-prose {
+    text-wrap: pretty;
+}
+
+/* Focus visible for keyboard navigation */
+:where(a, button, input, summary):focus-visible {
+    outline: 2px solid var(--rubric);
+    outline-offset: 2px;
+}
+
+/* Shared editorial surfaces & typography helpers */
+.sacred-canvas {
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(rgba(246, 242, 233, 0.72), rgba(246, 242, 233, 0.74)),
+        url('../sacred_pattern_bg.png');
+    background-repeat: repeat;
+    background-size: 400px 400px;
+    background-attachment: fixed;
+}
+
+.sacred-band {
+    background-color: var(--paper-alt);
+    background-image:
+        linear-gradient(rgba(236, 229, 213, 0.78), rgba(236, 229, 213, 0.80)),
+        url('../sacred_pattern_bg.png');
+    background-repeat: repeat;
+    background-size: 400px 400px;
+    background-attachment: fixed;
+}
+
+.folio-label {
+    font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+}
+
+html.page-landing .folio-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+}
+
+.editorial-prose {
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    font-size: 1.08rem;
+    line-height: 1.7;
+}
+
+html.page-landing .editorial-prose {
+    font-size: 1.15rem;
+    line-height: 1.72;
+}
+
+html.page-terminal .editorial-prose {
+    line-height: 1.65;
+}
+
+/* Semantic liturgical highlight classes */
+.key-highlight {
+    background-color: var(--gold-wash);
+    color: var(--ink);
+    padding: 0.04em 0.34em;
+    border-bottom: 1.5px solid var(--gold);
+    font-weight: 500;
+}
+
+.key-rubric {
+    color: var(--rubric);
+    font-weight: 600;
+}
+
+.key-abbey {
+    color: var(--abbey);
+    font-weight: 600;
+}
+
+.badge-abbey,
+.badge-rubric,
+.badge-gold,
+.badge-marian {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.6rem;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+html.page-landing .badge-abbey,
+html.page-landing .badge-rubric,
+html.page-landing .badge-gold,
+html.page-landing .badge-marian {
+    padding: 0.22rem 0.62rem;
+    font-size: 0.72rem;
+    white-space: normal;
+}
+
+.badge-abbey {
+    background-color: var(--abbey);
+    color: #fbf9f4;
+}
+
+.badge-rubric {
+    background-color: var(--rubric);
+    color: #fbf9f4;
+}
+
+.badge-gold {
+    background-color: var(--gold-wash);
+    color: #5b410f;
+    border: 1px solid #d5ba7e;
+}
+
+.badge-marian {
+    background-color: var(--marian-wash);
+    color: var(--marian);
+    border: 1px solid #b8cad8;
+}
+
+.callout-rubric {
+    background-color: var(--rubric-wash);
+    border: 1px solid #dec1b6;
+    border-top: 2px solid var(--rubric);
+}
+
+.callout-abbey {
+    background-color: var(--abbey-wash);
+    border: 1px solid #b9d0c4;
+    border-top: 2px solid var(--abbey);
+}
+
+html.page-terminal .callout-abbey {
+    border: none;
+    border-top: 2px solid var(--abbey);
+    padding: 1.125rem 1.5rem;
+}
+
+.callout-gold {
+    background-color: var(--gold-wash);
+    border: 1px solid #dcc48e;
+    border-top: 2px solid var(--gold);
+}
+
+.focal-abbey {
+    background-color: var(--abbey);
+    color: #f6f2e9;
+    border: 1px solid var(--abbey-dark);
+}
+
+/* =====================================================================
+   Landing Page (index.html)
+   ===================================================================== */
+.hero-title {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.75rem, 5.8vw, 4.9rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+}
+
+.top-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-muted);
+    font-weight: 500;
+    transition: color 0.18s ease;
+}
+
+.top-nav-link:hover,
+.top-nav-link.active {
+    color: var(--ink);
+}
+
+.top-nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 2px;
+    background-color: var(--rubric);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+}
+
+.top-nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.tab-underline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.25rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.tab-underline:hover {
+    color: var(--ink);
+}
+
+.tab-underline[aria-pressed="true"] {
+    color: var(--ink);
+    border-bottom-color: var(--rubric);
+    font-weight: 600;
+}
+
+.tab-underline-dark {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.25rem;
+    color: var(--studio-muted);
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.tab-underline-dark:hover {
+    color: var(--studio-ink);
+}
+
+.tab-underline-dark[aria-pressed="true"] {
+    color: var(--studio-ink);
+    border-bottom-color: var(--studio-code);
+    font-weight: 600;
+}
+
+.prolog-buffer {
+    font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+    color: var(--studio-code);
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.72;
+}
+
+dialog#dogma-dossier-modal {
+    border: 1px solid var(--rule);
+    background: var(--sheet);
+    color: var(--ink);
+    padding: 0;
+    max-width: 48rem;
+    width: calc(100% - 2rem);
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(19, 30, 25, 0.24);
+}
+
+dialog#dogma-dossier-modal::backdrop {
+    background: rgba(19, 30, 25, 0.72);
+}
+
+#modal-editorial h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+}
+
+#modal-editorial article {
+    border: none;
+    border-top: 1px solid var(--rule);
+    border-radius: 0;
+    padding: 1rem 0;
+    margin: 0;
+}
+
+#modal-editorial blockquote {
+    border-left: 1px solid var(--rubric);
+    padding-left: 1rem;
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    color: var(--ink);
+}
+
+#modal-editorial a {
+    color: var(--abbey);
+    text-decoration-color: rgba(30, 58, 47, 0.45);
+}
+
+#modal-editorial a:hover {
+    color: var(--rubric);
+}
+
+details.monograph-note > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+details.monograph-note > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.monograph-note > summary .disc-sign::after {
+    content: '+';
+}
+
+details.monograph-note[open] > summary .disc-sign::after {
+    content: '−';
+}
+
+.hero-broadside {
+    width: 100%;
+    max-width: min(96vw, 1880px);
+    margin: 0 auto;
+    padding: 0 48px;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.75rem, 3vw, 3rem);
+}
+
+@media (max-width: 640px) {
+    .hero-broadside {
+        padding: 0 20px;
+    }
+}
+
+.hero-masthead-banner {
+    position: relative;
+    border: 1px solid var(--studio-rule);
+    background-color: var(--studio);
+    overflow: hidden;
+    min-height: 460px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.banner-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    display: block;
+}
+
+.banner-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        100deg,
+        rgba(19, 30, 25, 0.65) 0%,
+        rgba(19, 30, 25, 0.56) 48%,
+        rgba(19, 30, 25, 0.22) 100%
+    );
+}
+
+.banner-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: clamp(2rem, 4.5vw, 3.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+    max-width: 56rem;
+}
+
+.banner-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #e6dfd1;
+}
+
+.banner-title {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.7rem, 5.4vw, 5.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    color: #f6f2e9;
+    max-width: 19ch;
+}
+
+.banner-title em {
+    font-style: italic;
+    font-weight: 500;
+    color: #f0bfb3;
+}
+
+.banner-motto {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.02rem, 1.3vw, 1.18rem);
+    color: #e5dfd2;
+    max-width: 52ch;
+}
+
+.banner-cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.75rem;
+    background-color: var(--sheet);
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: background-color 0.2s ease;
+}
+
+.banner-cta-primary:hover {
+    background-color: var(--paper-alt);
+}
+
+.banner-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.75rem;
+    border: 1px solid rgba(246, 242, 233, 0.78);
+    color: #f6f2e9;
+    background-color: rgba(19, 30, 25, 0.45);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.banner-cta-secondary:hover {
+    background-color: var(--sheet);
+    color: var(--ink);
+}
+
+.hero-epigraph-wrap {
+    padding-top: 2.5rem;
+    padding-bottom: 4.5rem;
+}
+
+.epigraph-panel {
+    padding: 2.75rem 2rem;
+    text-align: center;
+    border: 1px solid var(--abbey-dark);
+    background-color: var(--abbey);
+    color: #f6f2e9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.15rem;
+}
+
+.epigraph-quote {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.85rem;
+    line-height: 1.32;
+    color: #f6f2e9;
+    max-width: 46ch;
+}
+
+.epigraph-lower {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding-top: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+    .epigraph-lower {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+        gap: 4.5rem;
+        align-items: start;
+    }
+}
+
+.epigraph-dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+/* =====================================================================
+   Explorador de Provas (prova.html)
+   ===================================================================== */
+.editorial-content-block h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+}
+
+.editorial-content-block article {
+    border: none;
+    border-top: 1px solid var(--rule);
+    border-radius: 0;
+    padding: 1rem 0;
+    margin: 0;
+}
+
+.editorial-content-block blockquote {
+    border-left: 1px solid var(--rubric);
+    padding-left: 1rem;
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    color: var(--ink);
+}
+
+.editorial-content-block a {
+    color: var(--abbey);
+    text-decoration-color: rgba(30, 58, 47, 0.45);
+}
+
+.editorial-content-block a:hover {
+    color: var(--rubric);
+}
+
+.node circle {
+    fill: var(--abbey);
+    stroke: var(--sheet);
+    stroke-width: 2px;
+    transition: r 0.2s ease, stroke-width 0.2s ease;
+}
+
+.node:hover circle {
+    r: 9;
+    stroke: var(--ink);
+    stroke-width: 2px;
+    cursor: pointer;
+}
+
+.node text {
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--ink);
+    pointer-events: none;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.link {
+    stroke: #bfb49d;
+    stroke-width: 1.75px;
+}
+
+.node-support circle {
+    fill: var(--abbey);
+}
+
+.node-objecao circle {
+    fill: var(--rubric);
+}
+
+.node-resolucao circle {
+    fill: #1d5e45;
+}
+
+.node-raiz circle {
+    fill: var(--abbey-dark);
+    stroke: var(--gold);
+    stroke-width: 2.5px;
+}
+
+.category-header {
+    cursor: pointer;
+    user-select: none;
+}
+
+.category-header:hover {
+    background-color: #e4dccb;
+}
+
+.category-content {
+    display: none;
+}
+
+.category-content.open {
+    display: block;
+    animation: slideDown 0.2s ease-out;
+}
+
+.chevron {
+    transition: transform 0.2s ease;
+}
+
+.open .chevron,
+.category-header.is-open .chevron {
+    transform: rotate(180deg);
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.view-toggle {
+    display: inline-flex;
+    background-color: var(--paper-alt);
+    border: 1px solid var(--rule);
+    padding: 6px;
+    gap: 4px;
+}
+
+.view-toggle button {
+    min-height: 36px;
+    padding: 6px 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    transition: background-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+    .view-toggle button {
+        padding: 6px 1rem;
+        font-size: 0.8125rem;
+    }
+}
+
+.view-toggle button:hover {
+    color: var(--ink);
+    background-color: var(--sheet);
+}
+
+.view-toggle button.active {
+    background-color: var(--abbey);
+    color: var(--sheet);
+}
+
+.cat-dot-abbey { background-color: var(--abbey); }
+.cat-dot-rubric { background-color: var(--rubric); }
+.cat-dot-marian { background-color: var(--marian); }
+.cat-dot-gold { background-color: var(--gold); }
+
+/* =====================================================================
+   Terminal Web Prolog (terminalWeb.html)
+   ===================================================================== */
+.prolog-terminal {
+    background-color: var(--studio);
+    color: var(--studio-ink);
+    font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+    border: 1px solid var(--studio-rule);
+    padding: 0.5rem;
+    word-break: break-word;
+    white-space: pre-wrap;
+}
+
+.prolog-terminal-header {
+    background-color: #0d1511;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--studio-rule);
+}
+
+#terminal-content {
+    padding: 1.25rem 1.5rem;
+}
+
+.suggestion-item {
+    cursor: pointer;
+    padding: 10px 14px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    color: var(--ink);
+    border-bottom: 1px solid var(--rule);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-item:hover {
+    background-color: var(--abbey-wash);
+    color: var(--abbey-dark);
+    font-weight: 600;
+}
+
+/* =====================================================================
+   Scrollbars
+   ===================================================================== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--paper);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #bfb49d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--abbey);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+html.page-prova .custom-scrollbar::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: var(--paper-alt);
+}
+
+html.page-prova .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #bfb49d;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--abbey);
+}
+
+.studio-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.studio-scrollbar::-webkit-scrollbar-track {
+    background: #0d1511;
+}
+
+.studio-scrollbar::-webkit-scrollbar-thumb {
+    background: #2a3d34;
+}
+
+.studio-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #466657;
+}
