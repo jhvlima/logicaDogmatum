@@ -1,0 +1,329 @@
+{
+  "versao": 1,
+  "categorias": {
+    "Sobre Deus": [
+      {
+        "id": "existencia_deus_razao",
+        "title": "A Existência de Deus (pela Razão)",
+        "ref": "CIC § 31 • Concílio Vaticano I",
+        "def": "A existência de Deus pode ser demonstrada pela razão natural através da contemplação do universo criado.",
+        "quote": "A Santa Mãe Igreja professa que Deus, princípio e fim de todas as coisas, pode ser conhecido com certeza pela luz natural da razão humana a partir das coisas criadas. — Vaticano I (DH 3004)."
+      },
+      {
+        "id": "existencia_deus_fe",
+        "title": "A Existência de Deus (pela Fé)",
+        "ref": "CIC § 33 • Heb 11,6",
+        "def": "Além da luz natural da razão, Deus revelou-se a Si mesmo como objeto supremo de fé salvífica.",
+        "quote": "Sem a fé é impossível agradar a Deus; quem dele se aproxima deve crer que Ele existe. — Hebreus 11, 6."
+      },
+      {
+        "id": "unidade_deus",
+        "title": "A Unidade de Deus",
+        "ref": "CIC § 228 • DH 800",
+        "def": "Há um só e único Deus verdadeiro, substância infinita, imutável, eterno e onipotente.",
+        "quote": "Cremos firmemente e professamos que há um só e único Deus verdadeiro, eterno, imenso e incompreensível. — Concílio de Latrão IV (1215)."
+      },
+      {
+        "id": "deus_eterno",
+        "title": "Deus é Eterno",
+        "ref": "CIC § 205 • Salmo 90,2",
+        "def": "Deus existe acima de toda sucessão temporal, sem princípio, meio ou fim.",
+        "quote": "Antes que os montes fossem gerados, de eternidade a eternidade Tu és Deus. — Salmo 90, 2."
+      },
+      {
+        "id": "trindade",
+        "title": "A Santíssima Trindade",
+        "ref": "CIC §§ 253-256 • DH 125",
+        "def": "Um só Deus subsiste em três Pessoas distintas e consubstanciais: Pai, Filho e Espírito Santo.",
+        "quote": "Confessamos um só Deus em três Pessoas coeternas e consubstanciais, sem divisão de substância nem confusão de Pessoas. — Concílio de Niceia I (325)."
+      }
+    ],
+    "Sobre Jesus Cristo": [
+      {
+        "id": "jesus_deus_essencia",
+        "title": "Jesus é Deus por Essência",
+        "ref": "CIC § 464 • Jo 1,1",
+        "def": "Jesus Cristo é o Filho Único de Deus por essência eterna, não por adoção ou mera graça.",
+        "quote": "No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus. — São João 1, 1."
+      },
+      {
+        "id": "duas_naturezas",
+        "title": "Duas Naturezas (União Hipostática)",
+        "ref": "CIC §§ 467-469 • DH 301",
+        "def": "Cristo possui duas naturezas perfeitas (divina e humana) unidas em uma só Pessoa divina, sem confusão ou separação.",
+        "quote": "Um só e mesmo Cristo, Senhor, Filho Único, que se deve reconhecer em duas naturezas, sem confusão, sem mudança, sem divisão e sem separação. — Concílio de Calcedônia (451)."
+      },
+      {
+        "id": "vontade_propria",
+        "title": "Duas Vontades em Cristo",
+        "ref": "CIC § 475 • DH 556",
+        "def": "Cristo possui duas vontades naturais (divina e humana), atuando em perfeita harmonia salvífica.",
+        "quote": "Professamos em Cristo duas vontades naturais e duas operações naturais sem divisão nem mudança. — Concílio de Constantinopla III (681)."
+      },
+      {
+        "id": "filho_natural",
+        "title": "Filho Natural de Deus",
+        "ref": "CIC § 442 • Mt 16,16",
+        "def": "Jesus é o Filho natural do Pai eternamente gerado, distinguindo-se dos filhos por adoção.",
+        "quote": "Tu és o Cristo, o Filho do Deus vivo! — São Mateus 16, 16."
+      },
+      {
+        "id": "sacrificio_cruz",
+        "title": "Sacrifício da Cruz",
+        "ref": "CIC § 613 • DH 1740",
+        "def": "A morte de Cristo na Cruz foi um verdadeiro, livre e perfeito sacrifício expiatório por toda a humanidade.",
+        "quote": "Cristo nosso Deus ofereceu-se a Si mesmo a Deus Pai no altar da Cruz para operar a redenção eterna. — Concílio de Trento (1562)."
+      },
+      {
+        "id": "redencao",
+        "title": "A Redenção da Humanidade",
+        "ref": "CIC § 517 • 1 Tim 2,5",
+        "def": "Cristo resgatou a humanidade da escravidão do pecado e reconciliou o homem com Deus.",
+        "quote": "Há um só Deus e um só Mediador entre Deus e os homens, Jesus Cristo homem. — 1 Timóteo 2, 5."
+      },
+      {
+        "id": "ressurreicao",
+        "title": "Ressurreição ao 3º Dia",
+        "ref": "CIC §§ 638-644 • 1 Cor 15",
+        "def": "Cristo ressuscitou corporalmente dos mortos no terceiro dia com Seu corpo glorioso.",
+        "quote": "Se Cristo não ressuscitou, é vã a nossa pregação e vã a vossa fé. — 1 Coríntios 15, 14."
+      },
+      {
+        "id": "ascensao",
+        "title": "Ascensão aos Céus",
+        "ref": "CIC § 659 • Mc 16,19",
+        "def": "Jesus ascendeu em Corpo e Alma aos Céus e senta-Se à direita de Deus Pai Onipotente.",
+        "quote": "O Senhor Jesus foi elevado ao Céu e sentou-Se à direita de Deus. — São Marcos 16, 19."
+      }
+    ],
+    "Sobre a Criação": [
+      {
+        "id": "criacao_ex_nihilo",
+        "title": "Criação ex nihilo",
+        "ref": "CIC § 296 • DH 800",
+        "def": "Deus criou todo o universo do Nada, sem utilizar matéria preexistente.",
+        "quote": "Deus criou o mundo do nada pelo Seu livre arbítrio e poder infinito. — Concílio de Latrão IV."
+      },
+      {
+        "id": "mundo_inicio_tempo",
+        "title": "Início no Tempo",
+        "ref": "CIC § 290 • Gên 1,1",
+        "def": "O universo criado teve um começo no tempo e não é eterno.",
+        "quote": "No princípio Deus criou o céu e a terra. — Gênesis 1, 1."
+      },
+      {
+        "id": "conservacao_existencia",
+        "title": "Conservação na Existência",
+        "ref": "CIC § 301 • Sab 11,25",
+        "def": "Deus sustenta continuamente a existência de todas as criaturas no universo.",
+        "quote": "Como poderia subsistir qualquer coisa se Tu não a tivesses querido? — Sabedoria 11, 25."
+      }
+    ],
+    "Sobre o Ser Humano": [
+      {
+        "id": "corpo_e_alma",
+        "title": "Composição Corpo e Alma",
+        "ref": "CIC §§ 362-366 • DH 902",
+        "def": "O homem é uma unidade substancial de corpo material e alma espiritual imortal.",
+        "quote": "A alma humana espiritual e imortal é a forma substancial do corpo humano. — Concílio de Vienne (1312)."
+      },
+      {
+        "id": "pecado_original",
+        "title": "Pecado Original por Geração",
+        "ref": "CIC §§ 402-406 • DH 1512",
+        "def": "O pecado de Adão transmite-se a todos os homens por propagação da natureza.",
+        "quote": "Por um só homem entrou o pecado no mundo, e pelo pecado a morte. — Romanos 5, 12."
+      },
+      {
+        "id": "homem_nao_se_redime",
+        "title": "Incapacidade de Auto-Redenção",
+        "ref": "CIC § 1989 • DH 1521",
+        "def": "O homem caído não pode justificar-se perante Deus sem a graça preveniente de Cristo.",
+        "quote": "Sem Mim, nada podeis fazer. — São João 15, 5."
+      }
+    ],
+    "Dogmas Marianos": [
+      {
+        "id": "maternidade_divina",
+        "title": "Maternidade Divina (Theotokos)",
+        "ref": "CIC §§ 495, 509 • DH 251",
+        "def": "Maria é verdadeiramente Mãe de Deus por ter gerado a Pessoa Divina do Filho na carne.",
+        "quote": "Se alguém não confessar que a Santíssima Virgem é verdadeiramente Mãe de Deus (Theotokos)... seja anátema. — Concílio de Éfeso (431)."
+      },
+      {
+        "id": "virgindade_perpetua",
+        "title": "Virgindade Perpétua de Maria",
+        "ref": "CIC §§ 499-501 • DH 501",
+        "def": "Maria permaneceu virgem antes, durante e perpetuamente após o parto de Jesus.",
+        "quote": "Maria concebeu sem sêmen, deu à luz sem corrupção e permaneceu Virgem perpetuamente. — Concílio de Latrão (649)."
+      },
+      {
+        "id": "imaculada_conceicao",
+        "title": "Imaculada Conceição",
+        "ref": "CIC §§ 490-493 • Bula Ineffabilis Deus",
+        "def": "Maria foi preservada imune de toda mancha do pecado original no primeiro instante de sua concepção.",
+        "quote": "A Beatíssima Virgem Maria foi preservada imune de toda a mancha do pecado original por singular graça de Deus. — Papa Pio IX (1854)."
+      },
+      {
+        "id": "assuncao_maria",
+        "title": "Assunção em Corpo e Alma",
+        "ref": "CIC §§ 966, 974 • Bula Munificentissimus Deus",
+        "def": "Ao fim de sua vida terrena, Maria foi elevada em corpo e alma à glória celestial.",
+        "quote": "A Imaculada Mãe de Deus, a sempre Virgem Maria, terminado o curso da vida terrestre, foi elevada em corpo e alma à glória celestial. — Papa Pio XII (1950)."
+      }
+    ],
+    "Sobre o Papa e a Igreja": [
+      {
+        "id": "fundacao_igreja",
+        "title": "Fundação da Igreja por Cristo",
+        "ref": "CIC § 763 • Mt 16,18",
+        "def": "Jesus Cristo fundou a Sua Igreja única para prosseguir a missão de salvação na terra.",
+        "quote": "Tu és Pedro, e sobre esta pedra edificarei a Minha Igreja. — São Mateus 16, 18."
+      },
+      {
+        "id": "primado_pedro",
+        "title": "Primado de Jurisdição de Pedro",
+        "ref": "CIC § 881 • DH 3055",
+        "def": "Cristo conferiu a São Pedro o primado de jurisdição real e supremo sobre toda a Igreja.",
+        "quote": "O Apóstolo Pedro recebeu diretamente de Cristo Senhor o primado de jurisdição sobre toda a Igreja de Deus. — Vaticano I (1870)."
+      },
+      {
+        "id": "jurisdicao_papa",
+        "title": "Jurisdição Plena do Papa",
+        "ref": "CIC § 882 • DH 3064",
+        "def": "O Bispo de Roma possui poder supremo, pleno, ordinário e imediato sobre todos os fiéis.",
+        "quote": "O Romano Pontífice tem o poder supremo e pleno de jurisdição sobre toda a Igreja. — Concílio Vaticano I."
+      },
+      {
+        "id": "infalibilidade_papa",
+        "title": "Infalibilidade Papal ex cathedra",
+        "ref": "CIC § 891 • DH 3074",
+        "def": "O Papa é infalível quando define ex cathedra matérias de fé ou costumes para a Igreja Universal.",
+        "quote": "O Romano Pontífice goza daquela infalibilidade com que o Divino Redentor quis dotar a Sua Igreja. — Concílio Vaticano I."
+      },
+      {
+        "id": "infalibilidade_igreja",
+        "title": "Infalibilidade da Igreja",
+        "ref": "CIC § 889 • DH 3011",
+        "def": "A Igreja é infalível ao propor e conservar inalterado o depósito da Fé revelada.",
+        "quote": "A totalidade dos fiéis não pode enganar-se na fé graças ao sentido sobrenatural da fé de todo o povo. — Vaticano II (Lumen Gentium 12)."
+      }
+    ],
+    "Sobre os Sacramentos": [
+      {
+        "id": "batismo_sacramento",
+        "title": "Sacramento do Batismo",
+        "ref": "CIC § 1213 • DH 1614",
+        "def": "O Batismo é o sacramento da regeneração que perdoa o pecado original e incorpora a alma na Igreja.",
+        "quote": "Quem não renascer da água e do Espírito não pode entrar no Reino de Deus. — São João 3, 5."
+      },
+      {
+        "id": "confirmacao_sacramento",
+        "title": "Sacramento da Confirmação",
+        "ref": "CIC § 1285 • DH 1628",
+        "def": "A Confirmação (Crisma) confere a plenitude do Espírito Santo para o testemunho cristão.",
+        "quote": "A Confirmação imprime caráter e confere a força do Espírito Santo. — Concílio de Trento."
+      },
+      {
+        "id": "poder_perdoar_pecados",
+        "title": "Poder de Perdoar Pecados",
+        "ref": "CIC § 1441 • Jo 20,23",
+        "def": "A Igreja possui o poder divinamente delegado de perdoar os pecados cometidos após o Batismo.",
+        "quote": "Àqueles a quem perdoardes os pecados, lhes são perdoados. — São João 20, 23."
+      },
+      {
+        "id": "confissao_necessaria",
+        "title": "Necessidade da Confissão",
+        "ref": "CIC § 1456 • DH 1679",
+        "def": "A confissão auricular individual dos pecados graves é de direito divino e necessária à salvação.",
+        "quote": "Se alguém disser que a confissão sacramental não foi instituída por direito divino... seja anátema. — Concílio de Trento."
+      },
+      {
+        "id": "eucaristia_sacramento",
+        "title": "Sacramento da Eucaristia",
+        "ref": "CIC § 1322 • DH 1636",
+        "def": "A Eucaristia é a fonte e o ápice de toda a vida cristã, contendo o próprio Cristo Nosso Senhor.",
+        "quote": "Isto é o Meu Corpo, que é dado por vós. — São Lucas 22, 19."
+      },
+      {
+        "id": "presenca_real",
+        "title": "Transubstanciação Eucarística",
+        "ref": "CIC § 1376 • DH 1642",
+        "def": "Pela consagração converte-se toda a substância do pão no Corpo e a do vinho no Sangue de Cristo.",
+        "quote": "Pela consagração opera-se a conversão de toda a substância do pão na substância do Corpo de Cristo. — Concílio de Trento (1551)."
+      },
+      {
+        "id": "uncao_enfermos",
+        "title": "Unção dos Enfermos",
+        "ref": "CIC § 1511 • Tiago 5,14",
+        "def": "Sacramento que confere a graça de alívio e fortalecimento espiritual aos enfermos graves.",
+        "quote": "Está alguém enfermo? Chame os presbíteros da Igreja e orem sobre ele, ungindo-o com óleo. — Tiago 5, 14."
+      },
+      {
+        "id": "ordem_sacramento",
+        "title": "Sacramento da Ordem",
+        "ref": "CIC § 1536 • DH 1764",
+        "def": "Sacramento pelo qual a missão confiada por Cristo aos Apóstolos continua a ser exercida na Igreja.",
+        "quote": "A Ordem Sagrada é um verdadeiro sacramento instituído por Cristo. — Concílio de Trento."
+      },
+      {
+        "id": "matrimonio_sacramento",
+        "title": "Sacramento do Matrimônio",
+        "ref": "CIC § 1601 • Ef 5,31",
+        "def": "A aliança matrimonial entre homem e mulher batizados é elevada por Cristo à dignidade de sacramento.",
+        "quote": "O matrimônio cristão é sinal da união indissolúvel entre Cristo e a Igreja. — Concílio de Trento."
+      }
+    ],
+    "Sobre as Últimas Coisas": [
+      {
+        "id": "morte_pecado",
+        "title": "Morte como Consequência",
+        "ref": "CIC § 1008 • Rom 6,23",
+        "def": "A morte física entrou no mundo como consequência e castigo do pecado de Adão.",
+        "quote": "O salário do pecado é a morte, mas o dom de Deus é a vida eterna. — Romanos 6, 23."
+      },
+      {
+        "id": "ceu_justos",
+        "title": "O Céu e a Visão Beatífica",
+        "ref": "CIC § 1023 • DH 1000",
+        "def": "As almas dos justos sem mancha contemplam a Deus face a face na felicidade perfeita e eterna.",
+        "quote": "As almas dos justos veem a essência divina com uma visão intuitiva e face a face. — Papa Bento XII (1336)."
+      },
+      {
+        "id": "inferno_eterno",
+        "title": "Existência do Inferno",
+        "ref": "CIC § 1035 • Mt 25,41",
+        "def": "Aqueles que morrem voluntariamente em pecado mortal sem arrependimento sofrem a penas eternas.",
+        "quote": "Apartai-vos de Mim, malditos, para o fogo eterno. — São Mateus 25, 41."
+      },
+      {
+        "id": "purgatorio_existencia",
+        "title": "Existência do Purgatório",
+        "ref": "CIC § 1030 • DH 1580",
+        "def": "Estado de purificação final para as almas falecidas na graça de Deus mas imperfeitamente purificadas.",
+        "quote": "Existe o Purgatório e as almas nele detidas são ajudadas pelos sufrágios dos fiéis. — Concílio de Trento."
+      },
+      {
+        "id": "volta_cristo",
+        "title": "A Parusia e Volta de Cristo",
+        "ref": "CIC § 675 • Atos 1,11",
+        "def": "No fim dos tempos, Jesus Cristo voltará visivelmente em glória para estabelecer o Seu Reino supremo.",
+        "quote": "Este Jesus voltará do mesmo modo que O vistes subir ao Céu. — Atos 1, 11."
+      },
+      {
+        "id": "ressurreicao_mortos",
+        "title": "Ressurreição no Último Dia",
+        "ref": "CIC § 998 • 1 Cor 15",
+        "def": "No Juízo Final, todos os seres humanos ressuscitarão com os seus próprios corpos para a eternidade.",
+        "quote": "Todos os homens ressuscitarão com os seus próprios corpos que agora possuem. — Concílio de Latrão IV."
+      },
+      {
+        "id": "juizo_universal",
+        "title": "O Juízo Universal",
+        "ref": "CIC § 1038 • Mt 25,31",
+        "def": "Haverá um Juízo Universal em que os segredos dos corações serão revelados e o destino definitivo pronunciado.",
+        "quote": "Quando o Filho do Homem vier na Sua glória, todas as nações serão reunidas diante d'Ele. — São Mateus 25, 31."
+      }
+    ]
+  }
+}

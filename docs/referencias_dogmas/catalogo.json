@@ -1,0 +1,1791 @@
+{
+  "versao": 1,
+  "data_curadoria": "2026-10-10",
+  "status": "anotacoes_de_estudo_para_revisao_humana",
+  "metodo": "Extração paginada de todo o texto dos dois PDFs, leitura dos sete textos Markdown e seleção temática de passagens para os 44 dogmas. A varredura integral do corpus não equivale a uma leitura crítica linha a linha das 2258 páginas. As notas em português são paráfrases; localizadores em inglês apenas ajudam a encontrar o trecho no OCR.",
+  "fontes": {
+    "ott": {
+      "arquivo": "books/Fundamentals-of-Catholic-Dogma-2.pdf",
+      "titulo": "Ludwig Ott — Fundamentals of Catholic Dogma",
+      "natureza": "Manual teológico, tradução inglesa de Patrick Lynch, com prefácios de 1952 e das primeiras edições inglesas.",
+      "paginas": 551
+    },
+    "denzinger": {
+      "arquivo": "books/Denzinger-Compendio-Fe-e-Moral.pdf",
+      "titulo": "Denzinger–Hünermann — Compêndio de fé e moral",
+      "natureza": "Coletânea documental bilíngue; tradução baseada na 40ª edição alemã de 2005. O PDF contém elementos editoriais de preparação.",
+      "paginas": 1707
+    },
+    "tomas_summa": {
+      "arquivo": "books/Sao_Tomas_de_Aquino_Summa_I_Q1_Q3_Completo.md",
+      "titulo": "Tomás — seleção local de Summa I, questões 1–3",
+      "natureza": "Seleção e resumos; apesar do título, não contém a íntegra das três questões."
+    },
+    "tomas_vias": {
+      "arquivo": "books/Sao_Tomas_de_Aquino_Cinco_Vias_Tratado_Deus.md",
+      "titulo": "Tomás — resumo local das Cinco Vias",
+      "natureza": "Resumo de argumentos com esquemas de Prolog; os esquemas não verificam a demonstração filosófica."
+    },
+    "anselmo": {
+      "arquivo": "books/Santo_Anselmo_Proslogion.md",
+      "titulo": "Anselmo — seleção local do Proslogion",
+      "natureza": "Prefácio e seleção dos capítulos II–III, com esquema didático de Prolog."
+    },
+    "anselmo_completo": {
+      "arquivo": "books/Santo_Anselmo_Proslogion_Completo.md",
+      "titulo": "Anselmo — seleção e resumo local do Proslogion",
+      "natureza": "Prefácio e capítulos I–IV; os capítulos V–XXVI são resumidos, apesar do título Completo."
+    },
+    "decretos": {
+      "arquivo": "books/Decretos_Conciliares_Dogmaticos_Historicos.md",
+      "titulo": "Excertos conciliares locais",
+      "natureza": "Excertos bilíngues com reticências, traduções e referências que precisam ser comparadas com o PDF."
+    },
+    "guia": {
+      "arquivo": "books/Guia_Referencias_Dogmaticas_Ott_Denzinger.md",
+      "titulo": "Guia local de referências a Ott e Denzinger",
+      "natureza": "Mapa preliminar de 26 dogmas. Algumas localizações de Ott não correspondem ao sumário; os números de DS precisam ser conferidos por proposição."
+    },
+    "bibliografia": {
+      "arquivo": "books/Bibliografia_Teologia_Analitica_e_Ontologia.md",
+      "titulo": "Bibliografia acadêmica local",
+      "natureza": "Lista de 12 entradas bibliográficas e comentários de pertinência; as obras citadas não estão anexadas."
+    }
+  },
+  "dogmas": [
+    {
+      "id": "existencia_deus_razao",
+      "grupo": "Deus",
+      "titulo": "Existência de Deus conhecível pela razão",
+      "proposicao": "Deus pode ser conhecido com certeza pela razão natural a partir das coisas criadas.",
+      "limite": "O objeto desta afirmação é a cognoscibilidade racional. Ela não apresenta, sozinha, os passos de uma demonstração particular.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 26,
+          "secao": "Livro I, Parte I, Seção I, §1",
+          "localizador": "by the natural light of reason from created",
+          "nota": "Deus pode ser conhecido com certeza pela razão natural a partir das coisas criadas."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 673,
+          "pagina_final_pdf": 673,
+          "secao": "DS 3004 — Vaticano I, Dei Filius, capítulo II",
+          "numero_ds": "3004",
+          "localizador": "3004",
+          "nota": "Afirma expressamente que Deus pode ser conhecido com certeza pela razão natural a partir das criaturas."
+        },
+        {
+          "fonte": "tomas_summa",
+          "tipo": "explicacao_complementar",
+          "secao": "Summa I, q.2, a.1",
+          "localizador": "não é evidente para nós",
+          "nota": "Distingue evidência em si e evidência para nós, evitando tratar a existência de Deus como princípio imediatamente conhecido por todos.",
+          "cabecalho": "Artigo 1: Se a existência de Deus é evidente por si mesma (*Per Se Nota*)?"
+        },
+        {
+          "fonte": "tomas_summa",
+          "tipo": "explicacao_complementar",
+          "secao": "Summa I, q.2, a.2",
+          "localizador": "demonstrável pelos Seus efeitos",
+          "nota": "Explica a demonstração pelos efeitos e sua diferença em relação à demonstração pela causa.",
+          "cabecalho": "Artigo 2: Se a existência de Deus é demonstrável?"
+        },
+        {
+          "fonte": "tomas_summa",
+          "tipo": "explicacao_complementar",
+          "secao": "Summa I, q.2, a.3",
+          "localizador": "cinco vias",
+          "nota": "Apresenta as cinco vias como argumentos a estudar; cada premissa deve ser explicitada antes de uma formalização.",
+          "cabecalho": "Artigo 3: Se Deus existe? (AS CINCO VIAS INTEGRAIS)"
+        },
+        {
+          "fonte": "tomas_vias",
+          "tipo": "explicacao_complementar",
+          "secao": "Resumo local das Cinco Vias, Primeira Via",
+          "localizador": "ato e em potência",
+          "nota": "Oferece um resumo de movimento, ato, potência e motores. O código ao final é um esquema didático que não demonstra o argumento filosófico.",
+          "cabecalho": "1. A Primeira Via: O Argumento do Movimento (*Prima Via*)"
+        },
+        {
+          "fonte": "anselmo",
+          "tipo": "explicacao_complementar",
+          "secao": "Proslogion, capítulo II",
+          "localizador": "no intelecto quanto na realidade",
+          "nota": "Apresenta o argumento a partir do conceito daquilo maior do que o qual nada pode ser pensado. Ler como argumento filosófico, com premissas identificáveis.",
+          "cabecalho": "✦ Capítulo II: Que Deus Verdadeiramente Existe"
+        },
+        {
+          "fonte": "anselmo_completo",
+          "tipo": "explicacao_complementar",
+          "secao": "Proslogion, capítulo III",
+          "localizador": "nem sequer pode ser pensado como não existente",
+          "nota": "Relaciona o argumento à impossibilidade de pensar a não existência; conferir a diferença entre os capítulos II e III.",
+          "cabecalho": "Capitulum III / Capítulo III"
+        },
+        {
+          "fonte": "decretos",
+          "tipo": "excerto_local",
+          "secao": "7. Concílio Vaticano I (1870 d.C.)",
+          "localizador": "a partir das coisas criadas",
+          "nota": "Excerto de DS 3004 sobre a cognoscibilidade de Deus pela razão natural.",
+          "cabecalho": "7. Concílio Vaticano I (1870 d.C.)"
+        },
+        {
+          "fonte": "bibliografia",
+          "tipo": "leitura_indicada",
+          "secao": "3. Lógica Escolástica & O Círculo de Cracóvia",
+          "localizador": "Salamucha",
+          "nota": "A lista indica Salamucha para a análise lógica da Primeira Via e Bocheński para história da lógica. As obras não estão anexadas.",
+          "cabecalho": "3. Lógica Escolástica & O Círculo de Cracóvia"
+        }
+      ]
+    },
+    {
+      "id": "existencia_deus_fe",
+      "grupo": "Deus",
+      "titulo": "Existência de Deus como objeto de fé",
+      "proposicao": "A existência de Deus é também objeto de fé; a profissão eclesial afirma um Deus verdadeiro e vivo.",
+      "limite": "Distinguir a profissão de fé de um argumento filosófico. DS 3001 é mais direto para esta profissão que DS 3008, que trata do assentimento da fé.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 30,
+          "secao": "Livro I, Parte I, Seção I, §4",
+          "localizador": "also an object of supernatural",
+          "nota": "A existência de Deus é também objeto de fé; a profissão eclesial afirma um Deus verdadeiro e vivo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 673,
+          "pagina_final_pdf": 673,
+          "secao": "DS 3001 — Vaticano I, Dei Filius, capítulo I",
+          "numero_ds": "3001",
+          "localizador": "3001",
+          "nota": "Professa um único Deus verdadeiro e vivo, eterno, espiritual, simples e distinto do mundo."
+        },
+        {
+          "fonte": "tomas_summa",
+          "tipo": "explicacao_complementar",
+          "secao": "Summa I, q.1, a.1",
+          "localizador": "instruído por revelação divina",
+          "nota": "Explica por que conteúdos acessíveis à razão também podem ser ensinados pela revelação.",
+          "cabecalho": "Artigo 1: Se é necessária, além das disciplinas filosóficas, outra doutrina?"
+        }
+      ]
+    },
+    {
+      "id": "unidade_deus",
+      "grupo": "Deus",
+      "titulo": "Unidade de Deus",
+      "proposicao": "Há um único Deus; a unidade divina é afirmada nos símbolos da fé e em Dei Filius.",
+      "limite": "A unidade da natureza divina deve ser lida junto com a distinção das Pessoas na ficha da Trindade.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 45,
+          "secao": "Livro I, Parte I, Seção III, §14",
+          "localizador": "There is only One God",
+          "nota": "Há um único Deus; a unidade divina é afirmada nos símbolos da fé e em Dei Filius."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 80,
+          "pagina_final_pdf": 80,
+          "secao": "DS 125 — Niceia I, símbolo da fé",
+          "numero_ds": "125",
+          "localizador": "125",
+          "nota": "Professa um só Deus e o Filho unigênito, Deus verdadeiro, gerado e consubstancial ao Pai."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 673,
+          "pagina_final_pdf": 673,
+          "secao": "DS 3001 — Vaticano I, Dei Filius, capítulo I",
+          "numero_ds": "3001",
+          "localizador": "3001",
+          "nota": "Professa um único Deus verdadeiro e vivo, eterno, espiritual, simples e distinto do mundo."
+        },
+        {
+          "fonte": "decretos",
+          "tipo": "excerto_local",
+          "secao": "1. Primeiro Concílio de Niceia (325 d.C.)",
+          "localizador": "um só Deus",
+          "nota": "Resumo bilíngue local do credo niceno. A passagem conferida no PDF é DS 125.",
+          "cabecalho": "1. Primeiro Concílio de Niceia (325 d.C.)"
+        }
+      ]
+    },
+    {
+      "id": "deus_eterno",
+      "grupo": "Deus",
+      "titulo": "Eternidade de Deus",
+      "proposicao": "Deus é eterno. Ott explica uma existência sem princípio, fim ou sucessão temporal.",
+      "limite": "Eternidade divina não significa apenas durar indefinidamente no tempo.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 49,
+          "secao": "Livro I, Parte I, Seção III, §18",
+          "localizador": "God is eternal",
+          "nota": "Deus é eterno. Ott explica uma existência sem princípio, fim ou sucessão temporal."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 312,
+          "pagina_final_pdf": 312,
+          "secao": "DS 800 — Latrão IV, Firmiter",
+          "numero_ds": "800",
+          "localizador": "800",
+          "nota": "Professa um Deus eterno, três Pessoas e uma essência; afirma a criação do nada, desde o princípio do tempo, e a constituição humana de alma e corpo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 673,
+          "pagina_final_pdf": 673,
+          "secao": "DS 3001 — Vaticano I, Dei Filius, capítulo I",
+          "numero_ds": "3001",
+          "localizador": "3001",
+          "nota": "Professa um único Deus verdadeiro e vivo, eterno, espiritual, simples e distinto do mundo."
+        },
+        {
+          "fonte": "anselmo_completo",
+          "tipo": "resumo_local",
+          "secao": "Resumo local dos capítulos XIII–XVIII",
+          "localizador": "transcende todo o tempo",
+          "nota": "Indica temas de eternidade e transcendência do tempo. Este item é um resumo editorial, não a transcrição integral de Anselmo.",
+          "cabecalho": "Capitula V–XXVI / Resumo dos Capítulos V a XXVI (Atributos e Trindade)"
+        },
+        {
+          "fonte": "bibliografia",
+          "tipo": "leitura_indicada",
+          "secao": "✦ 1. Teologia Analítica & Lógica dos Dogmas",
+          "localizador": "Leftow",
+          "nota": "A lista indica Time and Eternity para aprofundar eternidade. O livro não está anexado e não foi usado como evidência.",
+          "cabecalho": "✦ 1. Teologia Analítica & Lógica dos Dogmas"
+        }
+      ]
+    },
+    {
+      "id": "trindade",
+      "grupo": "Deus",
+      "titulo": "Santíssima Trindade",
+      "proposicao": "Pai, Filho e Espírito Santo são três Pessoas que possuem a única essência divina.",
+      "limite": "A unidade não é uma associação de três deuses; a distinção não é somente de nomes. DS 804 desenvolve a unidade da realidade divina.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 65,
+          "secao": "Livro I, Parte II, Seção I, §2",
+          "localizador": "In God there are Three Persons",
+          "nota": "Pai, Filho e Espírito Santo são três Pessoas que possuem a única essência divina."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 312,
+          "pagina_final_pdf": 312,
+          "secao": "DS 800 — Latrão IV, Firmiter",
+          "numero_ds": "800",
+          "localizador": "800",
+          "nota": "Professa um Deus eterno, três Pessoas e uma essência; afirma a criação do nada, desde o princípio do tempo, e a constituição humana de alma e corpo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 314,
+          "pagina_final_pdf": 315,
+          "secao": "DS 804 — Latrão IV, capítulo II",
+          "numero_ds": "804",
+          "localizador": "804",
+          "nota": "Explica a unidade da realidade divina e a distinção das Pessoas em resposta à interpretação de Joaquim de Fiore."
+        },
+        {
+          "fonte": "ott",
+          "tipo": "explicacao_complementar",
+          "secao": "Livro I, Parte II, §23",
+          "localizador": "The Relation of the Trinity to Reason",
+          "nota": "Explica o caráter revelado do mistério e como a razão pode esclarecer seu sentido e responder a objeções, sem deduzi-lo somente das criaturas.",
+          "pagina_pdf": 87,
+          "pagina_final_pdf": 88
+        },
+        {
+          "fonte": "ott",
+          "tipo": "explicacao_complementar",
+          "secao": "Livro I, Parte II, §8",
+          "localizador": "One Single Nature",
+          "nota": "Relaciona a distinção trinitária à unidade numérica da natureza divina, com referências bíblicas.",
+          "pagina_pdf": 72,
+          "pagina_final_pdf": 72
+        },
+        {
+          "fonte": "anselmo_completo",
+          "tipo": "resumo_local",
+          "secao": "Resumo local dos capítulos XIX–XXIII",
+          "localizador": "Unidade da Essência Divina",
+          "nota": "Indica uma leitura sobre Trindade, mas não contém os capítulos integrais que permitiriam conferir o desenvolvimento do autor.",
+          "cabecalho": "Capitula V–XXVI / Resumo dos Capítulos V a XXVI (Atributos e Trindade)"
+        },
+        {
+          "fonte": "decretos",
+          "tipo": "excerto_local",
+          "secao": "2. Primeiro Concílio de Constantinopla (381 d.C.)",
+          "localizador": "simul adoratur et conglorificatur",
+          "nota": "Excerto sobre o Espírito Santo. A tradução portuguesa acrescenta e do Filho entre colchetes, expressão ausente do latim exibido; conferir a redação histórica em DS 150.",
+          "cabecalho": "2. Primeiro Concílio de Constantinopla (381 d.C.)"
+        },
+        {
+          "fonte": "bibliografia",
+          "tipo": "leitura_indicada",
+          "secao": "✦ 1. Teologia Analítica & Lógica dos Dogmas",
+          "localizador": "van Inwagen",
+          "nota": "A lista indica van Inwagen e a coletânea de Rea para debates sobre a Trindade. Os capítulos não estão anexados.",
+          "cabecalho": "✦ 1. Teologia Analítica & Lógica dos Dogmas"
+        }
+      ]
+    },
+    {
+      "id": "jesus_deus_essencia",
+      "grupo": "Jesus Cristo",
+      "titulo": "Verdadeira divindade de Jesus Cristo",
+      "proposicao": "Jesus Cristo é verdadeiro Deus e verdadeiro Filho de Deus; o credo afirma sua consubstancialidade com o Pai.",
+      "limite": "Consubstancialidade exprime a mesma natureza divina, e não uma criatura excepcionalmente semelhante a Deus.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 137,
+          "secao": "Livro III, Parte I, Seção I, §2",
+          "localizador": "True Son of God",
+          "nota": "Jesus Cristo é verdadeiro Deus e verdadeiro Filho de Deus; o credo afirma sua consubstancialidade com o Pai."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 80,
+          "pagina_final_pdf": 80,
+          "secao": "DS 125 — Niceia I, símbolo da fé",
+          "numero_ds": "125",
+          "localizador": "125",
+          "nota": "Professa um só Deus e o Filho unigênito, Deus verdadeiro, gerado e consubstancial ao Pai."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 142,
+          "pagina_final_pdf": 142,
+          "secao": "DS 301 — Calcedônia, definição da fé",
+          "numero_ds": "301",
+          "localizador": "301",
+          "nota": "Confessa o único Filho como verdadeiro Deus e verdadeiro homem, consubstancial ao Pai na divindade e a nós na humanidade."
+        },
+        {
+          "fonte": "decretos",
+          "tipo": "excerto_local",
+          "secao": "1. Primeiro Concílio de Niceia (325 d.C.)",
+          "localizador": "consubstancial ao Pai",
+          "nota": "Excertos locais sobre a consubstancialidade do Filho; conferir o credo em DS 125.",
+          "cabecalho": "1. Primeiro Concílio de Niceia (325 d.C.)"
+        }
+      ]
+    },
+    {
+      "id": "duas_naturezas",
+      "grupo": "Jesus Cristo",
+      "titulo": "Duas naturezas de Cristo",
+      "proposicao": "Na única Pessoa de Cristo permanecem a natureza divina e a humana, sem confusão, mudança, divisão ou separação.",
+      "limite": "Manter juntas as duas naturezas e a única Pessoa. A união não transforma uma natureza na outra.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 157,
+          "secao": "Livro III, Parte I, Seção I, §12",
+          "localizador": "each of the two natures",
+          "nota": "Na única Pessoa de Cristo permanecem a natureza divina e a humana, sem confusão, mudança, divisão ou separação."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 142,
+          "pagina_final_pdf": 142,
+          "secao": "DS 301-302 — Calcedônia, definição da fé",
+          "numero_ds": "301-302",
+          "localizador": "301",
+          "nota": "Confessa Cristo em duas naturezas, sem mistura, mudança, divisão ou separação, concorrendo em uma só Pessoa e hipóstase."
+        },
+        {
+          "fonte": "decretos",
+          "tipo": "excerto_local",
+          "secao": "4. Concílio de Calcedônia (451 d.C.)",
+          "localizador": "sem confusão, sem mudança, sem divisão, sem separação",
+          "nota": "Excerto que ajuda a memorizar as quatro qualificações da união; conferir DS 301–302 no PDF.",
+          "cabecalho": "4. Concílio de Calcedônia (451 d.C.)"
+        },
+        {
+          "fonte": "bibliografia",
+          "tipo": "leitura_indicada",
+          "secao": "✦ 1. Teologia Analítica & Lógica dos Dogmas",
+          "localizador": "Pawl",
+          "nota": "A lista indica o primeiro livro de Pawl para problemas de consistência na cristologia conciliar. O livro não está anexado.",
+          "cabecalho": "✦ 1. Teologia Analítica & Lógica dos Dogmas"
+        }
+      ]
+    },
+    {
+      "id": "vontade_propria",
+      "grupo": "Jesus Cristo",
+      "titulo": "Duas vontades e operações de Cristo",
+      "proposicao": "Cada natureza de Cristo possui vontade e operação naturais próprias; a vontade humana não se opõe à divina.",
+      "limite": "Duas vontades naturais não significam duas pessoas. A livre harmonia da vontade humana com a divina não elimina a vontade humana.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 158,
+          "secao": "Livro III, Parte I, Seção I, §13",
+          "localizador": "Each of the two natures in Christ possesses",
+          "nota": "Cada natureza de Cristo possui vontade e operação naturais próprias; a vontade humana não se opõe à divina."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 232,
+          "pagina_final_pdf": 233,
+          "secao": "DS 556-557 — Constantinopla III, definição da fé",
+          "numero_ds": "556-557",
+          "localizador": "556",
+          "nota": "Afirma duas vontades naturais e duas operações naturais em Cristo; a vontade humana segue livremente a divina sem oposição."
+        },
+        {
+          "fonte": "decretos",
+          "tipo": "excerto_local",
+          "secao": "5. Terceiro Concílio de Constantinopla (680–681 d.C.)",
+          "localizador": "duas vontades naturais",
+          "nota": "Excerto sobre as duas vontades e operações. No PDF, DS 556 trata das vontades e DS 557 desenvolve as operações.",
+          "cabecalho": "5. Terceiro Concílio de Constantinopla (680–681 d.C.)"
+        },
+        {
+          "fonte": "bibliografia",
+          "tipo": "leitura_indicada",
+          "secao": "✦ 1. Teologia Analítica & Lógica dos Dogmas",
+          "localizador": "Extended Conciliar Christology",
+          "nota": "A lista indica a obra estendida de Pawl para questões cristológicas adicionais. O livro não está anexado.",
+          "cabecalho": "✦ 1. Teologia Analítica & Lógica dos Dogmas"
+        }
+      ]
+    },
+    {
+      "id": "filho_natural",
+      "grupo": "Jesus Cristo",
+      "titulo": "Filiação natural de Jesus Cristo",
+      "proposicao": "Jesus Cristo é Filho natural de Deus, e não filho adotivo; sua filiação pertence à Pessoa do Verbo.",
+      "limite": "Ott esclarece que dizer Cristo como homem é Filho natural não faz da natureza humana a origem da geração eterna.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 166,
+          "secao": "Livro III, Parte I, Seção I, §18",
+          "localizador": "the natural Son of God",
+          "nota": "Jesus Cristo é Filho natural de Deus, e não filho adotivo; sua filiação pertence à Pessoa do Verbo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 249,
+          "pagina_final_pdf": 249,
+          "secao": "DS 611 — Adriano I, resposta contra o adocionismo",
+          "numero_ds": "611",
+          "localizador": "611",
+          "nota": "Explica que Cristo é Filho verdadeiro e próprio do Pai, e não filho adotivo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 80,
+          "pagina_final_pdf": 80,
+          "secao": "DS 125 — Niceia I, símbolo da fé",
+          "numero_ds": "125",
+          "localizador": "125",
+          "nota": "Professa um só Deus e o Filho unigênito, Deus verdadeiro, gerado e consubstancial ao Pai."
+        },
+        {
+          "fonte": "decretos",
+          "tipo": "excerto_local",
+          "secao": "1. Primeiro Concílio de Niceia (325 d.C.)",
+          "localizador": "gerado não feito",
+          "nota": "Relaciona geração, verdadeira divindade e consubstancialidade no credo niceno.",
+          "cabecalho": "1. Primeiro Concílio de Niceia (325 d.C.)"
+        }
+      ]
+    },
+    {
+      "id": "sacrificio_cruz",
+      "grupo": "Jesus Cristo",
+      "titulo": "Verdadeiro sacrifício de Cristo na cruz",
+      "proposicao": "Cristo ofereceu a si mesmo na cruz como verdadeiro sacrifício.",
+      "limite": "DS 1740 trata da missa em relação à oferta realizada uma única vez na cruz. Preservar esse contexto ao comparar os dois sacrifícios.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 194,
+          "secao": "Livro III, Parte II, §8",
+          "localizador": "as a true and proper sacrifice",
+          "nota": "Cristo ofereceu a si mesmo na cruz como verdadeiro sacrifício."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 475,
+          "pagina_final_pdf": 475,
+          "secao": "DS 1740 — Trento, sessão XXII, capítulo I",
+          "numero_ds": "1740",
+          "localizador": "1740",
+          "nota": "Ao expor o sacrifício da missa, afirma a oferta de Cristo uma única vez sobre o altar da cruz para realizar a redenção eterna."
+        }
+      ]
+    },
+    {
+      "id": "redencao",
+      "grupo": "Jesus Cristo",
+      "titulo": "Redenção e reconciliação em Cristo",
+      "proposicao": "O sacrifício de Cristo resgata e reconcilia a humanidade com Deus.",
+      "limite": "A universalidade da obra redentora não significa que a ficha já demonstre como cada pessoa recebe seus frutos; isso requer o estudo da graça e dos sacramentos.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 195,
+          "secao": "Livro III, Parte II, §9",
+          "localizador": "ransomed us and reconciled us with God",
+          "nota": "O sacrifício de Cristo resgata e reconcilia a humanidade com Deus."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 427,
+          "pagina_final_pdf": 428,
+          "secao": "DS 1513 — Trento, sessão V, decreto sobre o pecado original",
+          "numero_ds": "1513",
+          "localizador": "1513",
+          "nota": "Afirma a transmissão por propagação e a necessidade dos méritos de Cristo, único mediador que reconcilia com Deus."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 475,
+          "pagina_final_pdf": 475,
+          "secao": "DS 1740 — Trento, sessão XXII, capítulo I",
+          "numero_ds": "1740",
+          "localizador": "1740",
+          "nota": "Ao expor o sacrifício da missa, afirma a oferta de Cristo uma única vez sobre o altar da cruz para realizar a redenção eterna."
+        },
+        {
+          "fonte": "bibliografia",
+          "tipo": "leitura_indicada",
+          "secao": "✦ 1. Teologia Analítica & Lógica dos Dogmas",
+          "localizador": "Atonement",
+          "nota": "A coletânea de Rea indicada na bibliografia inclui o tema da expiação no título. Os textos não estão anexados.",
+          "cabecalho": "✦ 1. Teologia Analítica & Lógica dos Dogmas"
+        }
+      ]
+    },
+    {
+      "id": "ressurreicao",
+      "grupo": "Jesus Cristo",
+      "titulo": "Ressurreição de Cristo",
+      "proposicao": "Cristo ressuscitou gloriosamente dos mortos no terceiro dia.",
+      "limite": "Distinguir a afirmação doutrinal da investigação histórica dos testemunhos. A ressurreição é corporal, e não apenas a continuidade de sua memória.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 202,
+          "secao": "Livro III, Parte II, §13",
+          "localizador": "Christ rose gloriously from the dead",
+          "nota": "Cristo ressuscitou gloriosamente dos mortos no terceiro dia."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 312,
+          "pagina_final_pdf": 313,
+          "secao": "DS 801 — Latrão IV, Firmiter",
+          "numero_ds": "801",
+          "localizador": "801",
+          "nota": "Professa a encarnação, paixão, ressurreição, ascensão, volta para o juízo, ressurreição de todos e a diferença entre pena eterna e glória eterna. O final continua na página seguinte."
+        }
+      ]
+    },
+    {
+      "id": "ascensao",
+      "grupo": "Jesus Cristo",
+      "titulo": "Ascensão de Cristo",
+      "proposicao": "Cristo ascendeu ao céu em corpo e alma e se senta à direita do Pai.",
+      "limite": "Ott explica o significado de honra e poder da expressão direita do Pai; ela não deve ser reduzida a uma posição física em relação a um corpo divino.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 204,
+          "secao": "Livro III, Parte II, §14",
+          "localizador": "Christ ascended body and soul into Heaven",
+          "nota": "Cristo ascendeu ao céu em corpo e alma e se senta à direita do Pai."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 312,
+          "pagina_final_pdf": 313,
+          "secao": "DS 801 — Latrão IV, Firmiter",
+          "numero_ds": "801",
+          "localizador": "801",
+          "nota": "Professa a encarnação, paixão, ressurreição, ascensão, volta para o juízo, ressurreição de todos e a diferença entre pena eterna e glória eterna. O final continua na página seguinte."
+        }
+      ]
+    },
+    {
+      "id": "criacao_ex_nihilo",
+      "grupo": "Criação",
+      "titulo": "Criação a partir do nada",
+      "proposicao": "Tudo o que existe fora de Deus foi produzido por Deus em toda a sua substância, sem matéria preexistente.",
+      "limite": "Delimitar o enunciado cadastrado Tudo o que existe: os textos falam das criaturas, não de Deus criando a si mesmo. Nada não designa uma matéria de origem.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 90,
+          "secao": "Livro II, Seção I, §1",
+          "localizador": "produced out of nothing by God",
+          "nota": "Tudo o que existe fora de Deus foi produzido por Deus em toda a sua substância, sem matéria preexistente."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 312,
+          "pagina_final_pdf": 312,
+          "secao": "DS 800 — Latrão IV, Firmiter",
+          "numero_ds": "800",
+          "localizador": "800",
+          "nota": "Professa um Deus eterno, três Pessoas e uma essência; afirma a criação do nada, desde o princípio do tempo, e a constituição humana de alma e corpo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 673,
+          "pagina_final_pdf": 673,
+          "secao": "DS 3002 — Vaticano I, Dei Filius, capítulo I",
+          "numero_ds": "3002",
+          "localizador": "3002",
+          "nota": "Afirma a criação livre de Deus, do nada e desde o início do tempo, de criaturas espirituais, corporais e humanas."
+        },
+        {
+          "fonte": "anselmo_completo",
+          "tipo": "resumo_local",
+          "secao": "Resumo local do capítulo V",
+          "localizador": "a partir do nada",
+          "nota": "Indica o tema da criação no capítulo V; o resumo serve para localizar uma futura leitura do texto integral.",
+          "cabecalho": "Capitula V–XXVI / Resumo dos Capítulos V a XXVI (Atributos e Trindade)"
+        }
+      ]
+    },
+    {
+      "id": "mundo_inicio_tempo",
+      "grupo": "Criação",
+      "titulo": "Início temporal do mundo",
+      "proposicao": "O mundo teve um início no tempo; não existe desde toda a eternidade.",
+      "limite": "Distinguir a dependência criatural e o início temporal. Uma explicação de causalidade, por si só, não contém automaticamente a demonstração do início temporal.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 95,
+          "secao": "Livro II, Seção I, §6",
+          "localizador": "The world had a beginning in time",
+          "nota": "O mundo teve um início no tempo; não existe desde toda a eternidade."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 312,
+          "pagina_final_pdf": 312,
+          "secao": "DS 800 — Latrão IV, Firmiter",
+          "numero_ds": "800",
+          "localizador": "800",
+          "nota": "Professa um Deus eterno, três Pessoas e uma essência; afirma a criação do nada, desde o princípio do tempo, e a constituição humana de alma e corpo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 673,
+          "pagina_final_pdf": 673,
+          "secao": "DS 3002 — Vaticano I, Dei Filius, capítulo I",
+          "numero_ds": "3002",
+          "localizador": "3002",
+          "nota": "Afirma a criação livre de Deus, do nada e desde o início do tempo, de criaturas espirituais, corporais e humanas."
+        }
+      ]
+    },
+    {
+      "id": "conservacao_existencia",
+      "grupo": "Criação",
+      "titulo": "Conservação das criaturas na existência",
+      "proposicao": "Deus conserva e governa tudo o que criou.",
+      "limite": "A conservação trata da dependência contínua das criaturas. Ela não exige negar a atuação das causas criadas.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 98,
+          "secao": "Livro II, Seção I, §8",
+          "localizador": "God keeps all created things in existence",
+          "nota": "Deus conserva e governa tudo o que criou."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 673,
+          "pagina_final_pdf": 673,
+          "secao": "DS 3003 — Vaticano I, Dei Filius, capítulo I",
+          "numero_ds": "3003",
+          "localizador": "3003",
+          "nota": "Afirma que Deus conserva e governa tudo o que criou por sua providência."
+        }
+      ]
+    },
+    {
+      "id": "corpo_e_alma",
+      "grupo": "Ser humano",
+      "titulo": "Corpo e alma na natureza humana",
+      "proposicao": "O ser humano é constituído de corpo material e alma espiritual; a alma racional é forma do corpo humano.",
+      "limite": "A união não é uma simples justaposição de duas pessoas. DS 902 ajuda a entender o sentido de forma nesta formulação.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 107,
+          "secao": "Livro II, Seção II, §14",
+          "localizador": "a material body and a spiritual soul",
+          "nota": "O ser humano é constituído de corpo material e alma espiritual; a alma racional é forma do corpo humano."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 312,
+          "pagina_final_pdf": 312,
+          "secao": "DS 800 — Latrão IV, Firmiter",
+          "numero_ds": "800",
+          "localizador": "800",
+          "nota": "Professa um Deus eterno, três Pessoas e uma essência; afirma a criação do nada, desde o princípio do tempo, e a constituição humana de alma e corpo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 339,
+          "pagina_final_pdf": 339,
+          "secao": "DS 902 — Vienne, constituição Fidei catholicae",
+          "numero_ds": "902",
+          "localizador": "902",
+          "nota": "Define a alma racional ou intelectiva como verdadeiramente, por si e essencialmente forma do corpo humano."
+        }
+      ]
+    },
+    {
+      "id": "pecado_original",
+      "grupo": "Ser humano",
+      "titulo": "Transmissão do pecado original",
+      "proposicao": "O pecado original é transmitido por propagação, não por mera imitação.",
+      "limite": "Distinguir o pecado pessoal de Adão da condição recebida por sua descendência. A ficha não deve equiparar essa transmissão a um ato pessoal cometido pelo recém-nascido.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 122,
+          "secao": "Livro II, Seção II, §23",
+          "localizador": "Original sin is transmitted by natural generation",
+          "nota": "O pecado original é transmitido por propagação, não por mera imitação."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 427,
+          "pagina_final_pdf": 428,
+          "secao": "DS 1513 — Trento, sessão V, decreto sobre o pecado original",
+          "numero_ds": "1513",
+          "localizador": "1513",
+          "nota": "Afirma a transmissão por propagação e a necessidade dos méritos de Cristo, único mediador que reconcilia com Deus."
+        }
+      ]
+    },
+    {
+      "id": "homem_nao_se_redime",
+      "grupo": "Ser humano",
+      "titulo": "Necessidade da graça para a redenção",
+      "proposicao": "O ser humano caído não pode redimir-se por suas próprias forças; a justificação requer a graça dada por Cristo.",
+      "limite": "A necessidade da graça não equivale à inexistência de liberdade ou à impossibilidade de todo bem natural.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 188,
+          "secao": "Livro III, Parte II, §4",
+          "localizador": "Fallen man cannot redeem himself",
+          "nota": "O ser humano caído não pode redimir-se por suas próprias forças; a justificação requer a graça dada por Cristo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 429,
+          "pagina_final_pdf": 430,
+          "secao": "DS 1521 — Trento, sessão VI, capítulo I",
+          "numero_ds": "1521",
+          "localizador": "1521",
+          "nota": "Expõe a incapacidade de libertar-se do pecado pelas forças da natureza ou pela letra da lei após a queda."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 440,
+          "pagina_final_pdf": 440,
+          "secao": "DS 1551 — Trento, sessão VI, cânone 1",
+          "numero_ds": "1551",
+          "localizador": "1551",
+          "nota": "Rejeita que o homem possa ser justificado por suas forças naturais sem a graça divina dada por Cristo."
+        }
+      ]
+    },
+    {
+      "id": "maternidade_divina",
+      "grupo": "Maria",
+      "titulo": "Maternidade divina de Maria",
+      "proposicao": "Maria é verdadeiramente Mãe de Deus porque gerou segundo a carne o Verbo encarnado.",
+      "limite": "A maternidade refere-se à Pessoa do Filho. DS 251 explica que a natureza divina não teve origem em Maria; o anátema I aparece como DS 252 neste PDF.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 206,
+          "secao": "Livro III, Parte III, §1",
+          "localizador": "Mary is truly the Mother of God",
+          "nota": "Maria é verdadeiramente Mãe de Deus porque gerou segundo a carne o Verbo encarnado."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 126,
+          "pagina_final_pdf": 126,
+          "secao": "DS 251 — Éfeso, carta de Cirilo a Nestório",
+          "numero_ds": "251",
+          "localizador": "251",
+          "nota": "Explica a maternidade divina: o Verbo apropriou-se do nascimento de sua carne; sua divindade não começou em Maria."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 129,
+          "pagina_final_pdf": 129,
+          "secao": "DS 252 — Cirilo, primeiro anátema apresentado no contexto de Éfeso",
+          "numero_ds": "252",
+          "localizador": "252",
+          "nota": "Relaciona a confissão de Emanuel como Deus à confissão de Maria como Deípara, por ter gerado segundo a carne o Verbo feito carne."
+        },
+        {
+          "fonte": "decretos",
+          "tipo": "excerto_local",
+          "secao": "3. Concílio de Éfeso (431 d.C.)",
+          "localizador": "gerou segundo a carne",
+          "nota": "O texto do anátema I está rotulado DS 251 na nota, mas corresponde a DS 252 no PDF disponível. Usar a referência corrigida para a leitura.",
+          "cabecalho": "3. Concílio de Éfeso (431 d.C.)"
+        }
+      ]
+    },
+    {
+      "id": "virgindade_perpetua",
+      "grupo": "Maria",
+      "titulo": "Virgindade perpétua de Maria",
+      "proposicao": "Maria permaneceu virgem antes, durante e depois do nascimento de Cristo.",
+      "limite": "Ler os três aspectos separadamente. DS 503 trata explicitamente da permanência da virgindade também após o parto.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 213,
+          "secao": "Livro III, Parte III, §5",
+          "localizador": "Mary was a Virgin before, during and after",
+          "nota": "Maria permaneceu virgem antes, durante e depois do nascimento de Cristo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 211,
+          "pagina_final_pdf": 211,
+          "secao": "DS 503 — Sínodo do Latrão de 649, cânone 3",
+          "numero_ds": "503",
+          "localizador": "503",
+          "nota": "Professa Maria como genitora de Deus e sempre virgem, preservando a virgindade também depois do parto."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 312,
+          "pagina_final_pdf": 313,
+          "secao": "DS 801 — Latrão IV, Firmiter",
+          "numero_ds": "801",
+          "localizador": "801",
+          "nota": "Professa a encarnação, paixão, ressurreição, ascensão, volta para o juízo, ressurreição de todos e a diferença entre pena eterna e glória eterna. O final continua na página seguinte."
+        },
+        {
+          "fonte": "ott",
+          "tipo": "explicacao_complementar",
+          "secao": "Livro III, Parte III, §5, virgindade após o parto",
+          "localizador": "After the Birth",
+          "nota": "Discute a permanência da virgindade e objeções associadas aos irmãos de Jesus e à expressão até que.",
+          "pagina_pdf": 215,
+          "pagina_final_pdf": 217
+        }
+      ]
+    },
+    {
+      "id": "imaculada_conceicao",
+      "grupo": "Maria",
+      "titulo": "Imaculada Conceição de Maria",
+      "proposicao": "Maria foi preservada do pecado original desde o primeiro instante de sua conceição, por graça singular e em vista dos méritos de Cristo.",
+      "limite": "Imaculada Conceição trata da conceição de Maria, e não da conceição virginal de Jesus. O texto afirma preservação redentora pelos méritos de Cristo.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 209,
+          "secao": "Livro III, Parte III, §3",
+          "localizador": "Mary was conceived without stain of original sin",
+          "nota": "Maria foi preservada do pecado original desde o primeiro instante de sua conceição, por graça singular e em vista dos méritos de Cristo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 644,
+          "pagina_final_pdf": 644,
+          "secao": "DS 2803 — Pio IX, Ineffabilis Deus",
+          "numero_ds": "2803",
+          "localizador": "2803",
+          "nota": "Define a preservação de Maria de toda mancha da culpa original no primeiro instante da conceição, em vista dos méritos de Cristo."
+        }
+      ]
+    },
+    {
+      "id": "assuncao_maria",
+      "grupo": "Maria",
+      "titulo": "Assunção de Maria",
+      "proposicao": "Completado o curso de sua vida terrestre, Maria foi assumida em corpo e alma na glória celeste.",
+      "limite": "A fórmula definidora não decide explicitamente se Maria morreu. A reflexão de Ott sobre sua morte é distinta da definição da Assunção.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 218,
+          "secao": "Livro III, Parte III, §6",
+          "localizador": "was assumed body and soul into Heaven",
+          "nota": "Completado o curso de sua vida terrestre, Maria foi assumida em corpo e alma na glória celeste."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 895,
+          "pagina_final_pdf": 895,
+          "secao": "DS 3903 — Pio XII, Munificentissimus Deus",
+          "numero_ds": "3903",
+          "localizador": "3903",
+          "nota": "Define que Maria, completado o curso da vida terrestre, foi assumida em corpo e alma na glória celeste."
+        }
+      ]
+    },
+    {
+      "id": "fundacao_igreja",
+      "grupo": "Papa e Igreja",
+      "titulo": "Fundação da Igreja por Cristo",
+      "proposicao": "Cristo fundou a Igreja para dar continuidade à sua obra salvífica e unir os fiéis na fé e no amor.",
+      "limite": "O fundamento cristológico da Igreja deve ser distinguido dos detalhes históricos de sua organização institucional.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 281,
+          "secao": "Livro IV, Parte II, §2",
+          "localizador": "The Church was founded",
+          "nota": "Cristo fundou a Igreja para dar continuidade à sua obra salvífica e unir os fiéis na fé e no amor."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 682,
+          "pagina_final_pdf": 682,
+          "secao": "DS 3050 — Vaticano I, Pastor aeternus, proêmio",
+          "numero_ds": "3050",
+          "localizador": "3050",
+          "nota": "Apresenta a fundação da Igreja por Cristo para perpetuar sua obra redentora e unir os fiéis."
+        }
+      ]
+    },
+    {
+      "id": "primado_pedro",
+      "grupo": "Papa e Igreja",
+      "titulo": "Primado de Pedro",
+      "proposicao": "Cristo conferiu diretamente a Pedro o primado de jurisdição sobre a Igreja.",
+      "limite": "O texto distingue primado de jurisdição e mera precedência de honra. A sucessão desse primado requer a passagem específica sobre o pontífice romano.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 288,
+          "secao": "Livro IV, Parte II, §5",
+          "localizador": "Christ appointed the Apostle Peter",
+          "nota": "Cristo conferiu diretamente a Pedro o primado de jurisdição sobre a Igreja."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 683,
+          "pagina_final_pdf": 683,
+          "secao": "DS 3053 — Vaticano I, Pastor aeternus, capítulo I",
+          "numero_ds": "3053",
+          "localizador": "3053",
+          "nota": "Ensina que Cristo prometeu e conferiu imediatamente a Pedro o primado de jurisdição sobre toda a Igreja."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 683,
+          "pagina_final_pdf": 683,
+          "secao": "DS 3055 — Vaticano I, Pastor aeternus, cânone do capítulo I",
+          "numero_ds": "3055",
+          "localizador": "3055",
+          "nota": "Rejeita reduzir o primado de Pedro a uma precedência de honra sem verdadeira jurisdição."
+        }
+      ]
+    },
+    {
+      "id": "jurisdicao_papa",
+      "grupo": "Papa e Igreja",
+      "titulo": "Jurisdição do papa",
+      "proposicao": "O pontífice romano possui poder pleno e supremo de jurisdição sobre a Igreja, também na disciplina e no governo.",
+      "limite": "Jurisdição e infalibilidade são assuntos distintos. A primeira não converte todo pronunciamento do papa em definição infalível.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 294,
+          "secao": "Livro IV, Parte II, §7",
+          "localizador": "full and supreme power",
+          "nota": "O pontífice romano possui poder pleno e supremo de jurisdição sobre a Igreja, também na disciplina e no governo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 685,
+          "pagina_final_pdf": 685,
+          "secao": "DS 3060 — Vaticano I, Pastor aeternus, capítulo III",
+          "numero_ds": "3060",
+          "localizador": "3060",
+          "nota": "Explica o poder ordinário, episcopal e imediato do pontífice romano sobre pastores e fiéis, incluindo fé, costumes, disciplina e governo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 686,
+          "pagina_final_pdf": 686,
+          "secao": "DS 3064 — Vaticano I, Pastor aeternus, cânone do capítulo III",
+          "numero_ds": "3064",
+          "localizador": "3064",
+          "nota": "Afirma o poder pleno e supremo de jurisdição do pontífice romano sobre toda a Igreja."
+        }
+      ]
+    },
+    {
+      "id": "infalibilidade_papa",
+      "grupo": "Papa e Igreja",
+      "titulo": "Infalibilidade papal ex cathedra",
+      "proposicao": "O papa possui infalibilidade ao definir ex cathedra doutrina de fé ou costumes a ser sustentada por toda a Igreja.",
+      "limite": "Preservar as condições do ofício, objeto, intenção definitiva e destinatário universal. Ott desenvolve-as na página seguinte.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 295,
+          "secao": "Livro IV, Parte II, §8",
+          "localizador": "The Pope is infallible when he speaks ex cathedra",
+          "nota": "O papa possui infalibilidade ao definir ex cathedra doutrina de fé ou costumes a ser sustentada por toda a Igreja."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 688,
+          "pagina_final_pdf": 689,
+          "secao": "DS 3074 — Vaticano I, Pastor aeternus, capítulo IV",
+          "numero_ds": "3074",
+          "localizador": "3074",
+          "nota": "Define a infalibilidade papal ao falar ex cathedra, com as condições de ofício, autoridade, matéria e destinatário universal; refere a infalibilidade conferida por Cristo à Igreja."
+        },
+        {
+          "fonte": "ott",
+          "tipo": "explicacao_complementar",
+          "secao": "Livro IV, Parte II, §8, condições",
+          "localizador": "speaks ex cathedra",
+          "nota": "Distingue o ofício universal, o objeto de fé ou costumes, a intenção definitiva e a assistência divina. Explica por que nem toda encíclica constitui decisão ex cathedra.",
+          "pagina_pdf": 296,
+          "pagina_final_pdf": 296
+        },
+        {
+          "fonte": "decretos",
+          "tipo": "excerto_local",
+          "secao": "7. Concílio Vaticano I (1870 d.C.)",
+          "localizador": "ex cathedra",
+          "nota": "Excerto de DS 3074 com as condições do pronunciamento ex cathedra.",
+          "cabecalho": "7. Concílio Vaticano I (1870 d.C.)"
+        }
+      ]
+    },
+    {
+      "id": "infalibilidade_igreja",
+      "grupo": "Papa e Igreja",
+      "titulo": "Infalibilidade da Igreja",
+      "proposicao": "A Igreja é infalível na decisão definitiva sobre doutrinas de fé e costumes.",
+      "limite": "DS 3074 refere a infalibilidade da Igreja dentro da definição da infalibilidade papal. Não atribuir esse caráter indiscriminadamente a todo texto eclesial.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 306,
+          "secao": "Livro IV, Parte II, §13",
+          "localizador": "the Church is infallible",
+          "nota": "A Igreja é infalível na decisão definitiva sobre doutrinas de fé e costumes."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 688,
+          "pagina_final_pdf": 689,
+          "secao": "DS 3074 — Vaticano I, Pastor aeternus, capítulo IV",
+          "numero_ds": "3074",
+          "localizador": "3074",
+          "nota": "Define a infalibilidade papal ao falar ex cathedra, com as condições de ofício, autoridade, matéria e destinatário universal; refere a infalibilidade conferida por Cristo à Igreja."
+        }
+      ]
+    },
+    {
+      "id": "batismo_sacramento",
+      "grupo": "Sacramentos",
+      "titulo": "Batismo como sacramento",
+      "proposicao": "O batismo é verdadeiro sacramento instituído por Cristo.",
+      "limite": "DS 1601 afirma em conjunto a instituição e a realidade dos sete sacramentos; Ott trata especificamente do batismo.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 359,
+          "secao": "Livro IV, Parte III, Seção II, Batismo, §1",
+          "localizador": "Baptism is a true Sacrament instituted by Jesus Christ",
+          "nota": "O batismo é verdadeiro sacramento instituído por Cristo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 445,
+          "pagina_final_pdf": 445,
+          "secao": "DS 1601 — Trento, sessão VII, cânone 1 sobre os sacramentos",
+          "numero_ds": "1601",
+          "localizador": "1601",
+          "nota": "Afirma os sete sacramentos da Nova Lei, sua instituição por Cristo e sua realidade sacramental em sentido verdadeiro e próprio."
+        }
+      ]
+    },
+    {
+      "id": "confirmacao_sacramento",
+      "grupo": "Sacramentos",
+      "titulo": "Confirmação como sacramento",
+      "proposicao": "A confirmação é verdadeiro sacramento, não apenas uma cerimônia sem efeito sacramental.",
+      "limite": "O cânone específico ajuda a distinguir a afirmação sacramental das explicações sobre rito, ministro e efeitos.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 370,
+          "secao": "Livro IV, Parte III, Seção II, Confirmação, §1",
+          "localizador": "Confirmation is a true Sacrament",
+          "nota": "A confirmação é verdadeiro sacramento, não apenas uma cerimônia sem efeito sacramental."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 447,
+          "pagina_final_pdf": 447,
+          "secao": "DS 1628 — Trento, sessão VII, cânone 1 sobre a confirmação",
+          "numero_ds": "1628",
+          "localizador": "1628",
+          "nota": "Rejeita tratar a confirmação como cerimônia ociosa em vez de verdadeiro e próprio sacramento."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 445,
+          "pagina_final_pdf": 445,
+          "secao": "DS 1601 — Trento, sessão VII, cânone 1 sobre os sacramentos",
+          "numero_ds": "1601",
+          "localizador": "1601",
+          "nota": "Afirma os sete sacramentos da Nova Lei, sua instituição por Cristo e sua realidade sacramental em sentido verdadeiro e próprio."
+        }
+      ]
+    },
+    {
+      "id": "poder_perdoar_pecados",
+      "grupo": "Sacramentos",
+      "titulo": "Poder da Igreja de perdoar pecados",
+      "proposicao": "A Igreja recebeu de Cristo o poder de remitir pecados cometidos depois do batismo.",
+      "limite": "A referência trata do poder das chaves e da penitência; diferenciar esse perdão da regeneração batismal.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 426,
+          "secao": "Livro IV, Parte III, Seção II, Penitência, §2",
+          "localizador": "sins committed after Baptism",
+          "nota": "A Igreja recebeu de Cristo o poder de remitir pecados cometidos depois do batismo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 456,
+          "pagina_final_pdf": 456,
+          "secao": "DS 1670 — Trento, sessão XIV, capítulo I",
+          "numero_ds": "1670",
+          "localizador": "1670",
+          "nota": "Expõe a instituição do sacramento da penitência por Cristo e o poder de remitir e reter pecados confiado aos Apóstolos e sucessores."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 468,
+          "pagina_final_pdf": 468,
+          "secao": "DS 1701 — Trento, sessão XIV, cânone 1 sobre a penitência",
+          "numero_ds": "1701",
+          "localizador": "1701",
+          "nota": "Afirma a penitência como verdadeiro sacramento instituído por Cristo para reconciliar os fiéis que caem em pecado depois do batismo."
+        }
+      ]
+    },
+    {
+      "id": "confissao_necessaria",
+      "grupo": "Sacramentos",
+      "titulo": "Instituição divina e necessidade da confissão",
+      "proposicao": "A confissão sacramental é de instituição divina e necessária; os textos especificam a confissão dos pecados mortais.",
+      "limite": "A necessidade da penitência é delimitada aos que caem em pecado grave após o batismo. Ler também a página 447 de Ott sobre o desejo do sacramento em caso de necessidade.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 440,
+          "secao": "Livro IV, Parte III, Seção II, Penitência, §12",
+          "localizador": "The Sacramental confession of sins is ordained by God",
+          "nota": "A confissão sacramental é de instituição divina e necessária; os textos especificam a confissão dos pecados mortais."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 469,
+          "pagina_final_pdf": 469,
+          "secao": "DS 1706-1707 — Trento, sessão XIV, cânones 6 e 7",
+          "numero_ds": "1706-1707",
+          "localizador": "1706",
+          "nota": "Afirma a instituição divina e a necessidade da confissão sacramental, especificando a confissão dos pecados mortais lembrados após exame diligente."
+        },
+        {
+          "fonte": "ott",
+          "tipo": "explicacao_complementar",
+          "secao": "Livro IV, Parte III, Penitência, §17",
+          "localizador": "fall into grievous sin",
+          "nota": "Delimita a necessidade da penitência aos que pecam gravemente após o batismo; menciona o desejo do sacramento em caso de necessidade.",
+          "pagina_pdf": 447,
+          "pagina_final_pdf": 447
+        },
+        {
+          "fonte": "ott",
+          "tipo": "explicacao_complementar",
+          "secao": "Livro IV, Parte III, Penitência, §10",
+          "localizador": "Perfect Contrition",
+          "nota": "Estuda a contrição perfeita e sua relação com o desejo do sacramento; conferir os dois aspectos juntos.",
+          "pagina_pdf": 436,
+          "pagina_final_pdf": 437
+        }
+      ]
+    },
+    {
+      "id": "eucaristia_sacramento",
+      "grupo": "Sacramentos",
+      "titulo": "Eucaristia como sacramento",
+      "proposicao": "A Eucaristia é verdadeiro sacramento instituído por Cristo.",
+      "limite": "Distinguir sua natureza sacramental, a presença real e seu caráter sacrificial; as fichas ligadas estudam esses conteúdos separadamente.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 400,
+          "secao": "Livro IV, Parte III, Seção II, Eucaristia, §13",
+          "localizador": "The Eucharist is a true Sacrament instituted by Christ",
+          "nota": "A Eucaristia é verdadeiro sacramento instituído por Cristo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 445,
+          "pagina_final_pdf": 445,
+          "secao": "DS 1601 — Trento, sessão VII, cânone 1 sobre os sacramentos",
+          "numero_ds": "1601",
+          "localizador": "1601",
+          "nota": "Afirma os sete sacramentos da Nova Lei, sua instituição por Cristo e sua realidade sacramental em sentido verdadeiro e próprio."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 449,
+          "pagina_final_pdf": 449,
+          "secao": "DS 1636 — Trento, sessão XIII, capítulo I",
+          "numero_ds": "1636",
+          "localizador": "1636",
+          "nota": "Afirma a presença verdadeira, real e substancial de Cristo no sacramento da Eucaristia sob as espécies sensíveis."
+        }
+      ]
+    },
+    {
+      "id": "presenca_real",
+      "grupo": "Sacramentos",
+      "titulo": "Presença real e transubstanciação",
+      "proposicao": "Cristo está verdadeira, real e substancialmente presente na Eucaristia; pela consagração muda toda a substância do pão e do vinho.",
+      "limite": "Presença real e transubstanciação estão relacionadas, mas não são termos intercambiáveis. Ler a formulação específica da conversão substancial na página 388 de Ott.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 382,
+          "secao": "Livro IV, Parte III, Seção II, Eucaristia, §3",
+          "localizador": "truly, really and substantially present",
+          "nota": "Cristo está verdadeira, real e substancialmente presente na Eucaristia; pela consagração muda toda a substância do pão e do vinho."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 451,
+          "pagina_final_pdf": 451,
+          "secao": "DS 1642 — Trento, sessão XIII, capítulo IV",
+          "numero_ds": "1642",
+          "localizador": "1642",
+          "nota": "Afirma a conversão de toda a substância do pão e do vinho no corpo e sangue de Cristo, denominada transubstanciação."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 453,
+          "pagina_final_pdf": 454,
+          "secao": "DS 1651-1652 — Trento, sessão XIII, cânones 1 e 2",
+          "numero_ds": "1651-1652",
+          "localizador": "1651",
+          "nota": "Afirma a presença real e substancial e a conversão de toda a substância do pão e do vinho, permanecendo as espécies."
+        },
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "secao": "Livro IV, Parte III, Eucaristia, §5",
+          "localizador": "transformation of the whole substance",
+          "nota": "Formula especificamente a transubstanciação e distingue a conversão substancial das teorias alternativas.",
+          "pagina_pdf": 388,
+          "pagina_final_pdf": 388
+        },
+        {
+          "fonte": "decretos",
+          "tipo": "excerto_local",
+          "secao": "6. Quarto Concílio de Latrão (1215 d.C.)",
+          "localizador": "transubstanciado no corpo",
+          "nota": "O excerto eucarístico corresponde especificamente a DS 802. O título menciona criação, mas o trecho reproduzido não a desenvolve.",
+          "cabecalho": "6. Quarto Concílio de Latrão (1215 d.C.)"
+        }
+      ]
+    },
+    {
+      "id": "uncao_enfermos",
+      "grupo": "Sacramentos",
+      "titulo": "Unção dos enfermos como sacramento",
+      "proposicao": "A unção dos enfermos é verdadeiro sacramento instituído por Cristo, apresentado em relação à carta de Tiago.",
+      "limite": "Extrema-unção é o nome utilizado nesta edição de Ott. A afirmação sacramental não promete uma cura física em todos os casos.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 454,
+          "secao": "Livro IV, Parte III, Seção II, Extrema-unção, §1",
+          "localizador": "Extreme Unction is a true and proper Sacrament",
+          "nota": "A unção dos enfermos é verdadeiro sacramento instituído por Cristo, apresentado em relação à carta de Tiago."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 471,
+          "pagina_final_pdf": 471,
+          "secao": "DS 1716 — Trento, sessão XIV, cânone 1 sobre a extrema-unção",
+          "numero_ds": "1716",
+          "localizador": "1716",
+          "nota": "Afirma a unção como verdadeiro e próprio sacramento instituído por Cristo e promulgado por Tiago."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 445,
+          "pagina_final_pdf": 445,
+          "secao": "DS 1601 — Trento, sessão VII, cânone 1 sobre os sacramentos",
+          "numero_ds": "1601",
+          "localizador": "1601",
+          "nota": "Afirma os sete sacramentos da Nova Lei, sua instituição por Cristo e sua realidade sacramental em sentido verdadeiro e próprio."
+        }
+      ]
+    },
+    {
+      "id": "ordem_sacramento",
+      "grupo": "Sacramentos",
+      "titulo": "Ordem como sacramento",
+      "proposicao": "A ordem é verdadeiro sacramento instituído por Cristo.",
+      "limite": "A realidade sacramental é distinta das discussões sobre matéria, forma e graus do ministério; referências históricas a graus menores não devem ser transportadas automaticamente para a disciplina atual.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 459,
+          "secao": "Livro IV, Parte III, Seção II, Ordem, §1",
+          "localizador": "Holy Order is a true and proper Sacrament",
+          "nota": "A ordem é verdadeiro sacramento instituído por Cristo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 482,
+          "pagina_final_pdf": 482,
+          "secao": "DS 1773 — Trento, sessão XXIII, cânone 3",
+          "numero_ds": "1773",
+          "localizador": "1773",
+          "nota": "Afirma a ordem como verdadeiro e próprio sacramento instituído por Cristo, e não apenas um rito de escolha de ministros."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 445,
+          "pagina_final_pdf": 445,
+          "secao": "DS 1601 — Trento, sessão VII, cânone 1 sobre os sacramentos",
+          "numero_ds": "1601",
+          "localizador": "1601",
+          "nota": "Afirma os sete sacramentos da Nova Lei, sua instituição por Cristo e sua realidade sacramental em sentido verdadeiro e próprio."
+        }
+      ]
+    },
+    {
+      "id": "matrimonio_sacramento",
+      "grupo": "Sacramentos",
+      "titulo": "Matrimônio como sacramento",
+      "proposicao": "O matrimônio cristão é verdadeiro sacramento, instituído por Cristo e comunicador de graça.",
+      "limite": "Distinguir o casamento como instituição natural de sua dignidade sacramental na ordem cristã.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 470,
+          "secao": "Livro IV, Parte III, Seção II, Matrimônio, §1",
+          "localizador": "Marriage is a true and proper Sacrament",
+          "nota": "O matrimônio cristão é verdadeiro sacramento, instituído por Cristo e comunicador de graça."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 484,
+          "pagina_final_pdf": 484,
+          "secao": "DS 1801 — Trento, sessão XXIV, cânone 1",
+          "numero_ds": "1801",
+          "localizador": "1801",
+          "nota": "Afirma o matrimônio como um dos sete sacramentos instituídos por Cristo e comunicador de graça."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 445,
+          "pagina_final_pdf": 445,
+          "secao": "DS 1601 — Trento, sessão VII, cânone 1 sobre os sacramentos",
+          "numero_ds": "1601",
+          "localizador": "1601",
+          "nota": "Afirma os sete sacramentos da Nova Lei, sua instituição por Cristo e sua realidade sacramental em sentido verdadeiro e próprio."
+        }
+      ]
+    },
+    {
+      "id": "morte_pecado",
+      "grupo": "Últimas coisas",
+      "titulo": "Morte como consequência do pecado",
+      "proposicao": "Na ordem presente da salvação, a morte é apresentada como consequência e pena do pecado de Adão.",
+      "limite": "O texto não afirma que a morte de cada indivíduo seja castigo por um pecado pessoal específico desse indivíduo.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 480,
+          "secao": "Livro V, §1",
+          "localizador": "death is a punishment for sin",
+          "nota": "Na ordem presente da salvação, a morte é apresentada como consequência e pena do pecado de Adão."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 427,
+          "pagina_final_pdf": 427,
+          "secao": "DS 1511-1512 — Trento, sessão V, cânones 1 e 2",
+          "numero_ds": "1511-1512",
+          "localizador": "1511",
+          "nota": "Relaciona a morte à transgressão de Adão e à condição transmitida à descendência, junto com a perda da santidade e justiça originais."
+        }
+      ]
+    },
+    {
+      "id": "ceu_justos",
+      "grupo": "Últimas coisas",
+      "titulo": "Céu e visão beatífica",
+      "proposicao": "As almas dos justos purificados entram no céu e contemplam a essência divina.",
+      "limite": "Preservar a condição de purificação. A visão beatífica das almas é distinguida da ressurreição corporal e do juízo universal.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 483,
+          "secao": "Livro V, §3",
+          "localizador": "enter into Heaven",
+          "nota": "As almas dos justos purificados entram no céu e contemplam a essência divina."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 352,
+          "pagina_final_pdf": 353,
+          "secao": "DS 1000-1001 — Bento XII, Benedictus Deus",
+          "numero_ds": "1000-1001",
+          "localizador": "1000",
+          "nota": "Define a visão imediata da essência divina pelas almas purificadas, antes do juízo universal, e a permanência dessa visão."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 388,
+          "pagina_final_pdf": 388,
+          "secao": "DS 1305 — Florença, Laetentur caeli",
+          "numero_ds": "1305",
+          "localizador": "1305",
+          "nota": "Afirma a entrada no céu das almas sem culpa ou já purificadas e a visão clara do Deus uno e trino."
+        },
+        {
+          "fonte": "ott",
+          "tipo": "explicacao_complementar",
+          "secao": "Livro V, §3, visão beatífica",
+          "localizador": "immediate vision of God",
+          "nota": "Explica o céu pela visão imediata e pelo amor de Deus, e não apenas como um lugar.",
+          "pagina_pdf": 483,
+          "pagina_final_pdf": 485
+        },
+        {
+          "fonte": "anselmo_completo",
+          "tipo": "resumo_local",
+          "secao": "Resumo local dos capítulos XXIV–XXVI",
+          "localizador": "Visão Beatífica de Deus",
+          "nota": "Indica a meditação sobre alegria e bem-aventurança; a pasta não contém a transcrição integral desses capítulos.",
+          "cabecalho": "Capitula V–XXVI / Resumo dos Capítulos V a XXVI (Atributos e Trindade)"
+        }
+      ]
+    },
+    {
+      "id": "inferno_eterno",
+      "grupo": "Últimas coisas",
+      "titulo": "Existência e eternidade do inferno",
+      "proposicao": "O inferno existe para os que morrem em pecado mortal; sua pena é eterna.",
+      "limite": "Ott distingue existência, natureza da pena e duração. A página 488 afirma explicitamente a eternidade; DS 801 conclui na página 313 do PDF.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 486,
+          "secao": "Livro V, §4",
+          "localizador": "The Reality of Hell",
+          "nota": "O inferno existe para os que morrem em pecado mortal; sua pena é eterna."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 312,
+          "pagina_final_pdf": 313,
+          "secao": "DS 801 — Latrão IV, Firmiter",
+          "numero_ds": "801",
+          "localizador": "801",
+          "nota": "Professa a encarnação, paixão, ressurreição, ascensão, volta para o juízo, ressurreição de todos e a diferença entre pena eterna e glória eterna. O final continua na página seguinte."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 353,
+          "pagina_final_pdf": 353,
+          "secao": "DS 1002 — Bento XII, Benedictus Deus",
+          "numero_ds": "1002",
+          "localizador": "1002",
+          "nota": "Afirma a sorte dos que morrem em pecado mortal atual e o comparecimento corporal de todos perante Cristo no dia do juízo."
+        },
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "secao": "Livro V, §4, eternidade",
+          "localizador": "The punishment of Hell lasts for all eternity",
+          "nota": "Afirma explicitamente a duração eterna da pena.",
+          "pagina_pdf": 488,
+          "pagina_final_pdf": 488
+        }
+      ]
+    },
+    {
+      "id": "purgatorio_existencia",
+      "grupo": "Últimas coisas",
+      "titulo": "Purgatório como purificação",
+      "proposicao": "As almas dos que morrem no amor de Deus e ainda precisam de purificação são purificadas após a morte.",
+      "limite": "Distinguir a afirmação da purificação das teorias sobre sua modalidade. A página 492 de Ott observa que os concílios falam de penas purificadoras sem definir um fogo físico.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 489,
+          "secao": "Livro V, §5",
+          "localizador": "enter Purgatory",
+          "nota": "As almas dos que morrem no amor de Deus e ainda precisam de purificação são purificadas após a morte."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 388,
+          "pagina_final_pdf": 388,
+          "secao": "DS 1304 — Florença, Laetentur caeli",
+          "numero_ds": "1304",
+          "localizador": "1304",
+          "nota": "Afirma a purificação após a morte dos que falecem no amor de Deus sem ter completado a satisfação e a ajuda dos sufrágios dos fiéis."
+        },
+        {
+          "fonte": "ott",
+          "tipo": "explicacao_complementar",
+          "secao": "Livro V, §5, natureza das penas",
+          "localizador": "purifying punishments",
+          "nota": "Distingue as penas purificadoras afirmadas pelos concílios da hipótese de um fogo físico.",
+          "pagina_pdf": 492,
+          "pagina_final_pdf": 492
+        }
+      ]
+    },
+    {
+      "id": "volta_cristo",
+      "grupo": "Últimas coisas",
+      "titulo": "Segunda vinda de Cristo",
+      "proposicao": "Cristo voltará em glória no fim do mundo para julgar.",
+      "limite": "A afirmação não oferece uma data para a segunda vinda; a investigação do tempo da parusia deve preservar esse limite.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 492,
+          "secao": "Livro V, §6",
+          "localizador": "Christ will come again in glory",
+          "nota": "Cristo voltará em glória no fim do mundo para julgar."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 312,
+          "pagina_final_pdf": 313,
+          "secao": "DS 801 — Latrão IV, Firmiter",
+          "numero_ds": "801",
+          "localizador": "801",
+          "nota": "Professa a encarnação, paixão, ressurreição, ascensão, volta para o juízo, ressurreição de todos e a diferença entre pena eterna e glória eterna. O final continua na página seguinte."
+        }
+      ]
+    },
+    {
+      "id": "ressurreicao_mortos",
+      "grupo": "Últimas coisas",
+      "titulo": "Ressurreição dos mortos",
+      "proposicao": "Todos os mortos ressuscitarão corporalmente no último dia.",
+      "limite": "Distinguir a identidade do ressuscitado das hipóteses sobre composição material do corpo; não confundir ressurreição com simples imortalidade da alma.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 495,
+          "secao": "Livro V, §7",
+          "localizador": "All the dead will rise again",
+          "nota": "Todos os mortos ressuscitarão corporalmente no último dia."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 312,
+          "pagina_final_pdf": 313,
+          "secao": "DS 801 — Latrão IV, Firmiter",
+          "numero_ds": "801",
+          "localizador": "801",
+          "nota": "Professa a encarnação, paixão, ressurreição, ascensão, volta para o juízo, ressurreição de todos e a diferença entre pena eterna e glória eterna. O final continua na página seguinte."
+        }
+      ]
+    },
+    {
+      "id": "juizo_universal",
+      "grupo": "Últimas coisas",
+      "titulo": "Juízo universal",
+      "proposicao": "Cristo julgará todos os seres humanos na sua segunda vinda.",
+      "limite": "Distinguir o juízo universal do juízo particular. A referência inclui prestação de contas das ações e a dimensão corporal do comparecimento.",
+      "referencias": [
+        {
+          "fonte": "ott",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 499,
+          "secao": "Livro V, §8",
+          "localizador": "Christ, on His second coming, will judge all men",
+          "nota": "Cristo julgará todos os seres humanos na sua segunda vinda."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 353,
+          "pagina_final_pdf": 353,
+          "secao": "DS 1002 — Bento XII, Benedictus Deus",
+          "numero_ds": "1002",
+          "localizador": "1002",
+          "nota": "Afirma a sorte dos que morrem em pecado mortal atual e o comparecimento corporal de todos perante Cristo no dia do juízo."
+        },
+        {
+          "fonte": "denzinger",
+          "tipo": "afirmacao_explicita",
+          "pagina_pdf": 312,
+          "pagina_final_pdf": 313,
+          "secao": "DS 801 — Latrão IV, Firmiter",
+          "numero_ds": "801",
+          "localizador": "801",
+          "nota": "Professa a encarnação, paixão, ressurreição, ascensão, volta para o juízo, ressurreição de todos e a diferença entre pena eterna e glória eterna. O final continua na página seguinte."
+        }
+      ]
+    }
+  ]
+}

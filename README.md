@@ -47,12 +47,15 @@ Comandos básicos de exploração no Prolog:
 
 ## ✦ Documentação do Projeto
 
+Para editar textos, fontes e bases pela interface local, execute `python3 tools/editor_local/servidor.py` e abra **http://127.0.0.1:8765/editor/**. Consulte o [guia do editor local](docs/editor_local.md).
+
 Para evitar que este README ficasse extenso, a documentação detalhada foi dividida na pasta `docs/`. Acesse os guias abaixo para se aprofundar:
 
 - **[Visão do Autor](docs/VISAO_DO_AUTOR.md)**: As idealizações, ideias originais e anotações do autor humano deste projeto.
 - **[Arquitetura e Relações](docs/arquitetura.md)**: O design da base de dados, diagramas UML, inversão de dependência e como as tabelas de associação funcionam no modelo lógico.
 - **[Sistema Causal e Hierarquia](docs/sistema_causal.md)**: Explicação completa dos 3 níveis: Axiomas, Fundamentos e Dogmas. Mostra como o rastreamento lógico funciona passo a passo.
 - **[Guia de Contribuição e Modelagem](docs/guia_contribuicao.md)**: Tutorial detalhado sobre como inserir novos versículos, dogmas, objeções e resoluções na base de conhecimento.
+- **[Referências dos Livros por Dogma](docs/referencias_dogmas/README.md)**: Fichas dos 44 dogmas com passagens de Ott, Denzinger e textos locais, links às páginas e notas de contexto para estudo.
 - **[Deployment e JSON](docs/deployment.md)**: Detalhes de como o script exporta os dados do Prolog para JSON para serem consumidos pela interface Web interativa no GitHub Pages.
 - **[Trabalhos Correlatos e Estado da Arte](docs/trabalhos_correlatos.md)**: Levantamento sistemático da literatura acadêmica, Teologia Analítica, Metafísica Computacional, Círculo de Cracóvia e aplicação de Ontologias Formais (UFES/NEMO).
 - **[Magisterium API](docs/magisterium_api.md)**: Como usar a API REST do Magisterium como ferramenta auxiliar de pesquisa.
