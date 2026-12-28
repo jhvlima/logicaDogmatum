@@ -11,6 +11,8 @@
 :- use_module(library(http/json)).
 :- endif.
 
+:- dynamic tipo_fonte_magisterial/2.
+
 % tracar_dogma(+DogmaId, -Veredito, -ProvaDict)
 % Retorna um dict com dogma, nome, significado, definicao_dogmatica,
 % pressupostos_assentimento, revelacoes_base, sustentacao, axiomas, objecoes,
@@ -49,6 +51,7 @@ tracar_dogma(DogmaId, Veredito, ProvaDict) :-
     axiomas_dicts(DogmaId, Axiomas),
 
     determine_veredito(DogmaId, _{biblicos:Biblicos, objecoes:Objecoes}, Veredito),
+    status_objecoes(DogmaId, StatusObjecoes),
     ProvaDict = _{
         dogma:DogmaId,
         nome:Nome,
@@ -60,6 +63,7 @@ tracar_dogma(DogmaId, Veredito, ProvaDict) :-
         axiomas:Axiomas,
         referencias_magisteriais:ReferenciasMagisteriais,
         objecoes:Objecoes,
+        status_objecoes:StatusObjecoes,
         veredito:Veredito
     }.
 
@@ -78,6 +82,7 @@ referencias_magisteriais(DogmaId, Referencias) :-
         ( dogma_fonte(DogmaId, FonteId, Papel, Nota),
           status_revisao(FonteId, aprovado_manual),
           fonte_magisterial(FonteId, Titulo, Autor, Ano, Referencia, UrlPublica),
+          inferir_tipo_fonte(FonteId, Titulo, TipoFonte),
           findall(CitReferencia-TextoCurto,
               citacao_fonte(FonteId, CitReferencia, TextoCurto),
               Citacoes),
@@ -90,11 +95,29 @@ referencias_magisteriais(DogmaId, Referencias) :-
               referencia:Referencia,
               url:UrlPublica,
               papel:Papel,
+              tipo_fonte:TipoFonte,
+              status_revisao:aprovado_manual,
               nota:Nota,
               citacoes:CitacaoDicts
           }
         ),
         Referencias).
+
+inferir_tipo_fonte(FonteId, _Titulo, Tipo) :-
+    tipo_fonte_magisterial(FonteId, Tipo), !.
+inferir_tipo_fonte(_FonteId, Titulo, Tipo) :-
+    ( atom(Titulo) -> TituloAtom = Titulo ; atom_string(TituloAtom, Titulo) ),
+    downcase_atom(TituloAtom, Lower),
+    (   sub_atom(Lower, _, _, _, catecismo) -> Tipo = catecismo
+    ;   sub_atom(Lower, _, _, _, concil) -> Tipo = definicao_conciliar
+    ;   ( sub_atom(Lower, _, _, _, enciclica)
+        ; sub_atom(Lower, _, _, _, bula)
+        ; sub_atom(Lower, _, _, _, constituicao) ) -> Tipo = ensinamento_pontificio
+    ;   ( sub_atom(Lower, _, _, _, denzinger)
+        ; sub_atom(Lower, _, _, _, ott)
+        ; sub_atom(Lower, _, _, _, compendio) ) -> Tipo = compendio
+    ;   Tipo = referencia_teologica
+    ).
 
 citacao_dict(Referencia-TextoCurto, _{referencia:Referencia, texto:TextoCurto}).
 

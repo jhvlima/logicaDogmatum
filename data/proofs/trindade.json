@@ -3,7 +3,7 @@
   "definicao_dogmatica": {
     "conexao_revelacao":"Verdade contida na Revelacao e proposta pela Igreja como misterio central da fe crista.",
     "fonte_aprovada":true,
-    "fonte_id":"mag_trindade_catecismo_232",
+    "fonte_id":"mag_trindade_catecismo_253_254",
     "grau":"definitivo",
     "texto":"Um so Deus subsiste em tres Pessoas distintas: Pai, Filho e Espirito Santo."
   },
@@ -25,22 +25,22 @@
       "argumento":"monarquianismo_dinamico",
       "periodo_heresia":"Século II-III",
       "resolucao": {
-	"texto":"A unidade divina é de natureza, não de número. São três Pessoas em uma única Substância. Deuteronômio 6:4 expressa monoteísmo, não monarquismo."
+	"texto":"A unidade divina é a unidade da única essência divina, não uma semelhança de natureza entre três indivíduos. Contra o monarquianismo dinâmico (que reduzia Cristo a um homem adotado ou revestido de força divina), a fé católica professa que o Pai, o Filho e o Espírito Santo são três Pessoas realmente distintas e um só Deus (cf. CIC §§ 253–254; Dt 6,4)."
       },
       "resolvida":true,
-      "suporte_argumento":"Tertuliano e teólogos do século II-III",
+      "suporte_argumento":"Teódoto de Bizâncio e Paulo de Samósata (séc. II–III)",
       "tipo_heresia":"Monarquianismo Dinâmico",
       "versiculo":"passagem(deuteronomio,6,4)"
     },
     {
       "argumento":"tritheismo",
-      "periodo_heresia":"Diversos períodos",
+      "periodo_heresia":"Século VI–XI",
       "resolucao": {
 	"texto":"As três Pessoas não dividem a substância divina; cada uma é integralmente Deus. A operação é una ad extra; ad intra há relações reais distintas."
       },
       "resolvida":true,
-      "suporte_argumento":"Crítica protestante (séc. XVI-XVII)",
-      "tipo_heresia":"Tritheismo",
+      "suporte_argumento":"João Filopono (séc. VI), Roscelino de Compiègne (séc. XI) e críticas antitrinitárias",
+      "tipo_heresia":"Triteísmo",
       "versiculo":"passagem('1_corintios',8,6)"
     },
     {
@@ -93,14 +93,38 @@
       "autor":"Igreja Catolica",
       "citacoes": [
 	{
+	  "referencia":"253",
+	  "texto":"A Trindade é una. Nós não confessamos três deuses, mas um só Deus em três pessoas: \"a Trindade consubstancial\". As pessoas divinas não dividem entre Si a divindade única: cada uma delas é Deus por inteiro."
+	},
+	{
+	  "referencia":"254",
+	  "texto":"As pessoas divinas são realmente distintas entre Si. \"Pai\", \"Filho\", \"Espírito Santo\" não são meros nomes que designam modalidades do ser divino, porque são realmente distintos entre Si."
+	}
+      ],
+      "id":"mag_trindade_catecismo_253_254",
+      "nota":"Enuncia expressamente a unidade da Trindade, a integridade da divindade em cada Pessoa e a distinção real entre as Pessoas divinas.",
+      "papel":"definicao",
+      "referencia":"253-254",
+      "status_revisao":"aprovado_manual",
+      "tipo_fonte":"catecismo",
+      "titulo":"Catecismo da Igreja Catolica",
+      "url":"https://www.vatican.va/archive/cathechism_po/index_new/p1s2cap1_198-421_po.html"
+    },
+    {
+      "ano":"1992",
+      "autor":"Igreja Catolica",
+      "citacoes": [
+	{
 	  "referencia":"232",
 	  "texto":"Os cristãos são batizados em nome do Pai e do Filho e do Espírito Santo."
 	}
       ],
       "id":"mag_trindade_catecismo_232",
-      "nota":"Fonte aprovada manualmente para introduzir a doutrina trinitaria no Catecismo.",
-      "papel":"definicao",
+      "nota":"Apresenta a fórmula batismal trinitária na introdução do Catecismo sobre a Santíssima Trindade.",
+      "papel":"explicacao",
       "referencia":"232",
+      "status_revisao":"aprovado_manual",
+      "tipo_fonte":"catecismo",
       "titulo":"Catecismo da Igreja Catolica",
       "url":"https://www.vatican.va/archive/cathechism_po/index_new/p1s2cap1_198-421_po.html"
     }
@@ -129,6 +153,7 @@
     }
   ],
   "significado":"Um so Deus subsiste em tres Pessoas distintas: Pai, Filho e Espirito Santo.",
+  "status_objecoes":"objecoes_registradas_resolvidas",
   "sustentacao": {
     "axioma":"O Verbo era Deus (Joao 1:1) e a formula batismal (Mt 28:19) indicam a pluralidade de Pessoas na Unidade de Deus.",
     "biblicos": ["passagem(joao,1,1)", "passagem(mateus,28,19)" ],

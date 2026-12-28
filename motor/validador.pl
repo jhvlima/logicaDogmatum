@@ -3,6 +3,8 @@
 % DESCRIÇÃO: Regras lógicas para validar a consistência dos dogmas.
 % ==============================================================================
 
+:- dynamic pesquisa_objecoes/2.
+
 % Regra 1: Identifica se existe alguma objeção SEM resolução para o dogma.
 % Isso é o que chamamos de "Heresia não tratada" ou "Falha Lógica".
 falha_encontrada(Dogma, Argumento, Ref) :-
@@ -122,6 +124,28 @@ veredito_calculado(Dogma, incompleto) :-
     dados_parciais(Dogma), !.
 
 veredito_calculado(_, nao_modelado).
+
+% status_objecoes(?Dogma, ?Status)
+% Distingue ausência de pesquisa, pesquisa concluída sem objeções registradas,
+% objeções pendentes e objeções com resolução cadastrada.
+status_objecoes(Dogma, Status) :-
+    (   var(Dogma)
+    ->  dogma(Dogma, _)
+    ;   true
+    ),
+    status_objecoes_calculado(Dogma, Calculado),
+    Status = Calculado.
+
+status_objecoes_calculado(Dogma, objecoes_registradas_pendentes) :-
+    falha_encontrada(Dogma, _, _), !.
+
+status_objecoes_calculado(Dogma, objecoes_registradas_resolvidas) :-
+    tem_objecoes(Dogma), !.
+
+status_objecoes_calculado(Dogma, objecoes_pesquisadas_nao_registradas) :-
+    pesquisa_objecoes(Dogma, concluida), !.
+
+status_objecoes_calculado(_, objecoes_nao_pesquisadas).
 
 % Regra Auxiliar: Explica por que falhou (para o usuário ver)
 diagnostico(Dogma) :-

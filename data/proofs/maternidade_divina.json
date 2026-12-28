@@ -62,6 +62,8 @@
       "nota":"Fonte aprovada manualmente para a Maternidade Divina de Maria.",
       "papel":"definicao",
       "referencia":"495",
+      "status_revisao":"aprovado_manual",
+      "tipo_fonte":"catecismo",
       "titulo":"Catecismo da Igreja Catolica",
       "url":"https://www.vatican.va/archive/cathechism_po/index_new/p1s2cap2_422-682_po.html"
     }
@@ -83,6 +85,7 @@
     }
   ],
   "significado":"Maria e verdadeiramente Mae de Deus (Theotokos), tendo gerado em carne o Verbo que e Deus.",
+  "status_objecoes":"objecoes_nao_pesquisadas",
   "sustentacao": {
     "axioma":"",
     "biblicos": ["passagem(lucas,1,43)" ],

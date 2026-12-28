@@ -5,6 +5,13 @@
 % ======================================================================
 
 % Carrega as bases e o motor
+:- dynamic dogma/2.
+:- dynamic definicao_dogmatica/5.
+:- dynamic fonte_magisterial/6.
+:- dynamic status_revisao/2.
+:- dynamic objecao/3.
+:- dynamic resolucao/2.
+:- use_module(library(dif)).
 :- consult('../main.pl').
 
 % ======================================================================
@@ -26,6 +33,11 @@ main :-
     test11,
     test12,
     test13,
+    test14,
+    test15,
+    test16,
+    test17,
+    test18,
     write('=== TODOS OS TESTES PASSARAM ==='), nl,
     halt.
 
@@ -178,6 +190,92 @@ test13 :-
     get_dict(axiomas, ProvaSemAxiomas, []),
     % Toda justificativa da base aponta para axioma e dogma que existem.
     \+ integridade_erro(justificativa_invalida(_, _)),
+    write('PASSOU'), nl.
+
+% Teste 14: Dossiê exemplar da Trindade usa CIC 253-254 como definição,
+%           mantém CIC 232 como explicação e exporta metadados de procedência.
+test14 :-
+    write('Teste 14: Dossie exemplar da Trindade (CIC 253-254 e 232)... '),
+    tracar_dogma(trindade, definicao_magisterial_resistente, Prova),
+    get_dict(definicao_dogmatica, Prova, Def),
+    get_dict(fonte_id, Def, mag_trindade_catecismo_253_254),
+    get_dict(status_objecoes, Prova, objecoes_registradas_resolvidas),
+    get_dict(referencias_magisteriais, Prova, Refs),
+    member(RefDef, Refs),
+    get_dict(id, RefDef, mag_trindade_catecismo_253_254),
+    get_dict(papel, RefDef, definicao),
+    get_dict(tipo_fonte, RefDef, catecismo),
+    get_dict(status_revisao, RefDef, aprovado_manual),
+    member(RefExp, Refs),
+    get_dict(id, RefExp, mag_trindade_catecismo_232),
+    get_dict(papel, RefExp, explicacao),
+    write('PASSOU'), nl.
+
+% Teste 15: Definição aprovada sem objeções nunca vira "resistente", e distingue
+%           objeções não pesquisadas de pesquisa concluída sem registros.
+test15 :-
+    write('Teste 15: Definicao sem objecoes e status de pesquisa... '),
+    tracar_dogma(maternidade_divina, definicao_magisterial_presente, ProvaAntes),
+    get_dict(status_objecoes, ProvaAntes, objecoes_nao_pesquisadas),
+    setup_call_cleanup(
+        assertz(pesquisa_objecoes(maternidade_divina, concluida)),
+        ( tracar_dogma(maternidade_divina, VereditoDepois, ProvaDepois),
+          VereditoDepois = definicao_magisterial_presente,
+          get_dict(status_objecoes, ProvaDepois, objecoes_pesquisadas_nao_registradas) ),
+        retractall(pesquisa_objecoes(maternidade_divina, concluida))
+    ),
+    write('PASSOU'), nl.
+
+% Teste 16: Objeção sem resolução gera falha_encontrada, conflito_nos_dados
+%           e status objecoes_registradas_pendentes.
+test16 :-
+    write('Teste 16: Objecao sem resolucao detectada... '),
+    D = teste_tmp_obj_pendente,
+    Arg = arg_tmp_sem_resposta,
+    setup_call_cleanup(
+        ( assertz(dogma(D, 'Dogma Temporario')),
+          assertz(definicao_dogmatica(D, 'Texto.', mag_trindade_catecismo_253_254, definitivo, 'Conexao.')),
+          assertz(objecao(D, passagem(joao, 1, 1), Arg)) ),
+        ( falha_encontrada(D, Arg, passagem(joao, 1, 1)),
+          veredito_modelagem(D, conflito_nos_dados),
+          status_objecoes(D, objecoes_registradas_pendentes) ),
+        ( retractall(objecao(D, _, Arg)),
+          retractall(definicao_dogmatica(D, _, _, _, _)),
+          retractall(dogma(D, _)) )
+    ),
+    write('PASSOU'), nl.
+
+% Teste 17: Fonte sem status aprovado_manual falha fonte_aprovada e gera
+%           integridade_erro(definicao_sem_fonte_aprovada/2).
+test17 :-
+    write('Teste 17: Fonte sem revisao manual falha integridade... '),
+    D = teste_tmp_fonte_pendente,
+    F = fonte_tmp_nao_revisada,
+    setup_call_cleanup(
+        ( assertz(dogma(D, 'Dogma Temporario Fonte')),
+          assertz(fonte_magisterial(F, 'Fonte Teste', 'Autor', '2026', '1', 'https://example.org/fonte')),
+          assertz(definicao_dogmatica(D, 'Texto.', F, definitivo, 'Conexao.')) ),
+        ( \+ fonte_aprovada(F),
+          integridade_erro(definicao_sem_fonte_aprovada(D, F)),
+          veredito_modelagem(D, conflito_nos_dados) ),
+        ( retractall(definicao_dogmatica(D, _, F, _, _)),
+          retractall(fonte_magisterial(F, _, _, _, _, _)),
+          retractall(dogma(D, _)) )
+    ),
+    write('PASSOU'), nl.
+
+% Teste 18: status_objecoes/2 enumera todos os dogmas 1-para-1, e dif/2
+%           preserva restrição de desigualdade com variáveis livres.
+test18 :-
+    write('Teste 18: Variaveis livres (status_objecoes e dif/2)... '),
+    forall(dogma(Id, _), findall(S, status_objecoes(Id, S), [_])),
+    findall(Id, dogma(Id, _), Dogmas),
+    findall(Id, status_objecoes(Id, _), Percorridos),
+    msort(Dogmas, Ordenados),
+    msort(Percorridos, Ordenados),
+    \+ (X1 \= Y1, X1 = pai, Y1 = filho),
+    ( dif(X2, Y2), X2 = pai, Y2 = filho ),
+    \+ ( dif(X3, Y3), X3 = pai, Y3 = pai ),
     write('PASSOU'), nl.
 
 :- initialization(main).
