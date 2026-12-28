@@ -55,16 +55,18 @@
             trinity: {
                 file: 'modelo_trindade.pl',
                 code: `% --- FATOS (Axiomas do exemplo) ---\nsubstancia(divina).\npessoa(pai).\npessoa(filho).\npessoa(espirito_santo).\n\npossui_substancia(pai, divina).\npossui_substancia(filho, divina).\npossui_substancia(espirito_santo, divina).\n\n% --- REGRAS ---\ne_deus(X) :- pessoa(X), possui_substancia(X, divina).\nconsubstancial(X, Y) :- pessoa(X), pessoa(Y), possui_substancia(X, S), possui_substancia(Y, S).\ndistinto(X, Y) :- X \\= Y.`,
+                note: 'Nota didática: este exemplo simplifica a relação entre Pessoa e essência para apresentar a sintaxe do Prolog. O predicado possui_substancia/2 não sugere três indivíduos que dividem uma natureza comum (cf. CIC § 253: cada Pessoa é Deus inteiro). A consulta com findall/3 conta apenas os fatos cadastrados neste trecho; e \\=/2 em distinto/2 pressupõe termos já fornecidos (com variáveis livres, recorre-se a dif/2 ou a geradores de domínio).',
                 queries: [
                     { text: 'O Filho é Deus?', query: '?- e_deus(filho).', result: 'true.', explanation: 'A regra e_deus/1 é satisfeita porque filho é pessoa e possui a substância divina.' },
-                    { text: 'O Pai e o Filho são distintos?', query: '?- distinto(pai, filho).', result: 'true.', explanation: 'Os átomos pai e filho são distintos no universo de discurso (\\=).' },
-                    { text: 'O Pai e o Filho são consubstanciais?', query: '?- consubstancial(pai, filho).', result: 'true.', explanation: 'Ambos compartilham a mesma e única substância divina.' },
-                    { text: 'Quantas substâncias divinas existem?', query: '?- findall(S, substancia(S), L), length(L, N).', result: 'L = [divina], N = 1.', explanation: 'Retorna N = 1, preservando a unidade de Deus sem politeísmo.' }
+                    { text: 'O Pai e o Filho são distintos?', query: '?- distinto(pai, filho).', result: 'true.', explanation: 'Os átomos pai e filho já estão instanciados e não unificam (\\=). Com variáveis ainda livres, \\=/2 não gera pares — seria preciso usar dif/2 ou gerar pessoa/1 antes.' },
+                    { text: 'O Pai e o Filho são consubstanciais?', query: '?- consubstancial(pai, filho).', result: 'true.', explanation: 'No exemplo didático, ambos vinculam-se ao mesmo átomo divina. Teologicamente, cada Pessoa é a única essência divina por inteiro (CIC § 253).' },
+                    { text: 'Quantas substâncias divinas existem?', query: '?- findall(S, substancia(S), L), length(L, N).', result: 'L = [divina], N = 1.', explanation: 'Conta quantas soluções para substancia/1 existem nos fatos deste exemplo (N = 1). Trata-se de contagem em mundo fechado sobre a base local, não de demonstração filosófica da unicidade divina.' }
                 ]
             },
             hypostatic: {
                 file: 'modelo_uniao_hipostatica.pl',
                 code: `% --- FATOS ---\npessoa(jesus).\nnatureza(divina).\nnatureza(humana).\npossui_natureza(jesus, divina).\npossui_natureza(jesus, humana).\n\npropriedade(divina, eterno).\npropriedade(humana, mortal).\n\n% --- REGRAS ---\npode_fazer(jesus, Acao) :-\n    possui_natureza(jesus, Nat),\n    acao_possivel(Nat, Acao).\nacao_possivel(divina, perdoar_pecados).\nacao_possivel(humana, sofrer_na_cruz).`,
+                note: 'Nota didática: micro-modelo ilustrativo para demonstrar regras sobre operações atribuídas a cada natureza de Cristo em uma única Pessoa; não esgota a teologia de Calcedônia.',
                 queries: [
                     { text: 'Jesus pode perdoar pecados?', query: '?- pode_fazer(jesus, perdoar_pecados).', result: 'true.', explanation: 'Operação própria da natureza divina de Cristo.' },
                     { text: 'Jesus pode sofrer na cruz?', query: '?- pode_fazer(jesus, sofrer_na_cruz).', result: 'true.', explanation: 'Operação própria da natureza humana de Cristo.' },
@@ -74,6 +76,7 @@
             baptism: {
                 file: 'modelo_batismo.pl',
                 code: `% --- ESTADO INICIAL ---\nhumano(joao).\npossui_pecado(P, original) :- humano(P), \\+ batizado(P).\n\n% --- REGRA SACRAMENTAL ---\nremove_pecado(joao) :- assertz(batizado(joao)).`,
+                note: 'Nota didática: ilustra mudança de estado em Prolog com negação por falha (\\+) e assertz/1; não pretende formalizar exaustivamente a graça sacramental.',
                 queries: [
                     { text: 'João possui pecado original (antes)?', query: '?- possui_pecado(joao, original).', result: 'true.', explanation: 'Pois ainda não foi registrado o fato batizado(joao).' },
                     { text: 'Administrar o batismo a João.', query: '?- remove_pecado(joao).', result: 'true.', explanation: 'Acrescenta dinamicamente batizado(joao) à base.' },
@@ -84,6 +87,7 @@
 
         const labFileEl = document.getElementById('lab-filename');
         const labCodeEl = document.getElementById('prolog-code-display');
+        const labNoteEl = document.getElementById('lab-note');
         const labQueriesEl = document.getElementById('queries-container');
         const labResultEl = document.getElementById('result-display');
         const labButtons = document.querySelectorAll('.lab-case-btn');
@@ -93,6 +97,7 @@
             if (!c) return;
             labFileEl.textContent = c.file;
             labCodeEl.textContent = c.code;
+            if (labNoteEl) labNoteEl.textContent = c.note || '';
             labQueriesEl.replaceChildren();
             c.queries.forEach((q) => {
                 const btn = document.createElement('button');
@@ -224,6 +229,32 @@
             nao_modelado: 'Ainda não modelado',
             conflito_nos_dados: 'Conflito nos dados'
         };
+        const verdictExplanations = {
+            definicao_magisterial_resistente: 'O que este resultado significa: a definição e as objeções cadastradas atendem às regras atuais de documentação do projeto. Ele não demonstra, por si só, a consistência de toda a doutrina nem garante que todas as objeções possíveis foram examinadas.',
+            definicao_magisterial_presente: 'O que este resultado significa: há definição com fonte magisterial conferida manualmente, mas ainda não há objeções cadastradas neste dogma.',
+            incompleto: 'O que este resultado significa: há registros parciais, mas ainda falta uma definição com fonte magisterial conferida manualmente.',
+            nao_modelado: 'O que este resultado significa: este enunciado ainda não foi documentado na base; isso descreve o estado da modelagem, nunca uma negação da doutrina.',
+            conflito_nos_dados: 'O que este resultado significa: foi detectada inconsistência estrutural ou objeção cadastrada sem resolução revisada.'
+        };
+        const sourceTypeLabels = {
+            catecismo: 'Catecismo',
+            definicao_conciliar: 'Definição conciliar',
+            ensinamento_pontificio: 'Ensinamento pontifício',
+            compendio: 'Compêndio',
+            referencia_teologica: 'Referência teológica'
+        };
+        const sourceRoleLabels = {
+            definicao: 'Definição',
+            explicacao: 'Explicação',
+            fundamento_biblico: 'Fundamento bíblico',
+            contexto_historico: 'Contexto histórico'
+        };
+        const objectionStatusLabels = {
+            objecoes_nao_pesquisadas: 'Objeções ainda não pesquisadas',
+            objecoes_pesquisadas_nao_registradas: 'Pesquisa concluída sem objeções registradas',
+            objecoes_registradas_pendentes: 'Há objeções pendentes de resolução',
+            objecoes_registradas_resolvidas: 'Objeções registradas com resposta'
+        };
 
         async function loadReadingRoom(proofId) {
             readingRoomEl.innerHTML = '<p class="editorial-prose italic text-ink-muted">Carregando folha de leitura…</p>';
@@ -251,18 +282,19 @@
                                     <span class="font-mono text-xs text-ink-muted">id: ${esc(p.dogma)}</span>
                                 </div>
                                 <h4 class="font-display text-3xl sm:text-4xl font-semibold text-ink leading-tight">${esc(p.nome)}</h4>
+                                ${verdictExplanations[p.veredito] ? `<p class="text-xs text-ink-muted leading-relaxed border-l-2 border-rule pl-3">${esc(noStraggler(verdictExplanations[p.veredito]))}</p>` : ''}
                             </header>
 
                             ${def.texto ? `
                             <section class="callout-gold p-6 space-y-2.5">
-                                <div class="folio-label text-xs text-[#6e5013]">Definição Dogmática · ${esc(def.grau || '—')}</div>
+                                <div class="folio-label text-xs text-[#6e5013]">Formulação do projeto · Definição Dogmática · ${esc(def.grau || '—')}</div>
                                 <p class="editorial-prose text-[1.18rem] text-ink leading-relaxed">${esc(noStraggler(def.texto))}</p>
                                 ${def.conexao_revelacao ? `<p class="text-sm text-ink-muted leading-relaxed">${esc(noStraggler(def.conexao_revelacao))}</p>` : ''}
                             </section>` : ''}
 
                             ${refs.length ? `
                             <section class="space-y-4">
-                                <h5 class="folio-label text-xs text-ink-muted">Fonte Magisterial Aprovada</h5>
+                                <h5 class="folio-label text-xs text-ink-muted">Texto magisterial · Fontes Conferidas Manualmente</h5>
                                 ${refs.map((r) => `
                                     <div class="space-y-2 pb-4 border-b border-rule last:border-b-0">
                                         <div class="font-display text-xl font-semibold text-ink">
@@ -270,14 +302,22 @@
                                                 ? `<a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer" class="underline decoration-abbey/40 hover:text-rubric">${esc(r.titulo)} (${esc(r.referencia)}) ↗</a>`
                                                 : `${esc(r.titulo)} (${esc(r.referencia)})`}
                                         </div>
-                                        <div class="folio-label text-xs text-ink-muted">${esc(r.autor)} · ${esc(r.ano)} · ${esc(r.papel)}</div>
-                                        ${(r.citacoes || []).map((c) => `<blockquote class="editorial-prose italic text-ink border-l border-rubric pl-4 my-2">«${esc(noStraggler(c.texto))}»</blockquote>`).join('')}
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            ${r.tipo_fonte ? `<span class="badge-marian">${esc(sourceTypeLabels[r.tipo_fonte] || r.tipo_fonte)}</span>` : ''}
+                                            ${r.papel ? `<span class="badge-gold">${esc(sourceRoleLabels[r.papel] || r.papel)}</span>` : ''}
+                                            ${r.status_revisao === 'aprovado_manual' ? `<span class="badge-abbey">Conferida manualmente</span>` : ''}
+                                        </div>
+                                        <div class="folio-label text-xs text-ink-muted">${esc(r.autor)} · ${esc(r.ano)}</div>
+                                        ${(r.citacoes || []).map((c) => `<blockquote class="editorial-prose italic text-ink border-l border-rubric pl-4 my-2">«${esc(noStraggler(c.texto))}»${c.referencia ? ` <span class="not-italic font-mono text-xs text-ink-muted">(§ ${esc(c.referencia)})</span>` : ''}</blockquote>`).join('')}
                                     </div>
                                 `).join('')}
                             </section>` : ''}
 
                             <section class="space-y-3">
-                                <h5 class="folio-label text-xs text-ink-muted">Objeções &amp; Resoluções (${resolvedCount}/${objs.length})</h5>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h5 class="folio-label text-xs text-ink-muted">Objeções &amp; Resoluções (${resolvedCount}/${objs.length})</h5>
+                                    ${p.status_objecoes ? `<span class="${p.status_objecoes === 'objecoes_registradas_resolvidas' ? 'badge-abbey' : 'badge-gold'}">${esc(objectionStatusLabels[p.status_objecoes] || p.status_objecoes)}</span>` : ''}
+                                </div>
                                 ${objs.length
                                     ? `<div class="divide-y divide-rule border-t border-b border-rule">${objs.map((o) => `
                                         <details class="monograph-note py-1">
@@ -285,9 +325,12 @@
                                                 <span>${esc(o.tipo_heresia || o.argumento)} <span class="font-normal text-ink-muted">(${esc(o.periodo_heresia || '—')})</span></span>
                                                 <span class="disc-sign font-mono text-base text-rubric shrink-0" aria-hidden="true"></span>
                                             </summary>
-                                            <p class="editorial-prose text-[0.98rem] text-ink-muted pb-4 pr-6">${esc(noStraggler(o.resolucao?.texto || 'Sem resolução cadastrada.'))}</p>
+                                            <div class="pb-4 pr-6 space-y-1.5">
+                                                ${o.suporte_argumento ? `<p class="text-xs text-ink-muted"><strong class="font-semibold text-ink">Fonte/contexto da objeção:</strong> ${esc(noStraggler(o.suporte_argumento))}</p>` : ''}
+                                                <p class="editorial-prose text-[0.98rem] text-ink-muted">${esc(noStraggler(o.resolucao?.texto || 'Sem resolução cadastrada.'))}</p>
+                                            </div>
                                         </details>`).join('')}</div>`
-                                    : '<p class="editorial-prose italic text-ink-muted text-sm">Nenhuma objeção registrada para este dogma até o momento.</p>'}
+                                    : `<p class="editorial-prose italic text-ink-muted text-sm">${esc(objectionStatusLabels[p.status_objecoes] || 'Nenhuma objeção registrada para este dogma até o momento.')}</p>`}
                             </section>
 
                             <div class="pt-2">

@@ -387,6 +387,7 @@
                     <p class="editorial-prose text-[#e7e2d6] max-w-[65ch]">
                         ${esc(noStraggler(summaryText))}
                     </p>
+                    ${EXPLICACAO_VEREDITO[data.veredito] ? `<p class="text-xs text-[#d8e2dc] leading-relaxed border-l-2 border-[#e8c982] pl-3 max-w-[65ch]">${esc(noStraggler(EXPLICACAO_VEREDITO[data.veredito]))}</p>` : ''}
                 </div>
             `;
 
@@ -399,6 +400,7 @@
                     </div>
                     <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Definição Magisterial</h3>
                     <div class="callout-gold p-5 sm:p-6 space-y-3">
+                        <span class="folio-label text-[11px] text-[#6e5013] block">Formulação editorial do projeto vinculada à fonte magisterial abaixo</span>
                         <p class="editorial-prose text-[1.16rem] text-ink font-medium leading-relaxed">${esc(noStraggler(def.texto))}</p>
                         <div class="flex flex-wrap gap-2 pt-1">
                             ${def.grau ? `<span class="badge-abbey">${esc(String(def.grau).replace(/_/g, ' '))}</span>` : ''}
@@ -530,9 +532,14 @@
                     html += `
                         <article class="border border-rule bg-paper">
                             <div class="p-5 border-b border-rule flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-                                <div class="space-y-1">
+                                <div class="space-y-1.5">
                                     <p class="font-display text-xl font-semibold text-ink leading-snug">${esc(ref.titulo || ref.id)}</p>
                                     ${meta ? `<p class="folio-label text-[11px] text-ink-muted">${esc(meta)}</p>` : ''}
+                                    <div class="flex flex-wrap gap-2 pt-0.5">
+                                        ${ref.tipo_fonte ? `<span class="badge-marian">Tipo: ${esc(ROTULOS_TIPO_FONTE[ref.tipo_fonte] || humanizar(ref.tipo_fonte))}</span>` : ''}
+                                        ${ref.papel ? `<span class="badge-gold">Função: ${esc(ROTULOS_PAPEL_FONTE[ref.papel] || humanizar(ref.papel))}</span>` : ''}
+                                        ${ref.status_revisao === 'aprovado_manual' ? `<span class="badge-abbey">Revisão: conferida manualmente</span>` : ''}
+                                    </div>
                                     ${ref.nota ? `<p class="text-xs text-ink-muted mt-1 leading-relaxed">${esc(noStraggler(ref.nota))}</p>` : ''}
                                 </div>
                                 ${linkUrl ? `<a href="${esc(linkUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 min-h-[40px] px-4 bg-abbey text-sheet text-xs font-semibold hover:bg-abbey-dark transition-colors inline-flex items-center self-start">Abrir fonte ↗</a>` : ''}
@@ -540,7 +547,7 @@
                     `;
 
                     if (ref.citacoes && ref.citacoes.length > 0) {
-                        html += `<div class="p-5 bg-sheet space-y-3">`;
+                        html += `<div class="p-5 bg-sheet space-y-3"><span class="folio-label text-[11px] text-ink-muted block">Texto magisterial</span>`;
                         ref.citacoes.forEach((cit) => {
                             html += `
                                 <blockquote class="border-l border-rubric pl-4 editorial-prose text-[0.98rem] text-ink italic leading-relaxed">
@@ -586,9 +593,12 @@
             if (data.objecoes && data.objecoes.length > 0) {
                 html += `
                 <section class="p-6 sm:p-10 bg-paper space-y-5">
-                    <div class="space-y-1">
-                        <span id="dossie-07" class="folio-label text-rubric scroll-mt-6">07 · Dialética Histórica</span>
-                        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Objeções Identificadas (${data.objecoes.length})</h3>
+                    <div class="flex flex-wrap items-end justify-between gap-3">
+                        <div class="space-y-1">
+                            <span id="dossie-07" class="folio-label text-rubric scroll-mt-6">07 · Dialética Histórica</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Objeções Identificadas (${data.objecoes.length})</h3>
+                        </div>
+                        ${data.status_objecoes ? `<span class="${data.status_objecoes === 'objecoes_registradas_resolvidas' ? 'badge-abbey' : 'badge-gold'}">${esc(ROTULOS_STATUS_OBJECOES[data.status_objecoes] || data.status_objecoes)}</span>` : ''}
                     </div>
                     <div class="space-y-4">
                 `;
@@ -623,6 +633,20 @@
                 });
 
                 html += `</div></section>`;
+            } else if (data.veredito !== 'nao_modelado' && data.status_objecoes) {
+                html += `
+                <section class="p-6 sm:p-10 bg-paper space-y-4">
+                    <div class="flex flex-wrap items-end justify-between gap-3">
+                        <div class="space-y-1">
+                            <span id="dossie-07" class="folio-label text-rubric scroll-mt-6">07 · Dialética Histórica</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Objeções Identificadas (0)</h3>
+                        </div>
+                        <span class="badge-gold">${esc(ROTULOS_STATUS_OBJECOES[data.status_objecoes] || data.status_objecoes)}</span>
+                    </div>
+                    <p class="editorial-prose text-sm text-ink-muted max-w-[65ch]">
+                        Ainda não há objeções cadastradas para este dogma. A ausência de objeções registradas não equivale a pesquisa concluída nem à resolução exaustiva de objeções históricas.
+                    </p>
+                </section>`;
             }
 
             html += `<div class="p-6 sm:p-10 border-t border-rule editorial-content-block text-sm text-ink-muted">${ConteudoDogmas.render(ConteudoDogmas.find(editorialContent, data.dogma))}</div>`;
@@ -670,12 +694,30 @@
         const ROTULOS_NIVEL = { natural: 'natural', historico: 'histórico', revelacional: 'revelacional', eclesial: 'eclesial' };
         const ROTULOS_TIPO_REVELACAO = { explicita: 'explícita', implicita: 'implícita', virtual: 'virtual' };
         const ROTULOS_GRAU = { definicao_solene: 'definição solene', definitivo: 'definitivo', ordinario: 'ordinário', a_confirmar: 'a confirmar' };
-        const ROTULOS_PAPEL_FONTE = { definicao: 'definição' };
+        const ROTULOS_PAPEL_FONTE = {
+            definicao: 'definição',
+            explicacao: 'explicação',
+            fundamento_biblico: 'fundamento bíblico',
+            contexto_historico: 'contexto histórico'
+        };
+        const ROTULOS_TIPO_FONTE = {
+            catecismo: 'Catecismo',
+            definicao_conciliar: 'definição conciliar',
+            ensinamento_pontificio: 'ensinamento pontifício',
+            compendio: 'compêndio',
+            referencia_teologica: 'referência teológica'
+        };
+        const ROTULOS_STATUS_OBJECOES = {
+            objecoes_nao_pesquisadas: 'Objeções ainda não pesquisadas',
+            objecoes_pesquisadas_nao_registradas: 'Pesquisa concluída sem objeções registradas',
+            objecoes_registradas_pendentes: 'Há objeções pendentes de resolução',
+            objecoes_registradas_resolvidas: 'Objeções registradas com resposta'
+        };
         const rotular = (mapa, valor) => mapa[valor] || humanizar(valor).toLowerCase();
 
         const EXPLICACAO_VEREDITO = {
-            definicao_magisterial_resistente: 'Há definição com fonte magisterial conferida, e todas as objeções cadastradas têm resposta.',
-            definicao_magisterial_presente: 'Há definição com fonte magisterial conferida; ainda não há objeções cadastradas.',
+            definicao_magisterial_resistente: 'Há definição com fonte magisterial conferida e todas as objeções cadastradas têm resposta. O resultado mede a cobertura atual dos dados — não demonstra toda a doutrina nem garante que todas as objeções possíveis foram examinadas.',
+            definicao_magisterial_presente: 'Há definição com fonte magisterial conferida; ainda não há objeções cadastradas (ausência de objeção não equivale a pesquisa concluída).',
             incompleto: 'Há dados parciais, mas falta uma definição com fonte magisterial conferida.',
             nao_modelado: 'Ainda não há definição dogmática cadastrada. O veredito descreve o estado da modelagem, não a verdade do dogma.',
             conflito_nos_dados: 'Há inconsistência nos dados: uma referência que não existe ou uma objeção sem resposta.'

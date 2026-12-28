@@ -104,7 +104,7 @@
                             A Coerência Lógica da <em>Fé Católica</em>
                         </h1>
                         <p class="banner-motto">
-                            Um estudo aberto dos 44 dogmas da Igreja: fontes do Magistério, objeções históricas e provas lógicas navegáveis em árvores e&nbsp;grafos.
+                            Um estudo aberto organizado em 44 enunciados dogmáticos: fontes do Magistério, objeções históricas e relações lógicas navegáveis em árvores e&nbsp;grafos.
                         </p>
                         <div class="flex flex-wrap items-center gap-4 pt-1">
                             <a href="prova.html" class="banner-cta-primary">
@@ -134,8 +134,8 @@
                     <div class="space-y-3 border-t border-rule pt-5">
                         <span class="folio-label text-rubric">Apresentação</span>
                         <p class="editorial-prose text-ink-muted max-w-[60ch]">
-                            O <strong class="key-abbey">Logica Dogmatum</strong> reúne o estudo rigoroso dos
-                            <span class="key-highlight">44 dogmas da fé católica</span> e a programação lógica em SWI-Prolog. Sem pretender reduzir o
+                            O <strong class="key-abbey">Logica Dogmatum</strong> reúne o estudo de um
+                            <span class="key-highlight">catálogo editorial de 44 enunciados dogmáticos</span> e a programação lógica em SWI-Prolog. Sem pretender reduzir o
                             mistério ao cálculo, o projeto explicita <span class="key-rubric">definições magisteriais, pressupostos, fontes
                             aprovadas e objeções históricas</span> em uma edição clara, aberta e&nbsp;auditável.
                         </p>
@@ -169,7 +169,7 @@
                                 «A razão não é chamada a exprimir um juízo sobre os conteúdos da fé; a sua tarefa é
                                 encontrar um sentido e descobrir razões que permitam algum&nbsp;entendimento.»
                             </p>
-                            <p class="folio-label text-xs text-ink-muted">Santo Anselmo · <em>Fides et Ratio</em>, n.&nbsp;42</p>
+                            <p class="folio-label text-xs text-ink-muted">São João Paulo II · <em>Fides et Ratio</em>, n.&nbsp;42 (sobre Santo&nbsp;Anselmo)</p>
                         </div>
                     </div>
 
@@ -218,10 +218,13 @@
                                 <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Vereditos de Modelagem</h3>
                                 <p class="editorial-prose text-ink-muted max-w-[60ch]">
                                     O motor Prolog avalia apenas o <strong class="font-medium text-ink">estado dos dados modelados</strong>
-                                    — <span class="key-highlight">nunca a verdade objetiva da fé católica</span>. Assim, um dogma ainda não documentado
-                                    recebe <code class="badge-gold mx-1 align-middle">nao_modelado</code>,
-                                    enquanto um dogma com definição aprovada e objeções resolvidas alcança
-                                    <code class="badge-abbey mx-1 align-middle">definicao_magisterial_resistente</code>.
+                                    — <span class="key-highlight">nunca a verdade objetiva da fé católica</span>. Um veredito distingue
+                                    <em>inferência local</em>, <em>conferência documental</em> e <em>cobertura de objeções</em>: um item sem dados
+                                    recebe <code class="badge-gold mx-1 align-middle">nao_modelado</code>; uma definição aprovada ainda sem objeções
+                                    registradas recebe <code class="badge-gold mx-1 align-middle">definicao_magisterial_presente</code>; e
+                                    <code class="badge-abbey mx-1 align-middle">definicao_magisterial_resistente</code> indica apenas que a definição
+                                    e as objeções cadastradas atendem às regras atuais — sem demonstrar toda a doutrina nem garantir que todas as
+                                    objeções possíveis foram&nbsp;examinadas.
                                 </p>
                             </div>
                         </article>
@@ -304,7 +307,7 @@ V = definicao_magisterial_resistente.</code></pre>
                             <h3 class="section-title text-studio-ink">Consultas em Tempo Real</h3>
                             <p class="text-sm text-studio-muted leading-relaxed">
                                 Alterne entre os três exemplos didáticos e execute uma consulta para observar como fatos
-                                e regras de Horn validam a coerência&nbsp;interna.
+                                e regras de Horn respondem a consultas sobre um recorte didático da&nbsp;base.
                             </p>
                         </div>
 
@@ -323,6 +326,7 @@ V = definicao_magisterial_resistente.</code></pre>
                                 <span>Fatos &amp; Regras de Horn</span>
                             </div>
                             <pre id="prolog-code-display" class="prolog-buffer text-[13px] py-2 overflow-x-auto"></pre>
+                            <p id="lab-note" class="text-xs text-studio-muted leading-relaxed border-t border-[#2a3d34] pt-3"></p>
                         </div>
 
                         <!-- Query list & output -->
@@ -441,7 +445,9 @@ V = definicao_magisterial_resistente.</code></pre>
                         <span class="folio-label text-rubric">III · Catálogo Doutrinário</span>
                         <h2 class="section-title text-ink">Índice dos 44 Dogmas</h2>
                         <p class="editorial-prose text-ink-muted">
-                            Busque por título, passagem ou código DH/CIC, ou filtre pelas oito categorias&nbsp;dogmáticas.
+                            Este catálogo organiza 44 enunciados para fins de estudo (recorte editorial inspirado em manuais clássicos como
+                            Ott e Denzinger–Hünermann, e não uma lista fechada oficial do Magistério). Busque por título, passagem ou código
+                            DH/CIC, ou filtre pelas oito categorias&nbsp;dogmáticas.
                         </p>
                     </div>
                     <div class="w-full lg:w-80">
