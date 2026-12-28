@@ -1,6 +1,6 @@
 ---
 name: magisterium-dogma-research
-description: Assist personal research for one Catholic dogma using Magisterium AI or the local Magisterium REST pipeline. Use when the user provides a dogma name plus personal notes, study concerns, objections, hypotheses, or desired emphases and wants candidate magisterial sources, short citations, public links, questions for study, and a manual-review report for the dogmasLogica project. Also use when preparing a one-dogma-per-day research session without automatically approving doctrine or editing the canonical Prolog base.
+description: Assist personal research for one Catholic dogma using Magisterium AI or the local Magisterium REST pipeline. Use when the user provides a dogma name plus personal notes, study concerns, objections, hypotheses, or desired emphases and wants candidate magisterial sources, short citations, public links, questions for study, and a manual-review report for the logicaDogmatum project. Also use when preparing a one-dogma-per-day research session without automatically approving doctrine or editing the canonical Prolog base.
 ---
 
 # Magisterium Dogma Research
@@ -29,7 +29,7 @@ The user normally provides:
 
 1. Identify the dogma.
    - Normalize the title to a stable `DogmaId` when possible.
-   - If working inside `dogmasLogica`, check `bases/nucleo/magisterio_definicoes.pl` for an existing `dogma/2`.
+   - If working inside `logicaDogmatum`, check `bases/nucleo/magisterio_definicoes.pl` for an existing `dogma/2`.
 
 2. Parse the user's considerations.
    - Separate them into: definition questions, source questions, biblical anchors, objections, logical concerns, and personal study notes.
@@ -83,7 +83,7 @@ For Claude, Gemini, or any agent without native Codex skill loading, paste the c
 
 ## Repo-Specific Integration
 
-When working in `dogmasLogica`, use these files:
+When working in `logicaDogmatum`, use these files:
 
 - `docs/magisterium_api.md` for endpoint and policy details.
 - `docs/rotina_dogma_diario.md` for the daily process.

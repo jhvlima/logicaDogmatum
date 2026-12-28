@@ -1,8 +1,8 @@
 {
-  "name": "dogmas-da-logica",
+  "name": "logica-dogmatum",
   "version": "1.0.0",
   "private": true,
-  "description": "Fides et Ratio Computatrum — Base formal de dogmas católicos em Prolog e interface editorial estática",
+  "description": "Logica Dogmatum — Base formal de dogmas católicos em Prolog e interface editorial estática",
   "scripts": {
     "build:css": "tailwindcss -i ./src/styles/main.css -o ./assets/css/site.css --minify",
     "watch:css": "tailwindcss -i ./src/styles/main.css -o ./assets/css/site.css --watch",

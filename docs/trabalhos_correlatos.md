@@ -1,6 +1,6 @@
 # Mapeamento do Estado da Arte e Trabalhos Correlatos
 
-> **Projeto**: Dogmas da Lógica (*Fides et Ratio Computatrum*)  
+> **Projeto**: Logica Dogmatum (*Fides et Ratio*)  
 > **Documento**: Estado da Arte, Fundamentação Teórica e Análise Comparativa  
 > **Data**: Setembro de 2026  
 
@@ -8,7 +8,7 @@
 
 ## 📋 Resumo Executivo
 
-O projeto **Dogmas da Lógica** situa-se na interseção entre a **Teologia Computacional**, a **Teologia Analítica**, a **Metafísica Computacional** e a **Ontologia Formal**. Este documento fornece um levantamento sistemático das iniciativas acadêmicas, históricas e científicas correlatas no Brasil e no exterior, analisando seus impactos, convergências e os diferenciais inovadores desta aplicação.
+O projeto **Logica Dogmatum** situa-se na interseção entre a **Teologia Computacional**, a **Teologia Analítica**, a **Metafísica Computacional** e a **Ontologia Formal**. Este documento fornece um levantamento sistemático das iniciativas acadêmicas, históricas e científicas correlatas no Brasil e no exterior, analisando seus impactos, convergências e os diferenciais inovadores desta aplicação.
 
 ---
 
@@ -27,8 +27,8 @@ A **Teologia Analítica** é uma disciplina consolidada nas maiores universidade
 * **Eleonore Stump & Alvin Plantinga**
   * *Contribuição*: Apologética rigorosa e análise formal do problema do mal, da contingência divina e dos atributos divinos escolásticos.
 
-### Relação com o *Dogmas da Lógica*
-A Teologia Analítica fornece o arcabouço teórico de que o dogma católico é auditável e logicamente consistente. O **Dogmas da Lógica** pega essas premissas e as traduz em um **sistema computacional executável em Prolog e navegável na web**.
+### Relação com o *Logica Dogmatum*
+A Teologia Analítica fornece o arcabouço teórico de que o dogma católico é auditável e logicamente consistente. O **Logica Dogmatum** pega essas premissas e as traduz em um **sistema computacional executável em Prolog e navegável na web**.
 
 ---
 
@@ -45,8 +45,8 @@ A **Metafísica Computacional** utiliza provadores automáticos de teoremas (ATP
 * **Alexander Steen & Max Wisniewski**
   * *Contribuição*: Automação de raciocínio em lógicas modais e não-clássicas aplicadas à filosofia da religião.
 
-### Relação com o *Dogmas da Lógica*
-Enquanto o trabalho de Benzmüller e Woltzenlogel Paleo foca na verificação exaustiva de 1 argumento ontológico específico usando sistemas complexos como Isabelle/HOL, o **Dogmas da Lógica** realiza um **mapeamento enciclopédico de todo o corpo dogmático (44+ dogmas nas 8 categorias)** com motor Prolog leve e visualização interativa em grafo na web.
+### Relação com o *Logica Dogmatum*
+Enquanto o trabalho de Benzmüller e Woltzenlogel Paleo foca na verificação exaustiva de 1 argumento ontológico específico usando sistemas complexos como Isabelle/HOL, o **Logica Dogmatum** realiza um **mapeamento enciclopédico de todo o corpo dogmático (44+ dogmas nas 8 categorias)** com motor Prolog leve e visualização interativa em grafo na web.
 
 ---
 
@@ -63,8 +63,8 @@ O movimento histórico pioneiro na união entre Lógica Matemática e Teologia C
 * **Jan F. Drewnowski & Bolesław Sobociński**
   * Desenvolveram o programa metodológico para re-expressar o Tomismo na linguagem da lógica de Łukasiewicz e Frege.
 
-### Relação com o *Dogmas da Lógica*
-O **Dogmas da Lógica** dá continuidade ao programa do Círculo de Cracóvia, estendendo a axiomatização tomista e conciliar para o ambiente de software moderno, linguagens de declaração lógica (Prolog) e grafos interativos.
+### Relação com o *Logica Dogmatum*
+O **Logica Dogmatum** dá continuidade ao programa do Círculo de Cracóvia, estendendo a axiomatização tomista e conciliar para o ambiente de software moderno, linguagens de declaração lógica (Prolog) e grafos interativos.
 
 ---
 
@@ -81,7 +81,7 @@ A **UFES (Universidade Federal do Espírito Santo)** é reconhecida mundialmente
   * *Criadores do **OntoUML***: Linguagem de modelagem conceitual ontologicamente fundamentada.
   * *Desenvolvedores da **gUFO***: Biblioteca OWL 2 DL criada para a Web Semântica.
 
-### Aplicação da Ontologia ao *Dogmas da Lógica*
+### Aplicação da Ontologia ao *Logica Dogmatum*
 
 A ontologia formal permite evoluir o projeto do nível de "grafo intuitivo" para uma **Engenharia de Conhecimento Fundamentada**:
 
@@ -93,7 +93,7 @@ A ontologia formal permite evoluir o projeto do nível de "grafo intuitivo" para
 
 ## 📊 5. Matriz Comparativa Sistemática
 
-| Dimensão / Critério | **Dogmas da Lógica** (Este Projeto) | **Teologia Analítica** (Pawl, Leftow, etc.) | **Metafísica Computacional** (Benzmüller / Gödel) | **Círculo de Cracóvia** (Bocheński / Salamucha) | **Ontologias Formais** (UFES / NEMO / gUFO) |
+| Dimensão / Critério | **Logica Dogmatum** (Este Projeto) | **Teologia Analítica** (Pawl, Leftow, etc.) | **Metafísica Computacional** (Benzmüller / Gödel) | **Círculo de Cracóvia** (Bocheński / Salamucha) | **Ontologias Formais** (UFES / NEMO / gUFO) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Foco Principal** | Catalogação e prova de resiliência do Magistério Católico | Rigor filosófico na consistência de dogmas específicos | Verificação computacional de provas ontológicas isoladas | Axiomatização formal das Vias de São Tomás de Aquino | Estruturação ontológica rigorosa e semântica de domínios |
 | **Tecnologia / Motor** | Prolog + D3.js + Obsidian Graph View | Papel / Artigos de Filosofia Analítica | Isabelle/HOL, Coq, LEO-II, Nitpick | Lógica de Primeira Ordem / Papel | OntoUML, UFO, gUFO, OWL, SPARQL |
@@ -105,7 +105,7 @@ A ontologia formal permite evoluir o projeto do nível de "grafo intuitivo" para
 
 ## 🚀 6. Roadmap de Evolução Científica para o Projeto
 
-Com base no estado da arte levantado, recomendam-se os seguintes passos estratégicos para o desenvolvimento futuro do **Dogmas da Lógica**:
+Com base no estado da arte levantado, recomendam-se os seguintes passos estratégicos para o desenvolvimento futuro do **Logica Dogmatum**:
 
 1. **Modelagem do Domínio em OntoUML**:
    * Elaborar o diagrama conceitual em OntoUML detalhando as categorias do projeto (`Dogma`, `PressupostoEpistemico`, `VerdadeRevelada`, `Heresia`, `FonteMagisterial`).

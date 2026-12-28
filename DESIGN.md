@@ -1,6 +1,6 @@
 # DESIGN.md — Códice Editorial & Laboratório Lógico
 
-Sistema visual de **Dogmas da Lógica (*Fides et Ratio Computatrum*)**, orientado pelos princípios editoriais e regras anti-slop do **Impeccable** (inspiração em *Oxford University Press*, *Stripe Press*, *Tufte CSS* e manuscritos rubricados).
+Sistema visual de **Logica Dogmatum (*Fides et Ratio*)**, orientado pelos princípios editoriais e regras anti-slop do **Impeccable** (inspiração em *Oxford University Press*, *Stripe Press*, *Tufte CSS* e manuscritos rubricados).
 
 ## 1. Direção Estética
 

@@ -1,6 +1,6 @@
-# Dogmas da Lógica
+# Logica Dogmatum
 
-> **Fides et Ratio Computatrum**
+> **Fides et Ratio · A Lógica dos Dogmas**
 
 Este projeto utiliza a linguagem de programação lógica **Prolog** para modelar e validar a consistência interna de dogmas da fé católica. O sistema verifica se uma verdade de fé possui fundamento (passagens bíblicas, tradição e axiomas) e se as objeções lógicas conhecidas foram devidamente resolvidas.
 
@@ -27,8 +27,8 @@ O modelo atual separa três ideias: a verdade objetiva do dogma, a capacidade de
 ### Instalação e Execução
 
 ```bash
-git clone https://github.com/jhvlima/dogmaslogica.git
-cd dogmaslogica
+git clone https://github.com/jhvlima/logicaDogmatum.git
+cd logicaDogmatum
 ```
 
 Para iniciar o interpretador Prolog com todas as bases carregadas:
@@ -69,7 +69,7 @@ Para evitar que este README ficasse extenso, a documentação detalhada foi divi
 Deseja fazer uma sugestão, recomendação de conteúdo, alteração teológica/lógica ou contribuir com o projeto? 
 
 - ✉️ **E-mail**: [joao30henrique@gmail.com](mailto:joao30henrique@gmail.com)
-- 🐙 **GitHub**: [github.com/jhvlima/dogmaslogica](https://github.com/jhvlima/dogmaslogica)
+- 🐙 **GitHub**: [github.com/jhvlima/logicaDogmatum](https://github.com/jhvlima/logicaDogmatum)
 
 ---
 

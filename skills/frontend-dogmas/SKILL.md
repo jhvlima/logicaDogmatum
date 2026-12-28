@@ -1,11 +1,11 @@
 ---
 name: frontend-dogmas
-description: Skill de desenvolvimento frontend de alta performance e estética premium para o projeto Dogmas da Lógica (UI/UX, Vanilla JS, CSS puro, grafos e terminal web).
+description: Skill de desenvolvimento frontend de alta performance e estética premium para o projeto Logica Dogmatum (UI/UX, Vanilla JS, CSS puro, grafos e terminal web).
 ---
 
 # Frontend Dogmas — Skill de Desenvolvimento Ágil e Premium
 
-Esta skill orienta o desenvolvimento e melhoria da interface gráfica e interativa do projeto **Dogmas da Lógica**. Ela prioriza **velocidade de iteração (estilo Matt Pocock)** sem perder a **excelência estética e arquitetural (estilo Wize DevKit/UX Studio)**, mantendo a aplicação leve e responsiva.
+Esta skill orienta o desenvolvimento e melhoria da interface gráfica e interativa do projeto **Logica Dogmatum**. Ela prioriza **velocidade de iteração (estilo Matt Pocock)** sem perder a **excelência estética e arquitetural (estilo Wize DevKit/UX Studio)**, mantendo a aplicação leve e responsiva.
 
 ---
 

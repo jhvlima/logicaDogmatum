@@ -82,7 +82,7 @@ def request_json(url: str, api_key: str, payload: dict) -> dict:
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
-            "User-Agent": "dogmasLogica-magisterium-research/1.0",
+            "User-Agent": "logicaDogmatum-magisterium-research/1.0",
         },
         method="POST",
     )

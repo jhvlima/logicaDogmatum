@@ -1,4 +1,4 @@
-# Dogmas da Lógica — Visualizador de Árvores de Decisão
+# Logica Dogmatum — Visualizador de Árvores de Decisão
 
 ## Visão Geral
 
