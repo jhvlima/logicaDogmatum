@@ -19,7 +19,7 @@
 definicao_dogmatica(
     trindade,
     'Um so Deus subsiste em tres Pessoas distintas: Pai, Filho e Espirito Santo.',
-    mag_trindade_catecismo_232,
+    mag_trindade_catecismo_253_254,
     definitivo,
     'Verdade contida na Revelacao e proposta pela Igreja como misterio central da fe crista.'
 ).

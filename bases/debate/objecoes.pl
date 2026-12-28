@@ -77,12 +77,12 @@ objecao(redencao, passagem(romanos, 9, 18), calvinismo_predestinacao).
 % Trindade
 tipo_heresia(arianismo_subordinacionismo, 'Arianismo', 'Século IV').
 tipo_heresia(monarquianismo_dinamico, 'Monarquianismo Dinâmico', 'Século II-III').
-tipo_heresia(tritheismo, 'Tritheismo', 'Diversos períodos').
+tipo_heresia(tritheismo, 'Triteísmo', 'Século VI–XI').
 tipo_heresia(monarquianismo_modal, 'Sabelianismo/Monarquianismo Modal', 'Século III+').
 
 suporte_argumento(arianismo_subordinacionismo, 'Ário de Alexandria (256-336 d.C.)').
-suporte_argumento(monarquianismo_dinamico, 'Tertuliano e teólogos do século II-III').
-suporte_argumento(tritheismo, 'Crítica protestante (séc. XVI-XVII)').
+suporte_argumento(monarquianismo_dinamico, 'Teódoto de Bizâncio e Paulo de Samósata (séc. II–III)').
+suporte_argumento(tritheismo, 'João Filopono (séc. VI), Roscelino de Compiègne (séc. XI) e críticas antitrinitárias').
 suporte_argumento(monarquianismo_modal, 'Sabélio de Roma (séc. III)').
 
 % Jesus Cristo - Naturezas
@@ -161,7 +161,7 @@ suporte_argumento(calvinismo_predestinacao, 'João Calvino').
 
 resolucao(arianismo_subordinacionismo, 'Concílio de Niceia (325) definiu a consubstancialidade. "Criado" em Pv 8:22 refere-se à Encarnação. João 14:28 expressa o estado de humilhação, não a natureza eterna.').
 
-resolucao(monarquianismo_dinamico, 'A unidade divina é de natureza, não de número. São três Pessoas em uma única Substância. Deuteronômio 6:4 expressa monoteísmo, não monarquismo.').
+resolucao(monarquianismo_dinamico, 'A unidade divina é a unidade da única essência divina, não uma semelhança de natureza entre três indivíduos. Contra o monarquianismo dinâmico (que reduzia Cristo a um homem adotado ou revestido de força divina), a fé católica professa que o Pai, o Filho e o Espírito Santo são três Pessoas realmente distintas e um só Deus (cf. CIC §§ 253–254; Dt 6,4).').
 
 resolucao(tritheismo, 'As três Pessoas não dividem a substância divina; cada uma é integralmente Deus. A operação é una ad extra; ad intra há relações reais distintas.').
 

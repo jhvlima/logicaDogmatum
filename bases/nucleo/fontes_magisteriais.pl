@@ -19,6 +19,36 @@
 % status_revisao(FonteId, aprovado_manual).
 
 fonte_magisterial(
+    mag_trindade_catecismo_253_254,
+    'Catecismo da Igreja Catolica',
+    'Igreja Catolica',
+    '1992',
+    '253-254',
+    'https://www.vatican.va/archive/cathechism_po/index_new/p1s2cap1_198-421_po.html'
+).
+
+dogma_fonte(
+    trindade,
+    mag_trindade_catecismo_253_254,
+    definicao,
+    'Enuncia expressamente a unidade da Trindade, a integridade da divindade em cada Pessoa e a distinção real entre as Pessoas divinas.'
+).
+
+citacao_fonte(
+    mag_trindade_catecismo_253_254,
+    '253',
+    'A Trindade é una. Nós não confessamos três deuses, mas um só Deus em três pessoas: "a Trindade consubstancial". As pessoas divinas não dividem entre Si a divindade única: cada uma delas é Deus por inteiro.'
+).
+
+citacao_fonte(
+    mag_trindade_catecismo_253_254,
+    '254',
+    'As pessoas divinas são realmente distintas entre Si. "Pai", "Filho", "Espírito Santo" não são meros nomes que designam modalidades do ser divino, porque são realmente distintos entre Si.'
+).
+
+status_revisao(mag_trindade_catecismo_253_254, aprovado_manual).
+
+fonte_magisterial(
     mag_trindade_catecismo_232,
     'Catecismo da Igreja Catolica',
     'Igreja Catolica',
@@ -30,8 +60,8 @@ fonte_magisterial(
 dogma_fonte(
     trindade,
     mag_trindade_catecismo_232,
-    definicao,
-    'Fonte aprovada manualmente para introduzir a doutrina trinitaria no Catecismo.'
+    explicacao,
+    'Apresenta a fórmula batismal trinitária na introdução do Catecismo sobre a Santíssima Trindade.'
 ).
 
 citacao_fonte(
