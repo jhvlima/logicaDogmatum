@@ -155,6 +155,7 @@ PREVIEW_TYPES = {
     '.png': 'image/png',
     '.jpeg': 'image/jpeg',
     '.jpg': 'image/jpeg',
+    '.ico': 'image/x-icon',
     '.pl': 'text/plain; charset=utf-8',
 }
 
@@ -308,7 +309,7 @@ class Handler(BaseHTTPRequestHandler):
         path = (self.server.root / name).resolve()
         prolog_source = (name == 'main.pl' or name.startswith(('bases/', 'motor/'))) and path.suffix == '.pl'
         allowed = name in ('index.html', 'prova.html', 'terminalWeb.html') or name.startswith(('data/', 'assets/', 'src/js/', 'lab/')) or prolog_source
-        if not allowed or not path.is_relative_to(self.server.root) or any(p.startswith('.') for p in Path(name).parts) or path.suffix not in ('.html', '.json', '.js', '.css', '.svg', '.png', '.jpeg', '.jpg', '.pl') or not path.is_file():
+        if not allowed or not path.is_relative_to(self.server.root) or any(p.startswith('.') for p in Path(name).parts) or path.suffix not in ('.html', '.json', '.js', '.css', '.svg', '.png', '.jpeg', '.jpg', '.ico', '.pl') or not path.is_file():
             return self.reply(404, {'erro': 'Arquivo não disponível na prévia.'})
         return self.reply(200, path.read_bytes(), PREVIEW_TYPES[path.suffix])
 

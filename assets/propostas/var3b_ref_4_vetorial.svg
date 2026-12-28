@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" fill="#132820"/>
+
+  <!-- Double pure geometric octagon: outer antique gold, inner warm ivory -->
+  <polygon points="175,60 337,60 452,175 452,337 337,452 175,452 60,337 60,175"
+           stroke="#c5a059" stroke-width="10" stroke-linejoin="miter"/>
+  <polygon points="184,82 328,82 430,184 430,328 328,430 184,430 82,328 82,184"
+           stroke="#f6f2e9" stroke-width="6.5" stroke-linejoin="miter"/>
+
+  <!-- Softened crossed keys (wider angle cradling the tree cleanly) -->
+  <g stroke="#a6864a" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left-bow to top-right-bit shaft -->
+    <line x1="158" y1="364" x2="364" y2="206" stroke-width="11"/>
+    <!-- Right-bow to top-left-bit shaft -->
+    <line x1="354" y1="364" x2="148" y2="206" stroke-width="11"/>
+
+    <!-- Collar rings near bows -->
+    <line x1="184" y1="329" x2="196" y2="345" stroke-width="9"/>
+    <line x1="328" y1="329" x2="316" y2="345" stroke-width="9"/>
+
+    <!-- Upper left notched key bit -->
+    <g transform="translate(158 214) rotate(37.5)">
+      <path d="M-24 0 L14 0 M-20 0 L-20 26 M-6 0 L-6 20 M8 0 L8 26 M-20 14 L-6 14" stroke-width="8.5"/>
+    </g>
+
+    <!-- Upper right notched key bit (mirrored) -->
+    <g transform="translate(354 214) rotate(-37.5)">
+      <path d="M24 0 L-14 0 M20 0 L20 26 M6 0 L6 20 M-8 0 L-8 26 M20 14 L6 14" stroke-width="8.5"/>
+    </g>
+
+    <!-- Left trefoil key bow (placed clear below/outside leaf node 158,326) -->
+    <circle cx="132" cy="364" r="15" fill="#132820" stroke-width="7.5"/>
+    <circle cx="152" cy="388" r="15" fill="#132820" stroke-width="7.5"/>
+    <circle cx="159" cy="356" r="12" fill="#132820" stroke-width="6.5"/>
+
+    <!-- Right trefoil key bow (placed clear below/outside leaf node 354,326) -->
+    <circle cx="380" cy="364" r="15" fill="#132820" stroke-width="7.5"/>
+    <circle cx="360" cy="388" r="15" fill="#132820" stroke-width="7.5"/>
+    <circle cx="353" cy="356" r="12" fill="#132820" stroke-width="6.5"/>
+  </g>
+
+  <!-- Negative-space knockout halo layer (#132820) for ultra-smooth overlap -->
+  <g stroke="#132820" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Cross stem & arms halo -->
+    <line x1="256" y1="106" x2="256" y2="174" stroke-width="24"/>
+    <line x1="230" y1="128" x2="282" y2="128" stroke-width="24"/>
+    <!-- Tree branches halo -->
+    <line x1="256" y1="174" x2="194" y2="246" stroke-width="21"/>
+    <line x1="256" y1="174" x2="318" y2="246" stroke-width="21"/>
+    <line x1="194" y1="246" x2="158" y2="320" stroke-width="21"/>
+    <line x1="194" y1="246" x2="224" y2="320" stroke-width="21"/>
+    <line x1="318" y1="246" x2="288" y2="320" stroke-width="21"/>
+    <line x1="318" y1="246" x2="354" y2="320" stroke-width="21"/>
+  </g>
+  <g fill="#132820">
+    <!-- Node halos -->
+    <circle cx="256" cy="174" r="22"/>
+    <circle cx="194" cy="246" r="21"/>
+    <circle cx="318" cy="246" r="21"/>
+    <circle cx="158" cy="320" r="20"/>
+    <circle cx="224" cy="320" r="20"/>
+    <circle cx="288" cy="320" r="20"/>
+    <circle cx="354" cy="320" r="20"/>
+  </g>
+
+  <!-- Foreground connected Latin Cross + 1->2->4 proof tree (warm ivory + subtle gold crossbar tip harmony) -->
+  <g stroke="#f6f2e9" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tree branches -->
+    <line x1="256" y1="174" x2="194" y2="246" stroke-width="8"/>
+    <line x1="256" y1="174" x2="318" y2="246" stroke-width="8"/>
+    <line x1="194" y1="246" x2="158" y2="320" stroke-width="8"/>
+    <line x1="194" y1="246" x2="224" y2="320" stroke-width="8"/>
+    <line x1="318" y1="246" x2="288" y2="320" stroke-width="8"/>
+    <line x1="318" y1="246" x2="354" y2="320" stroke-width="8"/>
+    <!-- Vertical stem connecting Latin Cross directly into root node -->
+    <line x1="256" y1="106" x2="256" y2="174" stroke-width="10"/>
+    <line x1="230" y1="128" x2="282" y2="128" stroke-width="10"/>
+  </g>
+
+  <!-- Crisp warm ivory tree nodes -->
+  <g fill="#f6f2e9">
+    <!-- Root node -->
+    <circle cx="256" cy="174" r="14"/>
+    <!-- Middle layer (2 nodes) -->
+    <circle cx="194" cy="246" r="13"/>
+    <circle cx="318" cy="246" r="13"/>
+    <!-- Leaf layer (4 nodes) -->
+    <circle cx="158" cy="320" r="12"/>
+    <circle cx="224" cy="320" r="12"/>
+    <circle cx="288" cy="320" r="12"/>
+    <circle cx="354" cy="320" r="12"/>
+  </g>
+</svg>

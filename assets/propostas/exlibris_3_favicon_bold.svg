@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" fill="#f6f2e9"/>
+
+  <!-- Ultra-bold single outer + crisp inner octagon (engineered for 16-48px) -->
+  <polygon points="168,46 344,46 466,168 466,344 344,466 168,466 46,344 46,168"
+           stroke="#1e3a2f" stroke-width="18" stroke-linejoin="miter"/>
+  <polygon points="184,82 328,82 430,184 430,328 328,430 184,430 82,328 82,184"
+           stroke="#1e3a2f" stroke-width="5" stroke-linejoin="miter"/>
+
+  <!-- Simplified bold hollow-outlined crossed keys in abbey green (#1e3a2f) -->
+  <g stroke="#1e3a2f" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(256 266) rotate(-40)">
+      <rect x="-126" y="-14" width="252" height="28" rx="8" fill="#f6f2e9" stroke-width="10"/>
+      <path d="M80 14 L80 54 L106 54 L106 34 L126 34 L126 14 Z" fill="#f6f2e9" stroke-width="10"/>
+      <circle cx="-136" cy="0" r="28" fill="#f6f2e9" stroke-width="11"/>
+    </g>
+    <g transform="translate(256 266) rotate(40)">
+      <rect x="-126" y="-14" width="252" height="28" rx="8" fill="#f6f2e9" stroke-width="10"/>
+      <path d="M-80 14 L-80 54 L-106 54 L-106 34 L-126 34 L-126 14 Z" fill="#f6f2e9" stroke-width="10"/>
+      <circle cx="136" cy="0" r="28" fill="#f6f2e9" stroke-width="11"/>
+    </g>
+  </g>
+
+  <!-- Wide parchment knockout halo layer (#f6f2e9) for sharp tiny-size separation -->
+  <g stroke="#f6f2e9" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="256" y1="106" x2="256" y2="196" stroke-width="46"/>
+    <line x1="214" y1="146" x2="298" y2="146" stroke-width="46"/>
+    <line x1="256" y1="196" x2="174" y2="274" stroke-width="34"/>
+    <line x1="256" y1="196" x2="338" y2="274" stroke-width="34"/>
+    <line x1="174" y1="274" x2="256" y2="364" stroke-width="34"/>
+    <line x1="338" y1="274" x2="256" y2="364" stroke-width="34"/>
+  </g>
+  <g fill="#f6f2e9">
+    <circle cx="174" cy="274" r="40"/>
+    <circle cx="338" cy="274" r="40"/>
+    <circle cx="256" cy="364" r="42"/>
+  </g>
+
+  <!-- Compact bold abbey-green connecting edges -->
+  <g stroke="#1e3a2f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="256" y1="196" x2="174" y2="274"/>
+    <line x1="256" y1="196" x2="338" y2="274"/>
+    <line x1="174" y1="274" x2="256" y2="364"/>
+    <line x1="338" y1="274" x2="256" y2="364"/>
+  </g>
+
+  <!-- Bold vivid rubric red Latin Cross connected directly as root -->
+  <g stroke="#8f3a2b" stroke-width="26" stroke-linecap="square">
+    <line x1="256" y1="112" x2="256" y2="196"/>
+    <line x1="216" y1="146" x2="296" y2="146"/>
+  </g>
+
+  <!-- 3 Huge bold rubric crimson nodes ringed in abbey green (razor-sharp at 16-48px) -->
+  <g fill="#8f3a2b" stroke="#1e3a2f" stroke-width="9">
+    <circle cx="174" cy="274" r="28"/>
+    <circle cx="338" cy="274" r="28"/>
+    <circle cx="256" cy="364" r="30"/>
+  </g>
+</svg>

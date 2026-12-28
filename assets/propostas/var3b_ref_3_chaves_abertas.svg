@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" fill="#132820"/>
+
+  <!-- Double pure geometric octagon: outer burnished gold, inner crisp ivory -->
+  <polygon points="175,60 337,60 452,175 452,337 337,452 175,452 60,337 60,175"
+           stroke="#c5a059" stroke-width="10" stroke-linejoin="miter"/>
+  <polygon points="184,82 328,82 430,184 430,328 328,430 184,430 82,328 82,184"
+           stroke="#f6f2e9" stroke-width="6.5" stroke-linejoin="miter"/>
+
+  <!-- Burnished gold crossed keys opened wider (cradling angle ~28 deg) -->
+  <g stroke="#c5a059" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left-bow to upper-right-bit shaft -->
+    <line x1="154" y1="352" x2="366" y2="238" stroke-width="11"/>
+    <!-- Right-bow to upper-left-bit shaft -->
+    <line x1="358" y1="352" x2="146" y2="238" stroke-width="11"/>
+
+    <!-- Collar rings -->
+    <line x1="179" y1="327" x2="190" y2="347" stroke-width="8.5"/>
+    <line x1="333" y1="327" x2="322" y2="347" stroke-width="8.5"/>
+
+    <!-- Upper left notched key bit -->
+    <g transform="translate(150 240) rotate(28.3)">
+      <path d="M-24 0 L12 0 M-20 0 L-20 26 M-6 0 L-6 20 M8 0 L8 26 M-20 14 L-6 14" stroke-width="8"/>
+    </g>
+
+    <!-- Upper right notched key bit (mirrored) -->
+    <g transform="translate(362 240) rotate(-28.3)">
+      <path d="M24 0 L-12 0 M20 0 L20 26 M6 0 L6 20 M-8 0 L-8 26 M20 14 L6 14" stroke-width="8"/>
+    </g>
+
+    <!-- Left trefoil bow cleanly placed outward & below -->
+    <circle cx="127" cy="356" r="14" fill="#132820" stroke-width="7.5"/>
+    <circle cx="147" cy="381" r="14" fill="#132820" stroke-width="7.5"/>
+    <circle cx="155" cy="349" r="11" fill="#132820" stroke-width="6.5"/>
+
+    <!-- Right trefoil bow cleanly placed outward & below -->
+    <circle cx="385" cy="356" r="14" fill="#132820" stroke-width="7.5"/>
+    <circle cx="365" cy="381" r="14" fill="#132820" stroke-width="7.5"/>
+    <circle cx="357" cy="349" r="11" fill="#132820" stroke-width="6.5"/>
+  </g>
+
+  <!-- Crisp matte negative-space knockout halo layer (#132820) -->
+  <g stroke="#132820" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="256" y1="108" x2="256" y2="178" stroke-width="25"/>
+    <line x1="229" y1="130" x2="283" y2="130" stroke-width="25"/>
+    <line x1="256" y1="178" x2="196" y2="246" stroke-width="22"/>
+    <line x1="256" y1="178" x2="316" y2="246" stroke-width="22"/>
+    <line x1="196" y1="246" x2="164" y2="314" stroke-width="22"/>
+    <line x1="196" y1="246" x2="226" y2="314" stroke-width="22"/>
+    <line x1="316" y1="246" x2="286" y2="314" stroke-width="22"/>
+    <line x1="316" y1="246" x2="348" y2="314" stroke-width="22"/>
+  </g>
+  <g fill="#132820">
+    <circle cx="256" cy="178" r="24"/>
+    <circle cx="196" cy="246" r="21"/>
+    <circle cx="316" cy="246" r="21"/>
+    <circle cx="164" cy="314" r="19"/>
+    <circle cx="226" cy="314" r="19"/>
+    <circle cx="286" cy="314" r="19"/>
+    <circle cx="348" cy="314" r="19"/>
+  </g>
+
+  <!-- Foreground ivory 1->2->4 proof tree -->
+  <g stroke="#f6f2e9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="256" y1="178" x2="196" y2="246"/>
+    <line x1="256" y1="178" x2="316" y2="246"/>
+    <line x1="196" y1="246" x2="164" y2="314"/>
+    <line x1="196" y1="246" x2="226" y2="314"/>
+    <line x1="316" y1="246" x2="286" y2="314"/>
+    <line x1="316" y1="246" x2="348" y2="314"/>
+  </g>
+
+  <!-- Burnished gold Latin Cross connected seamlessly straight into the root node -->
+  <g stroke="#c5a059" stroke-width="11" stroke-linecap="square">
+    <line x1="256" y1="108" x2="256" y2="178"/>
+    <line x1="229" y1="130" x2="283" y2="130"/>
+  </g>
+
+  <!-- Tree nodes (ivory with subtle gold root ring) -->
+  <circle cx="256" cy="178" r="15" fill="#f6f2e9" stroke="#c5a059" stroke-width="4.5"/>
+  <circle cx="196" cy="246" r="13" fill="#f6f2e9"/>
+  <circle cx="316" cy="246" r="13" fill="#f6f2e9"/>
+  <circle cx="164" cy="314" r="12" fill="#f6f2e9"/>
+  <circle cx="226" cy="314" r="12" fill="#f6f2e9"/>
+  <circle cx="286" cy="314" r="12" fill="#f6f2e9"/>
+  <circle cx="348" cy="314" r="12" fill="#f6f2e9"/>
+</svg>
