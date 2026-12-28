@@ -4,8 +4,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Explorador de Provas — Fides et Ratio Computatrum</title>
+    <title>Explorador de Provas — Logica Dogmatum</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
     <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <link rel="stylesheet" href="assets/css/site.css">
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,6 +26,7 @@
     <!-- Sidebar Drawer -->
     <aside id="sidebar"
         class="fixed inset-y-0 left-0 z-50 w-80 lg:w-[22rem] bg-paper-alt border-r border-rule flex flex-col transform -translate-x-full md:translate-x-0 md:static transition-transform duration-300 ease-in-out shrink-0 h-full">
+        <div class="w-80 lg:w-[22rem] h-full flex flex-col shrink-0">
         <div class="p-5 border-b border-rule space-y-4">
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-3 text-xs font-medium">
@@ -30,11 +34,6 @@
                         class="inline-flex items-center gap-1.5 min-h-[36px] text-abbey hover:text-rubric font-semibold transition-colors">
                         <span aria-hidden="true">←</span>
                         <span>Página Inicial</span>
-                    </a>
-                    <span class="text-rule" aria-hidden="true">|</span>
-                    <a href="lab/index_legado.html"
-                        class="inline-flex items-center min-h-[36px] text-ink-muted hover:text-ink transition-colors">
-                        Menu lateral
                     </a>
                 </div>
                 <button id="mobile-close-btn" type="button"
@@ -46,14 +45,13 @@
                 </button>
             </div>
 
-            <div class="space-y-1">
-                <div class="flex items-center gap-2">
-                    <svg class="w-3.5 h-4 text-rubric shrink-0" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                        <path d="M8 1.5v17M3 6.5h10"/>
-                    </svg>
-                    <span class="folio-label text-rubric">Fides et Ratio Computatrum</span>
+            <div class="flex items-center gap-3">
+                <img src="assets/logo-header.png" alt="Brasão Logica Dogmatum"
+                    class="w-11 h-11 object-contain shrink-0">
+                <div class="space-y-0.5 min-w-0">
+                    <span class="block folio-label text-rubric">Logica Dogmatum</span>
+                    <h1 class="font-display text-3xl font-semibold text-ink leading-tight">Árvore de Provas</h1>
                 </div>
-                <h1 class="font-display text-3xl font-semibold text-ink leading-tight">Árvore de Provas</h1>
             </div>
 
             <div class="relative">
@@ -77,13 +75,14 @@
                     <circle cx="18" cy="18" r="2"/>
                     <path d="M7.9 8.1 10.2 11m6-3.1L13.7 11m-3.2 3.1-2.6 2.8m5.6-2.8 2.8 2.6"/>
                 </svg>
-                <span>Grafo Geral (Obsidian)</span>
+                <span>Grafo Geral</span>
             </button>
         </div>
 
         <!-- Categorized List -->
         <div id="dogma-list-container" class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-2">
             <!-- Categories injected here -->
+        </div>
         </div>
     </aside>
 
@@ -101,6 +100,21 @@
                             d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
                 </button>
+                <button id="desktop-sidebar-toggle" type="button"
+                    class="hidden md:inline-flex w-[42px] h-[42px] border border-rule bg-paper-alt text-ink hover:border-abbey hover:bg-sheet transition-colors items-center justify-center shrink-0"
+                    aria-controls="sidebar" aria-expanded="true"
+                    aria-label="Recuar barra lateral" title="Recuar barra lateral">
+                    <svg id="icon-sidebar-collapse" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="1"/>
+                        <path d="M9 4v16"/>
+                        <path d="M16 9l-3 3 3 3"/>
+                    </svg>
+                    <svg id="icon-sidebar-expand" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="1"/>
+                        <path d="M9 4v16"/>
+                        <path d="M14 9l3 3-3 3"/>
+                    </svg>
+                </button>
                 <div class="min-w-0">
                     <h2 id="selected-title" class="font-display text-xl sm:text-2xl font-semibold text-ink truncate">
                         Selecione um dogma na lista
@@ -110,7 +124,7 @@
 
             <div class="view-toggle shrink-0" id="toggle-container" style="display: inline-flex;" role="group" aria-label="Modo de visualização">
                 <button id="view-text" type="button" class="active">Dossiê Epistêmico</button>
-                <button id="view-tree" type="button">Árvore (D3)</button>
+                <button id="view-tree" type="button">Árvore Lógica</button>
                 <button id="view-global" type="button">Grafo Geral</button>
             </div>
         </header>
@@ -138,7 +152,7 @@
                         <p class="editorial-prose text-ink-muted">
                             Selecione um dogma no painel lateral para abrir seu
                             <span class="key-highlight">Dossiê Epistêmico</span>, navegar pela
-                            <strong class="key-abbey">Árvore de Causalidade (D3)</strong> ou explorar o
+                            <strong class="key-abbey">Árvore de Causalidade</strong> ou explorar o
                             <strong class="key-rubric">Grafo Geral Doutrinário</strong> com todos os vínculos entre
                             definições, revelações base, pressupostos e objeções históricas.
                         </p>
@@ -155,7 +169,7 @@
                                 <circle cx="18" cy="18" r="2"/>
                                 <path d="M7.9 8.1 10.2 11m6-3.1L13.7 11m-3.2 3.1-2.6 2.8m5.6-2.8 2.8 2.6"/>
                             </svg>
-                            <span>Abrir Grafo Geral (Obsidian)</span>
+                            <span>Abrir Grafo Geral</span>
                         </button>
                         <a href="#trindade"
                             class="min-h-[46px] px-5 border border-rule bg-paper text-ink hover:border-abbey transition-colors text-sm font-semibold inline-flex items-center">

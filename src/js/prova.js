@@ -61,6 +61,57 @@
         const mobileCloseBtn = document.getElementById('mobile-close-btn');
         const sidebar = document.getElementById('sidebar');
         const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+        const desktopSidebarToggle = document.getElementById('desktop-sidebar-toggle');
+        const iconSidebarCollapse = document.getElementById('icon-sidebar-collapse');
+        const iconSidebarExpand = document.getElementById('icon-sidebar-expand');
+        const SIDEBAR_STORAGE_KEY = 'prova-sidebar-collapsed';
+        let desktopSidebarCollapsed = false;
+        let resizeTimer;
+
+        function scheduleLayoutRefresh(delay = 150) {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                if (currentView === 'tree' && currentProof) {
+                    renderArgumentTree(currentProof, document.getElementById('tree-container'));
+                } else if (currentView === 'global') {
+                    renderGlobalGraph(document.getElementById('global-graph-container'));
+                }
+            }, delay);
+        }
+
+        function syncSidebarInert() {
+            if (sidebar) {
+                sidebar.inert = window.innerWidth >= 768 && desktopSidebarCollapsed;
+            }
+        }
+
+        function applyDesktopSidebarState(collapsed, { refresh = true, persist = true } = {}) {
+            desktopSidebarCollapsed = Boolean(collapsed);
+            if (sidebar) {
+                sidebar.classList.toggle('is-collapsed', desktopSidebarCollapsed);
+            }
+            syncSidebarInert();
+
+            if (desktopSidebarToggle) {
+                const label = desktopSidebarCollapsed ? 'Expandir barra lateral' : 'Recuar barra lateral';
+                desktopSidebarToggle.setAttribute('aria-expanded', String(!desktopSidebarCollapsed));
+                desktopSidebarToggle.setAttribute('aria-label', label);
+                desktopSidebarToggle.setAttribute('title', label);
+            }
+            if (iconSidebarCollapse) iconSidebarCollapse.classList.toggle('hidden', desktopSidebarCollapsed);
+            if (iconSidebarExpand) iconSidebarExpand.classList.toggle('hidden', !desktopSidebarCollapsed);
+
+            if (persist) {
+                try {
+                    localStorage.setItem(SIDEBAR_STORAGE_KEY, desktopSidebarCollapsed ? '1' : '0');
+                } catch {}
+            }
+
+            if (refresh) {
+                const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                scheduleLayoutRefresh(reduceMotion ? 0 : 240);
+            }
+        }
 
         function toggleMobileMenu() {
             const isOpen = !sidebar.classList.contains('-translate-x-full');
@@ -76,6 +127,15 @@
         if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMobileMenu);
         if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', toggleMobileMenu);
         if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', toggleMobileMenu);
+        if (desktopSidebarToggle) {
+            desktopSidebarToggle.addEventListener('click', () => applyDesktopSidebarState(!desktopSidebarCollapsed));
+        }
+
+        let initialSidebarCollapsed = false;
+        try {
+            initialSidebarCollapsed = localStorage.getItem(SIDEBAR_STORAGE_KEY) === '1';
+        } catch {}
+        applyDesktopSidebarState(initialSidebarCollapsed, { refresh: false, persist: false });
 
         const categoryLookup = {};
         Object.keys(CATEGORIAS_MAP).forEach((cat) => {
@@ -88,7 +148,7 @@
         async function loadIndex() {
             try {
                 const res = await fetch('data/proofs/index.json');
-                if (!res.ok) throw new Error('Não foi possível carregar index.json');
+                if (!res.ok) throw new Error('Não foi possível carregar o índice de dogmas');
                 allDogmas = await res.json();
                 editorialContent = await ConteudoDogmas.load();
                 for (const item of Object.values(editorialContent.categorias).flat()) {
@@ -266,7 +326,7 @@
                 document.getElementById('view-global').classList.add('active');
                 globalGraphContainer.classList.remove('hidden');
                 if (welcomeState) welcomeState.style.display = 'none';
-                title.textContent = 'Grafo Geral da Doutrina (Obsidian View)';
+                title.textContent = 'Grafo Geral da Doutrina';
                 renderGlobalGraph(globalGraphContainer);
             } else {
                 document.getElementById('view-text').classList.add('active');
@@ -1692,16 +1752,9 @@
             document.getElementById('close-inspector').onclick = () => inspector.classList.add('hidden');
         }
 
-        let resizeTimer;
         window.addEventListener('resize', () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => {
-                if (currentView === 'tree' && currentProof) {
-                    renderArgumentTree(currentProof, document.getElementById('tree-container'));
-                } else if (currentView === 'global') {
-                    renderGlobalGraph(document.getElementById('global-graph-container'));
-                }
-            }, 150);
+            syncSidebarInert();
+            scheduleLayoutRefresh(150);
         });
 
         document.getElementById('search-dogma').addEventListener('input', function (e) {

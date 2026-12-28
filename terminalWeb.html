@@ -4,8 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Terminal Web Prolog — Fides et Ratio Computatrum</title>
+    <title>Terminal Web Prolog — Logica Dogmatum</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
     <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <link rel="stylesheet" href="assets/css/site.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,13 +35,8 @@
                     class="inline-flex items-center min-h-[44px] text-ink-muted hover:text-ink transition-colors">
                     Árvore de Provas
                 </a>
-                <span class="text-rule select-none" aria-hidden="true">|</span>
-                <a href="lab/index_legado.html"
-                    class="inline-flex items-center min-h-[44px] text-ink-muted hover:text-ink transition-colors">
-                    Menu lateral
-                </a>
             </nav>
-            <span id="engine-version" class="badge-gold">SWI-Prolog · WASM</span>
+            <span id="engine-version" class="badge-gold">SWI-Prolog no navegador</span>
         </div>
     </header>
 
@@ -47,15 +45,16 @@
 
         <!-- Editorial Masthead -->
         <section class="border-b border-rule pb-7 space-y-3">
-            <div class="flex items-center gap-2.5">
-                <svg class="w-3.5 h-4 text-rubric shrink-0" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                    <path d="M8 1.5v17M3 6.5h10" />
-                </svg>
-                <span class="folio-label text-rubric">Laboratório Lógico · Inferência em Tempo&nbsp;Real</span>
+            <div class="flex items-center gap-3.5">
+                <img src="assets/logo-header.png" alt="Brasão Logica Dogmatum"
+                    class="w-12 h-12 object-contain shrink-0">
+                <div class="space-y-1 min-w-0">
+                    <span class="block folio-label text-rubric">Laboratório Lógico · Inferência em Tempo&nbsp;Real</span>
+                    <h1 class="font-display text-4xl sm:text-5xl font-semibold text-ink tracking-tight leading-[1.05]">
+                        Logica <em class="text-rubric font-normal">Dogmatum</em>
+                    </h1>
+                </div>
             </div>
-            <h1 class="font-display text-4xl sm:text-5xl font-semibold text-ink tracking-tight leading-[1.05]">
-                Fides et Ratio <em class="text-rubric font-normal">Computatrum</em>
-            </h1>
             <p class="editorial-prose text-ink-muted max-w-[64ch]">
                 Console interativo que carrega diretamente no navegador a base de conhecimento em Prolog, com o mesmo motor SWI-Prolog usado para gerar as provas, para executar consultas formais sobre os 44&nbsp;dogmas católicos.
             </p>
@@ -160,7 +159,7 @@
                                 <path d="M4 6l4 4-4 4M10 14h6" />
                             </svg>
                             <span class="font-mono text-xs tracking-[0.08em] uppercase text-[#f0ece1] truncate">
-                                SWI-PROLOG (WASM) · CONSOLE LOCAL
+                                SWI-PROLOG · CONSOLE INTERATIVO
                             </span>
                         </div>
                         <button type="button" onclick="clearTerminal()"
@@ -184,7 +183,7 @@
     <!-- Colophon Footer -->
     <footer class="bg-paper border-t border-rule mt-auto shrink-0">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
-            <span class="font-mono">Fides et Ratio Computatrum · Base Prolog local</span>
+            <span class="font-mono">Logica Dogmatum · Base Prolog local</span>
             <span>Para visualizar árvores e dossiês, abra <a href="prova.html" class="text-abbey hover:text-rubric font-semibold underline underline-offset-2">Árvore de Provas</a>.</span>
         </div>
     </footer>

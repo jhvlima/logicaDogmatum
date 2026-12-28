@@ -186,7 +186,7 @@
                 const maior = Math.floor(v / 10000);
                 const menor = Math.floor(v / 100) % 100;
                 const correcao = v % 100;
-                engineBadge.textContent = `SWI-Prolog ${maior}.${menor}.${correcao} · WASM`;
+                engineBadge.textContent = `SWI-Prolog ${maior}.${menor}.${correcao}`;
             } catch (e) {
                 // Mantém o rótulo genérico do HTML.
             }

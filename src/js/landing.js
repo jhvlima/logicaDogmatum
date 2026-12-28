@@ -145,7 +145,7 @@
                 categoria: 'Clássicos',
                 titulo: 'Proslogion',
                 autor: 'Santo Anselmo de Cantuária',
-                papel: 'Tradição clássica de fides quaerens intellectum: a fé que busca compreender o que já acolhe, presente na biblioteca local em books/.',
+                papel: 'Tradição clássica de fides quaerens intellectum: a fé que busca compreender o que já acolhe, presente na biblioteca de referência do projeto.',
                 url: ''
             },
             {
@@ -198,7 +198,7 @@
                     </div>
                     ${item.url
                         ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] text-sm font-semibold text-abbey hover:text-rubric underline underline-offset-4 self-start">Ler no site do Vaticano ↗</a>`
-                        : `<span class="folio-label text-xs text-ink-muted pt-2">Biblioteca local (books/)</span>`}
+                        : `<span class="folio-label text-xs text-ink-muted pt-2">Acervo de referência</span>`}
                 `;
                 readingShelfEl.appendChild(entry);
             });
@@ -293,7 +293,7 @@
                             <div class="pt-2">
                                 <a href="prova.html#${esc(p.dogma)}" target="_blank" rel="noopener noreferrer"
                                     class="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 bg-abbey text-sheet text-sm font-semibold hover:bg-abbey-dark transition-colors">
-                                    <span>Abrir árvore completa em prova.html</span><span aria-hidden="true">→</span>
+                                    <span>Ver prova completa</span><span aria-hidden="true">→</span>
                                 </a>
                             </div>
                         </div>
@@ -325,7 +325,7 @@
                     </div>
                 `;
             } catch (err) {
-                readingRoomEl.innerHTML = `<p class="text-sm text-rubric">Não foi possível carregar a folha de leitura (${esc(err.message)}). Consulte <a class="underline font-semibold" href="prova.html#${esc(proofId)}">prova.html</a>.</p>`;
+                readingRoomEl.innerHTML = `<p class="text-sm text-rubric">Não foi possível carregar a folha de leitura (${esc(err.message)}). Consulte o <a class="underline font-semibold" href="prova.html#${esc(proofId)}">Explorador de Provas</a>.</p>`;
             }
         }
 
