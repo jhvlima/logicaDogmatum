@@ -56,3 +56,21 @@ Para evitar páginas monocromáticas ou neutras demais, os trechos de maior peso
 | `--abbey-wash` (`#e4ede8`) + `--abbey` | Núcleo doutrinário (`Definição magisterial`), vereditos aprovados e categorias Teológicas/Criação (`.callout-abbey`, `.badge-abbey`) |
 | `--marian` (`#23435c`), `--marian-wash` (`#e5ecf2`) | Categorias Marianas e Eclesiais (`.badge-marian`) |
 | `.focal-abbey` / `.epigraph-panel` | Faixas focais de fundo verde-abadia com texto marfim e destaques em ouro claro (`#e8c982` / `#f0d796`) |
+
+## 6. Árvore do Argumento (`prova.html`)
+
+A visão "Árvore" mostra o mesmo conteúdo do dossiê como um mapa: o dogma à esquerda, as sete seções numeradas do dossiê (01 Definição a 07 Objeções; a 06 são os axiomas do modelo) como ramos, e os itens cadastrados como folhas, com o texto real no rótulo. Em telas com menos de `880px` de área útil o desenho passa a ser uma árvore recuada, de cima para baixo.
+
+| Marca | Papel no argumento | Estilo |
+| --- | --- | --- |
+| Círculo cheio | Sustenta o dogma | `--abbey` |
+| Losango | Objeção | `#a8432f` (rubrica um tom mais clara) |
+| Anel com visto | Resposta à objeção | contorno `--abbey` sobre `--sheet` |
+| Anel tracejado | Ainda não cadastrado | contorno `--ink-muted` tracejado |
+| Disco com anel dourado | O dogma | `--abbey-dark` com contorno `--gold` |
+
+- **Forma e cor dizem o papel; a categoria vem escrita.** O verde-abadia funciona como neutro e só a objeção recebe cor de destaque. O par foi conferido para daltonismo (separação protan ΔE 12,4) e a forma repete a informação, de modo que nada depende só da cor.
+- **O texto do rótulo usa as tintas de texto** (`--ink`, `--ink-muted`), nunca a cor da marca.
+- **Nada fica preso ao mouse.** O rótulo mostra até três linhas; o texto completo abre numa ficha encaixada embaixo da árvore, por clique, toque ou teclado (Enter/Espaço; Esc fecha). Cada nó é focalizável e tem descrição para leitor de tela.
+- **Lacunas aparecem.** Um ramo sem dados é desenhado com anel tracejado e a frase "Sem … cadastrado", para explicar o veredito de modelagem.
+- **Ligações em cotovelo de cantos arredondados**, em filete de `1.5px`; a trilha do item até o dogma escurece ao passar o mouse ou focar.

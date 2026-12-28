@@ -261,7 +261,7 @@
                 document.getElementById('view-tree').classList.add('active');
                 treeContainer.classList.remove('hidden');
                 if (welcomeState && currentProof) welcomeState.style.display = 'none';
-                if (currentProof) renderTree(currentProof, treeContainer);
+                if (currentProof) renderArgumentTree(currentProof, treeContainer);
             } else if (view === 'global') {
                 document.getElementById('view-global').classList.add('active');
                 globalGraphContainer.classList.remove('hidden');
@@ -335,7 +335,7 @@
                 html += `
                 <section class="p-6 sm:p-10 border-b border-rule space-y-4">
                     <div class="flex items-center gap-2.5">
-                        <span class="folio-label text-rubric">01 · Núcleo Doutrinário</span>
+                        <span id="dossie-01" class="folio-label text-rubric scroll-mt-6">01 · Núcleo Doutrinário</span>
                     </div>
                     <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Definição Magisterial</h3>
                     <div class="callout-gold p-5 sm:p-6 space-y-3">
@@ -355,7 +355,7 @@
                 html += `
                 <section class="p-6 sm:p-10 border-b border-rule bg-paper space-y-5">
                     <div class="space-y-1">
-                        <span class="folio-label text-rubric">02 · Condições Prévias</span>
+                        <span id="dossie-02" class="folio-label text-rubric scroll-mt-6">02 · Condições Prévias</span>
                         <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Pressupostos de Assentimento</h3>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -379,7 +379,7 @@
                 html += `
                 <section class="p-6 sm:p-10 border-b border-rule space-y-5">
                     <div class="space-y-1">
-                        <span class="folio-label text-rubric">03 · Depósito da Fé</span>
+                        <span id="dossie-03" class="folio-label text-rubric scroll-mt-6">03 · Depósito da Fé</span>
                         <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Revelações Base</h3>
                     </div>
                     <div class="space-y-3">
@@ -404,7 +404,7 @@
                 html += `
                 <section class="p-6 sm:p-10 border-b border-rule bg-paper space-y-5">
                     <div class="space-y-1">
-                        <span class="folio-label text-rubric">04 · Escritura, Tradição &amp; Concílios</span>
+                        <span id="dossie-04" class="folio-label text-rubric scroll-mt-6">04 · Escritura, Tradição &amp; Concílios</span>
                         <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Bases de Sustentação</h3>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -424,7 +424,7 @@
                             <span class="folio-label text-rubric block border-b border-rule pb-2">Sagrada Escritura</span>
                             <ul class="space-y-2">`;
                     data.sustentacao.biblicos.forEach((b) => {
-                        html += `<li class="flex items-start gap-2 text-ink text-xs leading-relaxed"><span class="text-rubric font-bold shrink-0" aria-hidden="true">·</span><span>${esc(noStraggler(b))}</span></li>`;
+                        html += `<li class="flex items-start gap-2 text-ink text-xs leading-relaxed"><span class="text-rubric font-bold shrink-0" aria-hidden="true">·</span><span>${esc(formatarPassagem(b))}</span></li>`;
                     });
                     html += `</ul></div>`;
                 }
@@ -458,7 +458,7 @@
                 html += `
                 <section class="p-6 sm:p-10 border-b border-rule space-y-5">
                     <div class="space-y-1">
-                        <span class="folio-label text-rubric">05 · Conferência Primária</span>
+                        <span id="dossie-05" class="folio-label text-rubric scroll-mt-6">05 · Conferência Primária</span>
                         <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Referências Magisteriais Aprovadas</h3>
                     </div>
                     <div class="space-y-4">
@@ -498,17 +498,42 @@
                 html += `</div></section>`;
             }
 
+            if (data.axiomas && data.axiomas.length > 0) {
+                html += `
+                <section class="p-6 sm:p-10 border-b border-rule space-y-5">
+                    <div class="space-y-1">
+                        <span id="dossie-06" class="folio-label text-rubric scroll-mt-6">06 · Premissas do Modelo</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Axiomas que Justificam o Dogma</h3>
+                        <p class="text-sm text-ink-muted leading-relaxed max-w-[64ch]">Verdades primeiras que o modelo toma como ponto de partida, sem demonstrá-las, e das quais este dogma decorre.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                `;
+                data.axiomas.forEach((a) => {
+                    html += `
+                        <div class="bg-sheet border border-rule border-t-2 border-t-abbey p-4 sm:p-5 space-y-2">
+                            <div class="flex items-start justify-between gap-2">
+                                <strong class="text-ink text-xs font-mono break-all">${esc(String(a.id).replace(/_/g, ' '))}</strong>
+                                <span class="badge-abbey shrink-0">axioma</span>
+                            </div>
+                            <p class="editorial-prose text-[0.98rem] text-ink leading-relaxed">${esc(noStraggler(a.descricao))}</p>
+                            ${a.justificativa ? `<p class="text-xs text-ink-muted leading-relaxed"><strong class="text-ink">Por que sustenta este dogma:</strong> ${esc(noStraggler(a.justificativa))}</p>` : ''}
+                        </div>
+                    `;
+                });
+                html += `</div></section>`;
+            }
+
             if (data.objecoes && data.objecoes.length > 0) {
                 html += `
                 <section class="p-6 sm:p-10 bg-paper space-y-5">
                     <div class="space-y-1">
-                        <span class="folio-label text-rubric">06 · Dialética Histórica</span>
+                        <span id="dossie-07" class="folio-label text-rubric scroll-mt-6">07 · Dialética Histórica</span>
                         <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Objeções Identificadas (${data.objecoes.length})</h3>
                     </div>
                     <div class="space-y-4">
                 `;
 
-                data.objecoes.forEach((obj) => {
+                ConteudoDogmas.ordenarObjecoes(data.objecoes).forEach((obj) => {
                     html += `
                         <div class="border border-rule bg-sheet overflow-hidden">
                             <div class="callout-rubric border-x-0 border-b border-b-[#dec1b6] p-5 space-y-2">
@@ -516,7 +541,7 @@
                                     <div class="space-y-1">
                                         <span class="folio-label text-[11px] text-rubric block">Argumento Opositor</span>
                                         <p class="font-display text-xl font-semibold text-ink leading-tight">${esc(String(obj.argumento || '').replace(/_/g, ' '))}</p>
-                                        ${obj.versiculo ? `<p class="text-xs text-ink-muted"><strong class="text-ink">Referência Bíblica:</strong> ${esc(obj.versiculo)}</p>` : ''}
+                                        ${obj.versiculo ? `<p class="text-xs text-ink-muted"><strong class="text-ink">Referência Bíblica:</strong> ${esc(formatarPassagem(obj.versiculo))}</p>` : ''}
                                         ${obj.suporte_argumento ? `<p class="text-xs text-ink-muted"><strong class="text-ink">Suporte:</strong> ${esc(noStraggler(obj.suporte_argumento))}</p>` : ''}
                                     </div>
                                     ${obj.tipo_heresia ? `<span class="badge-rubric shrink-0 self-start">${esc(obj.tipo_heresia)}</span>` : ''}
@@ -545,178 +570,723 @@
             return html;
         }
 
-        function renderTree(data, container) {
-            container.innerHTML = '';
-            d3.selectAll('.tree-tooltip').remove();
+        /* -------------------------------------------------------------------
+           Árvore do argumento
 
-            const width = container.clientWidth;
-            const height = container.clientHeight;
-            if (width === 0 || height === 0) return;
+           Lê-se da esquerda para a direita: o dogma, as sete perguntas do
+           dossiê (as mesmas seções numeradas de 01 a 07) e os itens cadastrados
+           em cada uma, com o texto de verdade no lugar de rótulos genéricos.
+           Em telas estreitas o desenho vira uma árvore recuada, de cima para baixo.
 
-            const margin = { top: 40, right: 24, bottom: 40, left: 24 };
+           A forma e a cor da marca dizem o papel do item no argumento (sustenta,
+           objeta, responde, ainda não cadastrado); a categoria vem escrita no ramo.
+           Clicar num item abre a ficha com o texto completo; clicar numa pergunta
+           recolhe ou abre o ramo.
+           ------------------------------------------------------------------- */
+        const LIVROS_BIBLICOS = {
+            genesis: 'Gênesis', exodo: 'Êxodo', levitico: 'Levítico', numeros: 'Números', deuteronomio: 'Deuteronômio',
+            salmos: 'Salmos', proverbios: 'Provérbios', sabedoria: 'Sabedoria', isaias: 'Isaías', jeremias: 'Jeremias',
+            ezequiel: 'Ezequiel', daniel: 'Daniel', malaquias: 'Malaquias', '2_macabeus': '2 Macabeus',
+            mateus: 'Mateus', marcos: 'Marcos', lucas: 'Lucas', joao: 'João', atos: 'Atos', romanos: 'Romanos',
+            '1_corintios': '1 Coríntios', '2_corintios': '2 Coríntios', galatas: 'Gálatas', efesios: 'Efésios',
+            filipenses: 'Filipenses', colossenses: 'Colossenses', '1_tessalonicenses': '1 Tessalonicenses',
+            '2_tessalonicenses': '2 Tessalonicenses', '1_timoteo': '1 Timóteo', '2_timoteo': '2 Timóteo', tito: 'Tito',
+            hebreus: 'Hebreus', tiago: 'Tiago', '1_pedro': '1 Pedro', '2_pedro': '2 Pedro', '1_joao': '1 João',
+            judas: 'Judas', apocalipse: 'Apocalipse'
+        };
 
-            const svg = d3.select(container).append('svg')
-                .attr('width', '100%')
-                .attr('height', '100%')
-                .attr('viewBox', [0, 0, width, height]);
+        const humanizar = (valor) => {
+            const texto = String(valor ?? '').replace(/_/g, ' ').trim();
+            return texto ? texto[0].toUpperCase() + texto.slice(1) : '';
+        };
 
-            const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
-            svg.call(d3.zoom().on('zoom', (event) => {
-                g.attr('transform', event.transform);
-            }));
-
-            const treeData = buildTreeData(data);
-            const tree = d3.tree().size([width - margin.left - margin.right, height - margin.top - margin.bottom - 80]);
-            const root = d3.hierarchy(treeData);
-            tree(root);
-
-            const linkGenerator = d3.linkVertical()
-                .x((d) => d.x)
-                .y((d) => d.y);
-
-            g.selectAll('.link')
-                .data(root.links())
-                .enter().append('path')
-                .attr('class', 'link')
-                .attr('fill', 'none')
-                .attr('d', linkGenerator);
-
-            const nodes = g.selectAll('.node')
-                .data(root.descendants())
-                .enter().append('g')
-                .attr('class', (d) => {
-                    let cls = 'node';
-                    if (d.data.type === 'raiz') cls += ' node-raiz';
-                    else if (d.data.type === 'support') cls += ' node-support';
-                    else if (d.data.type === 'objection') cls += ' node-objecao';
-                    else if (d.data.type === 'resolution') cls += ' node-resolucao';
-                    return cls;
-                })
-                .attr('transform', (d) => `translate(${d.x},${d.y})`);
-
-            nodes.append('circle').attr('r', (d) => d.data.type === 'raiz' ? 9 : 7);
-
-            nodes.append('text')
-                .attr('dy', (d) => d.children ? -13 : 20)
-                .attr('text-anchor', 'middle')
-                .text((d) => d.data.label);
-
-            const tooltipDiv = d3.select('body').append('div')
-                .attr('class', 'tree-tooltip fixed hidden bg-sheet border border-rule border-t-2 border-t-abbey p-3.5 max-w-xs z-50 text-xs text-ink pointer-events-none');
-
-            nodes.on('mouseover', function (e, d) {
-                if (d.data.tooltip) {
-                    tooltipDiv.classed('hidden', false)
-                        .html(`<strong class="font-display text-base font-semibold text-ink block">${esc(d.data.label)}</strong><span class="text-ink-muted mt-1 block leading-relaxed">${esc(d.data.tooltip)}</span>`)
-                        .style('left', `${Math.min(e.clientX + 16, window.innerWidth - 330)}px`)
-                        .style('top', `${Math.max(e.clientY - 12, 12)}px`);
-                }
-            }).on('mousemove', function (e) {
-                tooltipDiv
-                    .style('left', `${Math.min(e.clientX + 16, window.innerWidth - 330)}px`)
-                    .style('top', `${Math.max(e.clientY - 12, 12)}px`);
-            }).on('mouseout', function () {
-                tooltipDiv.classed('hidden', true);
-            });
+        // "passagem(joao,1,1)" (como o Prolog exporta) -> "João 1,1".
+        function formatarPassagem(valor) {
+            const achado = /^passagem\(\s*'?([^',]+)'?\s*,\s*(\d+)\s*,\s*(\d+)/.exec(String(valor ?? ''));
+            if (!achado) return String(valor ?? '');
+            return `${LIVROS_BIBLICOS[achado[1]] || humanizar(achado[1])} ${achado[2]},${achado[3]}`;
         }
 
-        function buildTreeData(proof) {
-            const root = {
-                label: proof.nome ? proof.nome.substring(0, 18) + (proof.nome.length > 18 ? '…' : '') : proof.dogma,
-                type: 'raiz',
-                tooltip: `Dogma Central: ${proof.nome || proof.dogma}`,
-                children: []
-            };
+        const ROTULOS_NIVEL = { natural: 'natural', historico: 'histórico', revelacional: 'revelacional', eclesial: 'eclesial' };
+        const ROTULOS_TIPO_REVELACAO = { explicita: 'explícita', implicita: 'implícita', virtual: 'virtual' };
+        const ROTULOS_GRAU = { definicao_solene: 'definição solene', definitivo: 'definitivo', ordinario: 'ordinário', a_confirmar: 'a confirmar' };
+        const ROTULOS_PAPEL_FONTE = { definicao: 'definição' };
+        const rotular = (mapa, valor) => mapa[valor] || humanizar(valor).toLowerCase();
 
-            if (proof.definicao_dogmatica && Object.keys(proof.definicao_dogmatica).length > 0) {
-                const d = proof.definicao_dogmatica;
-                root.children.push({
-                    label: 'Definição',
-                    type: 'support',
-                    tooltip: d.texto || 'Definição magisterial cadastrada.',
-                    children: [
-                        { label: d.grau ? String(d.grau).replace(/_/g, ' ') : 'grau', type: 'support-leaf', tooltip: d.conexao_revelacao || '' },
-                        { label: d.fonte_aprovada ? 'Fonte aprovada' : 'Fonte pendente', type: 'support-leaf', tooltip: d.fonte_id || '' }
-                    ]
-                });
-            }
+        const EXPLICACAO_VEREDITO = {
+            definicao_magisterial_resistente: 'Há definição com fonte magisterial conferida, e todas as objeções cadastradas têm resposta.',
+            definicao_magisterial_presente: 'Há definição com fonte magisterial conferida; ainda não há objeções cadastradas.',
+            incompleto: 'Há dados parciais, mas falta uma definição com fonte magisterial conferida.',
+            nao_modelado: 'Ainda não há definição dogmática cadastrada. O veredito descreve o estado da modelagem, não a verdade do dogma.',
+            conflito_nos_dados: 'Há inconsistência nos dados: uma referência que não existe ou uma objeção sem resposta.'
+        };
 
-            if (proof.pressupostos_assentimento && proof.pressupostos_assentimento.length > 0) {
-                root.children.push({
-                    label: `Pressupostos (${proof.pressupostos_assentimento.length})`,
-                    type: 'support',
-                    tooltip: 'Condições de assentimento.',
-                    children: proof.pressupostos_assentimento.map((p) => ({
-                        label: p.nivel,
-                        type: 'support-leaf',
-                        tooltip: `${p.id}: ${p.proposicao}`
-                    }))
-                });
-            }
+        const LEGENDA_ARVORE = [
+            ['sustenta', 'sustenta o dogma'],
+            ['objeta', 'objeção'],
+            ['responde', 'resposta à objeção'],
+            ['lacuna', 'ainda não cadastrado']
+        ];
 
-            if (proof.revelacoes_base && proof.revelacoes_base.length > 0) {
-                root.children.push({
-                    label: `Revelações (${proof.revelacoes_base.length})`,
-                    type: 'support',
-                    tooltip: 'Verdades reveladas elementares.',
-                    children: proof.revelacoes_base.map((r) => ({
-                        label: r.tipo,
-                        type: 'support-leaf',
-                        tooltip: `${r.id}: ${r.proposicao}`
-                    }))
-                });
-            }
+        const estadoArvore = { dogma: null, recolhidos: new Set(), selecionado: null, fontesAguardadas: false };
 
-            if (proof.sustentacao) {
-                const s = proof.sustentacao;
-                const children = [];
-                if (s.axioma && s.axioma !== '') children.push({ label: 'Axioma', type: 'support-leaf', tooltip: s.axioma });
-                if (s.biblicos && s.biblicos.length > 0) {
-                    s.biblicos.forEach((b) => children.push({ label: 'Escritura', type: 'support-leaf', tooltip: String(b) }));
-                }
-                if (s.documentos && s.documentos.length > 0) children.push({ label: `Documentos (${s.documentos.length})`, type: 'support-leaf', tooltip: s.documentos.join(', ') });
-                if (s.concilios && s.concilios.length > 0) children.push({ label: `Concílios (${s.concilios.length})`, type: 'support-leaf', tooltip: s.concilios.join(', ') });
-                if (children.length > 0) {
-                    root.children.push({ label: 'Fundamentos', type: 'support', tooltip: 'Bases axiomáticas e bíblicas.', children });
-                }
-            }
+        function montarArvoreArgumento(proof, titulo, apresentacao) {
+            const detalhes = (pares) => pares.filter(([, valor]) => String(valor ?? '').trim() !== '');
+            const folha = (campos) => ({ tipo: 'folha', papel: 'sustenta', filhos: [], detalhes: [], ...campos });
+            const referencias = proof.referencias_magisteriais || [];
+            const ramos = [];
 
-            if (proof.referencias_magisteriais && proof.referencias_magisteriais.length > 0) {
-                root.children.push({
-                    label: `Magistério (${proof.referencias_magisteriais.length})`,
-                    type: 'support',
-                    tooltip: 'Referências magisteriais aprovadas.',
-                    children: proof.referencias_magisteriais.map((ref) => ({
-                        label: ref.titulo ? ref.titulo.substring(0, 14) + '…' : 'Fonte',
-                        type: 'support-leaf',
-                        tooltip: `${ref.titulo || ref.id}`
-                    }))
-                });
-            }
-
-            if (proof.objecoes && proof.objecoes.length > 0) {
-                root.children.push({
-                    label: 'Objeções',
-                    type: 'objection',
-                    tooltip: 'Desafios lógicos e heresias.',
-                    children: proof.objecoes.map((o) => ({
-                        label: String(o.argumento || '').replace(/_/g, ' ').substring(0, 14) + '…',
-                        type: o.resolvida ? 'resolution' : 'objection',
-                        tooltip: `${String(o.argumento || '').replace(/_/g, ' ')} — ${o.resolvida ? '(Resolvida pela Igreja)' : '(Em Disputa)'}`,
-                        children: o.resolvida && o.resolucao && o.resolucao.texto ? [
-                            { label: 'Resolução', type: 'resolution-leaf', tooltip: o.resolucao.texto }
-                        ] : []
-                    }))
-                });
-            }
-
-            root.children.push({
-                label: `Veredito: ${vereditoLabel(proof.veredito)}`,
-                type: 'raiz',
-                tooltip: `Veredito da modelagem: ${vereditoLabel(proof.veredito)}`
+            const def = proof.definicao_dogmatica || {};
+            const fonteDaDefinicao = referencias.find((ref) => ref.id === def.fonte_id);
+            ramos.push({
+                n: '01', nome: 'Definição', pergunta: 'O que a Igreja define?', vazio: 'Sem definição dogmática cadastrada',
+                filhos: def.texto ? [folha({
+                    meta: rotular(ROTULOS_GRAU, def.grau),
+                    texto: def.texto,
+                    tituloFicha: 'Definição dogmática',
+                    detalhes: detalhes([
+                        ['Grau', rotular(ROTULOS_GRAU, def.grau)],
+                        ['Fonte', fonteDaDefinicao ? `${fonteDaDefinicao.titulo} (${fonteDaDefinicao.referencia})` : humanizar(def.fonte_id)],
+                        ['Situação da fonte', def.fonte_aprovada ? 'conferida manualmente' : 'pendente de conferência'],
+                        ['Ligação com a Revelação', def.conexao_revelacao]
+                    ]),
+                    url: fonteDaDefinicao?.url
+                })] : []
             });
 
-            return root;
+            ramos.push({
+                n: '02', nome: 'Pressupostos', pergunta: 'O que é preciso aceitar antes?', vazio: 'Sem pressupostos cadastrados',
+                filhos: (proof.pressupostos_assentimento || []).map((p) => folha({
+                    meta: rotular(ROTULOS_NIVEL, p.nivel),
+                    texto: p.proposicao,
+                    tituloFicha: `Pressuposto ${rotular(ROTULOS_NIVEL, p.nivel)}`,
+                    detalhes: detalhes([['Por que importa', p.papel]])
+                }))
+            });
+
+            ramos.push({
+                n: '03', nome: 'Revelação', pergunta: 'Que verdades reveladas ele explicita?', vazio: 'Sem verdades reveladas cadastradas',
+                filhos: (proof.revelacoes_base || []).map((r) => folha({
+                    meta: rotular(ROTULOS_TIPO_REVELACAO, r.tipo),
+                    texto: r.proposicao,
+                    tituloFicha: `Verdade revelada ${rotular(ROTULOS_TIPO_REVELACAO, r.tipo)}`,
+                    detalhes: detalhes([['Como o dogma a explicita', r.nota], ['Via', humanizar(r.modo).toLowerCase()]])
+                }))
+            });
+
+            const sustentacao = proof.sustentacao || {};
+            ramos.push({
+                n: '04', nome: 'Sustentação', pergunta: 'Em que textos se apoia?', vazio: 'Sem Escritura, concílios ou documentos cadastrados',
+                filhos: [
+                    ...(sustentacao.biblicos || []).map((b) => folha({ meta: 'Escritura', texto: formatarPassagem(b), tituloFicha: 'Sagrada Escritura' })),
+                    ...(sustentacao.axioma ? [folha({ meta: 'síntese', texto: sustentacao.axioma, tituloFicha: 'Síntese do fundamento' })] : []),
+                    ...(sustentacao.concilios || []).map((c) => folha({ meta: 'concílio', texto: c, tituloFicha: 'Concílio' })),
+                    ...(sustentacao.documentos || []).map((doc) => folha({ meta: 'documento', texto: doc, tituloFicha: 'Documento da Igreja' }))
+                ]
+            });
+
+            ramos.push({
+                n: '05', nome: 'Magistério', pergunta: 'Que fontes foram conferidas?', vazio: 'Sem fonte magisterial conferida',
+                filhos: referencias.map((ref) => folha({
+                    meta: rotular(ROTULOS_PAPEL_FONTE, ref.papel),
+                    texto: ref.referencia ? `${ref.titulo} (${ref.referencia})` : (ref.titulo || humanizar(ref.id)),
+                    tituloFicha: 'Fonte magisterial conferida',
+                    detalhes: detalhes([
+                        ['Autor', ref.autor],
+                        ['Ano', ref.ano],
+                        ...(ref.citacoes || []).map((c) => [`Citação (${c.referencia})`, `«${c.texto}»`]),
+                        ['Nota', ref.nota]
+                    ]),
+                    url: ref.url
+                }))
+            });
+
+            ramos.push({
+                n: '06', nome: 'Axiomas', pergunta: 'De que verdades primeiras ele parte?', vazio: 'Sem axiomas ligados a este dogma',
+                filhos: (proof.axiomas || []).map((a) => folha({
+                    texto: a.descricao,
+                    tituloFicha: `Axioma: ${humanizar(a.id).toLowerCase()}`,
+                    detalhes: detalhes([
+                        ['Por que sustenta este dogma', a.justificativa],
+                        ['Temas', (a.categorias || []).map((c) => humanizar(c).toLowerCase()).join(', ')],
+                        ['Peso no modelo', a.peso ? `${a.peso} de 10` : '']
+                    ])
+                }))
+            });
+
+            ramos.push({
+                n: '07', nome: 'Objeções', pergunta: 'O que se objeta, e qual a resposta?', vazio: 'Sem objeções cadastradas',
+                filhos: ConteudoDogmas.ordenarObjecoes(proof.objecoes).map((o) => {
+                    const temResposta = Boolean(o.resolvida && o.resolucao && o.resolucao.texto);
+                    const nome = o.tipo_heresia || humanizar(o.argumento);
+                    return folha({
+                        papel: 'objeta',
+                        texto: nome,
+                        sufixo: o.periodo_heresia || '',
+                        tituloFicha: `Objeção: ${nome}`,
+                        detalhes: detalhes([
+                            ['Período', o.periodo_heresia],
+                            ['Quem a sustentou', o.suporte_argumento],
+                            ['Passagem invocada', formatarPassagem(o.versiculo)],
+                            ['Situação', temResposta ? 'respondida' : 'sem resposta cadastrada']
+                        ]),
+                        filhos: [temResposta
+                            ? folha({ papel: 'responde', texto: o.resolucao.texto, tituloFicha: `Resposta a: ${nome}` })
+                            : folha({ papel: 'lacuna', texto: 'Sem resposta cadastrada', tituloFicha: `Objeção sem resposta: ${nome}` })]
+                    });
+                })
+            });
+
+            ramos.forEach((ramo) => {
+                ramo.tipo = 'ramo';
+                ramo.papel = ramo.filhos.length ? 'sustenta' : 'lacuna';
+                ramo.id = `ramo-${ramo.n}`;
+                ramo.filhos.forEach((filho, i) => {
+                    filho.id = `${ramo.id}-${i}`;
+                    filho.secao = ramo;
+                    filho.filhos.forEach((neto) => {
+                        neto.id = `${filho.id}-resposta`;
+                        neto.secao = ramo;
+                    });
+                });
+            });
+
+            return {
+                id: 'raiz', tipo: 'raiz', papel: 'raiz', texto: titulo, tituloFicha: titulo,
+                apresentacao: apresentacao || proof.significado || '',
+                detalhes: detalhes([
+                    ['Veredito de modelagem', vereditoLabel(proof.veredito)],
+                    ['O que o veredito diz', EXPLICACAO_VEREDITO[proof.veredito]]
+                ]),
+                filhos: ramos
+            };
+        }
+
+        /* ---- Medição e quebra de texto (o SVG não quebra linhas sozinho) ---- */
+        const medidorTexto = document.createElement('canvas').getContext('2d');
+        // As mesmas fontes do CSS (.arg-titulo, .arg-ramo, .arg-nota, .arg-texto, .arg-meta).
+        const FONTE = {
+            titulo: { css: '600 22px "Cormorant Garamond", Georgia, serif', alt: 25 },
+            ramo: { css: '600 13px "Plus Jakarta Sans", system-ui, sans-serif', alt: 18 },
+            nota: { css: '400 11.5px "Plus Jakarta Sans", system-ui, sans-serif', alt: 15 },
+            texto: { css: '400 13px "Plus Jakarta Sans", system-ui, sans-serif', alt: 18 },
+            forte: { css: '600 13px "Plus Jakarta Sans", system-ui, sans-serif', alt: 18 },
+            meta: { css: '500 10px "IBM Plex Mono", ui-monospace, monospace', alt: 18, espacamento: 0.6 }
+        };
+
+        function medir(texto, fonte) {
+            medidorTexto.font = fonte.css;
+            return medidorTexto.measureText(texto).width + (fonte.espacamento || 0) * texto.length;
+        }
+
+        // Quebra em linhas que caibam; a primeira pode ser mais curta (quando divide
+        // o espaço com um prefixo). O que passar de maxLinhas termina em reticências.
+        function quebrar(texto, fonte, larguraPrimeira, largura, maxLinhas) {
+            const palavras = String(texto ?? '').trim().split(/\s+/).filter(Boolean);
+            const linhas = [];
+            let atual = '';
+            for (const palavra of palavras) {
+                const limite = linhas.length === 0 ? larguraPrimeira : largura;
+                const tentativa = atual ? `${atual} ${palavra}` : palavra;
+                if (!atual || medir(tentativa, fonte) <= limite) {
+                    atual = tentativa;
+                } else {
+                    linhas.push(atual);
+                    atual = palavra;
+                }
+            }
+            if (atual) linhas.push(atual);
+            if (linhas.length <= maxLinhas) return linhas;
+
+            const visiveis = linhas.slice(0, maxLinhas);
+            const limite = maxLinhas === 1 ? larguraPrimeira : largura;
+            let ultima = visiveis[maxLinhas - 1];
+            while (ultima.includes(' ') && medir(`${ultima}…`, fonte) > limite) {
+                ultima = ultima.slice(0, ultima.lastIndexOf(' '));
+            }
+            visiveis[maxLinhas - 1] = `${ultima.replace(/[.,;:—-]+$/, '')}…`;
+            return visiveis;
+        }
+
+        // Cada linha de rótulo: partes [{ t: texto, c: classe, dx: recuo }], largura e altura.
+        const linha = (partes, fonte) => ({
+            partes,
+            alt: fonte.alt,
+            largura: partes.reduce((soma, p) => soma + (p.dx || 0) + medir(p.t, p.f || fonte), 0)
+        });
+        const alturaDasLinhas = (linhas) => linhas.reduce((soma, l) => soma + l.alt, 0);
+        const larguraDasLinhas = (linhas) => Math.max(0, ...linhas.map((l) => l.largura));
+
+        function linhasDoTitulo(no, largura, maxLinhas) {
+            return quebrar(no.data.texto, FONTE.titulo, largura, largura, maxLinhas)
+                .map((t) => linha([{ t, c: 'arg-titulo' }], FONTE.titulo));
+        }
+
+        function linhasDoRamo(no, largura) {
+            const dado = no.data;
+            const primeira = [
+                { t: dado.n, c: 'arg-num', f: FONTE.meta },
+                { t: dado.nome, c: 'arg-ramo', dx: 6 }
+            ];
+            const recolhido = estadoArvore.recolhidos.has(dado.id);
+            if (recolhido) primeira.push({ t: `(${dado.filhos.length})`, c: 'arg-nota', dx: 5, f: FONTE.nota });
+            const nota = dado.filhos.length ? dado.pergunta : dado.vazio;
+            return [
+                linha(primeira, FONTE.ramo),
+                ...quebrar(nota, FONTE.nota, largura, largura, 2)
+                    .map((t) => linha([{ t, c: dado.filhos.length ? 'arg-nota' : 'arg-nota arg-vazio' }], FONTE.nota))
+            ];
+        }
+
+        function linhasDaFolha(no, largura, maxLinhas) {
+            const dado = no.data;
+            const fonte = dado.papel === 'objeta' ? FONTE.forte : FONTE.texto;
+            const classe = dado.papel === 'objeta' ? 'arg-texto arg-forte' : dado.papel === 'lacuna' ? 'arg-texto arg-vazio' : 'arg-texto';
+            const prefixo = dado.meta ? dado.meta.toUpperCase() : '';
+            const larguraPrefixo = prefixo ? medir(prefixo, FONTE.meta) + 7 : 0;
+            const textos = quebrar(dado.texto, fonte, largura - larguraPrefixo, largura, maxLinhas);
+            const linhas = textos.map((t, i) => linha(
+                i === 0 && prefixo
+                    ? [{ t: prefixo, c: 'arg-meta', f: FONTE.meta }, { t, c: classe, dx: 7 }]
+                    : [{ t, c: classe }],
+                fonte
+            ));
+            if (dado.sufixo) {
+                const parte = { t: `· ${dado.sufixo}`, c: 'arg-nota', dx: 6, f: FONTE.nota };
+                const ultima = linhas[linhas.length - 1];
+                if (ultima.largura + 6 + medir(parte.t, FONTE.nota) <= largura) {
+                    linhas[linhas.length - 1] = linha([...ultima.partes, parte], fonte);
+                } else {
+                    linhas.push(linha([{ ...parte, dx: 0 }], FONTE.nota));
+                }
+            }
+            return linhas;
+        }
+
+        /* ---- Disposição em colunas (telas largas) ---- */
+        function disporEmColunas(raiz, largura) {
+            const margem = { topo: 20, base: 28, esq: 20, dir: 24 };
+            const ramos = raiz.children || [];
+            const larguraTitulo = Math.max(150, Math.min(210, largura * 0.17));
+
+            ramos.forEach((ramo) => { ramo.linhas = linhasDoRamo(ramo, 220); });
+            const larguraRamos = Math.max(...ramos.map((ramo) => larguraDasLinhas(ramo.linhas)));
+
+            const xRaiz = margem.esq + larguraTitulo + 18;
+            const xRamo = xRaiz + 46 + larguraRamos + 14;
+            const xFolha = xRamo + 40;
+            const xTexto = xFolha + 13;
+            const larguraFolha = Math.max(220, Math.min(620, largura - margem.dir - xTexto));
+
+            const objecoes = ramos.flatMap((ramo) => (ramo.children || []).filter((f) => f.data.papel === 'objeta'));
+            objecoes.forEach((o) => { o.linhas = linhasDaFolha(o, Math.max(170, Math.min(230, largura * 0.19)), 2); });
+            const larguraObjecoes = Math.max(0, ...objecoes.map((o) => larguraDasLinhas(o.linhas)));
+            const xResposta = xTexto + larguraObjecoes + 46;
+            const larguraResposta = Math.max(210, Math.min(470, largura - margem.dir - (xResposta + 14)));
+
+            let y = margem.topo;
+            ramos.forEach((ramo) => {
+                const folhas = ramo.children || [];
+                const inicio = y;
+                folhas.forEach((folha) => {
+                    if (!folha.linhas) folha.linhas = linhasDaFolha(folha, larguraFolha, 2);
+                    let alt = alturaDasLinhas(folha.linhas);
+                    const resposta = (folha.children || [])[0];
+                    if (resposta) {
+                        resposta.linhas = linhasDaFolha(resposta, larguraResposta, 3);
+                        alt = Math.max(alt, alturaDasLinhas(resposta.linhas));
+                    }
+                    const bloco = Math.max(22, alt) + 9;
+                    folha.x = xFolha;
+                    folha.y = y + bloco / 2;
+                    folha.rotuloX = xTexto;
+                    folha.entrada = { x: xFolha - 9, y: folha.y };
+                    if (resposta) {
+                        folha.saida = { x: xTexto + larguraDasLinhas(folha.linhas) + 9, y: folha.y };
+                        resposta.x = xResposta;
+                        resposta.y = folha.y;
+                        resposta.rotuloX = xResposta + 14;
+                        resposta.entrada = { x: xResposta - 11, y: folha.y };
+                    }
+                    y += bloco;
+                });
+                // Um ramo ocupa pelo menos a altura do próprio rótulo.
+                const minimo = alturaDasLinhas(ramo.linhas) + 12;
+                if (y - inicio < minimo) {
+                    const sobra = (minimo - (y - inicio)) / 2;
+                    folhas.forEach((folha) => {
+                        folha.y += sobra;
+                        folha.entrada.y += sobra;
+                        if (folha.saida) folha.saida.y += sobra;
+                        (folha.children || []).forEach((resposta) => {
+                            resposta.y += sobra;
+                            resposta.entrada.y += sobra;
+                        });
+                    });
+                    y = inicio + minimo;
+                }
+                ramo.x = xRamo;
+                ramo.y = folhas.length ? (folhas[0].y + folhas[folhas.length - 1].y) / 2 : inicio + minimo / 2;
+                ramo.rotuloX = xRamo - 14;
+                ramo.ancora = 'end';
+                ramo.entrada = { x: xRamo - 14 - larguraDasLinhas(ramo.linhas) - 9, y: ramo.y };
+                ramo.saida = { x: xRamo + 8, y: ramo.y };
+                y += 14;
+            });
+
+            raiz.linhas = linhasDoTitulo(raiz, larguraTitulo, 4);
+            raiz.x = xRaiz;
+            raiz.y = ramos.length ? (ramos[0].y + ramos[ramos.length - 1].y) / 2 : margem.topo + 40;
+            raiz.rotuloX = xRaiz - 18;
+            raiz.ancora = 'end';
+            raiz.saida = { x: xRaiz + 11, y: raiz.y };
+
+            const direita = Math.max(
+                xTexto + larguraFolha,
+                objecoes.length ? xResposta + 14 + larguraResposta : 0
+            );
+            return {
+                modo: 'colunas',
+                largura: Math.max(largura, direita + margem.dir),
+                altura: Math.max(y - 14 + margem.base, raiz.y + alturaDasLinhas(raiz.linhas) / 2 + margem.base)
+            };
+        }
+
+        /* ---- Disposição recuada (telas estreitas) ---- */
+        function disporRecuada(raiz, largura) {
+            const margem = { topo: 18, base: 26, esq: 22, dir: 14 };
+            const passo = 20;
+            let y = margem.topo;
+            raiz.eachBefore((no) => {
+                no.x = margem.esq + no.depth * passo;
+                const disponivel = Math.max(150, largura - margem.dir - (no.x + 14));
+                if (no.depth === 0) no.linhas = linhasDoTitulo(no, disponivel, 4);
+                else if (no.data.tipo === 'ramo') no.linhas = linhasDoRamo(no, disponivel);
+                else no.linhas = linhasDaFolha(no, disponivel, no.data.papel === 'responde' ? 5 : 3);
+                const primeira = no.linhas[0].alt;
+                no.y = y + Math.max(primeira, 20) / 2 + 3;
+                no.rotuloX = no.x + 14;
+                no.topoDoRotulo = no.y - primeira / 2;
+                no.entrada = { x: no.x - 9, y: no.y };
+                no.saida = { x: no.x, y: no.y + 9 };
+                y += Math.max(24, alturaDasLinhas(no.linhas)) + (no.depth === 0 ? 16 : no.data.tipo === 'ramo' ? 10 : 8);
+            });
+            return { modo: 'recuada', largura, altura: y + margem.base };
+        }
+
+        /* ---- Desenho ---- */
+        function desenharMarca(grupo, tipo, papel, recolhido) {
+            if (tipo === 'raiz') {
+                grupo.append('circle').attr('class', 'arg-marca-raiz').attr('r', 8);
+            } else if (papel === 'lacuna') {
+                grupo.append('circle').attr('class', 'arg-marca-lacuna').attr('r', 5);
+            } else if (tipo === 'ramo') {
+                grupo.append('circle').attr('class', recolhido ? 'arg-marca-ramo is-recolhido' : 'arg-marca-ramo').attr('r', 6);
+                if (recolhido) grupo.append('path').attr('class', 'arg-sinal').attr('d', 'M-2.8,0H2.8M0,-2.8V2.8');
+            } else if (papel === 'objeta') {
+                grupo.append('rect').attr('class', 'arg-marca-objecao')
+                    .attr('x', -4.6).attr('y', -4.6).attr('width', 9.2).attr('height', 9.2).attr('transform', 'rotate(45)');
+            } else if (papel === 'responde') {
+                grupo.append('circle').attr('class', 'arg-marca-resposta').attr('r', 7);
+                grupo.append('path').attr('class', 'arg-sinal').attr('d', 'M-3.2,0.3L-1,2.6L3.3,-2.4');
+            } else {
+                grupo.append('circle').attr('class', 'arg-marca-sustenta').attr('r', 4.5);
+            }
+        }
+
+        function descricaoDoNo(no) {
+            const dado = no.data;
+            if (dado.tipo === 'raiz') return `Dogma: ${dado.texto}. Abrir a ficha.`;
+            if (dado.tipo === 'ramo') {
+                return dado.filhos.length
+                    ? `${dado.n}, ${dado.nome}. ${dado.pergunta} ${dado.filhos.length} ${dado.filhos.length === 1 ? 'item' : 'itens'}.`
+                    : `${dado.n}, ${dado.nome}. ${dado.vazio}.`;
+            }
+            const papel = { sustenta: '', objeta: 'Objeção: ', responde: 'Resposta: ', lacuna: '' }[dado.papel] || '';
+            return `${dado.secao.nome}. ${papel}${dado.meta ? `${dado.meta}: ` : ''}${dado.texto}${dado.sufixo ? `, ${dado.sufixo}` : ''}`;
+        }
+
+        function renderArgumentTree(proof, container) {
+            const largura = container.clientWidth;
+            if (largura === 0 || container.clientHeight === 0) return;
+
+            if (estadoArvore.dogma !== proof.dogma) {
+                estadoArvore.dogma = proof.dogma;
+                estadoArvore.recolhidos = new Set();
+                estadoArvore.selecionado = null;
+            }
+            // As larguras dependem das fontes da página: redesenha quando terminarem de carregar.
+            if (!estadoArvore.fontesAguardadas && document.fonts && document.fonts.status !== 'loaded') {
+                estadoArvore.fontesAguardadas = true;
+                document.fonts.ready.then(() => {
+                    if (currentView === 'tree' && currentProof) renderArgumentTree(currentProof, container);
+                });
+            }
+
+            const editorial = ConteudoDogmas.find(editorialContent, proof.dogma);
+            const titulo = editorial?.title || proof.nome || proof.dogma;
+            const dados = montarArvoreArgumento(proof, titulo, editorial?.def);
+            const raiz = d3.hierarchy(dados, (d) => (estadoArvore.recolhidos.has(d.id) ? [] : d.filhos));
+            const disposicao = largura >= 880 ? disporEmColunas(raiz, largura) : disporRecuada(raiz, largura);
+            const emColunas = disposicao.modo === 'colunas';
+
+            const rolagemAnterior = container.querySelector('.arg-tree-rolagem');
+            const posicao = rolagemAnterior ? [rolagemAnterior.scrollLeft, rolagemAnterior.scrollTop] : [0, 0];
+            container.replaceChildren();
+
+            const moldura = document.createElement('div');
+            moldura.className = 'arg-tree';
+            container.appendChild(moldura);
+
+            /* Cabeçalho: veredito, legenda e instrução de leitura. */
+            const cabecalho = document.createElement('div');
+            cabecalho.className = 'arg-tree-cabecalho';
+            const veredito = document.createElement('p');
+            veredito.className = 'arg-tree-veredito';
+            const selo = document.createElement('span');
+            selo.className = 'arg-tree-selo';
+            selo.dataset.veredito = proof.veredito || '';
+            selo.textContent = vereditoLabel(proof.veredito);
+            const explicacao = document.createElement('span');
+            explicacao.textContent = EXPLICACAO_VEREDITO[proof.veredito] || '';
+            veredito.append(selo, explicacao);
+
+            const legenda = document.createElement('ul');
+            legenda.className = 'arg-tree-legenda';
+            legenda.setAttribute('aria-label', 'Legenda da árvore');
+            LEGENDA_ARVORE.forEach(([papel, rotulo]) => {
+                const item = document.createElement('li');
+                const icone = d3.create('svg').attr('viewBox', '-9 -9 18 18').attr('aria-hidden', 'true');
+                desenharMarca(icone.append('g'), 'folha', papel, false);
+                const texto = document.createElement('span');
+                texto.textContent = rotulo;
+                item.append(icone.node(), texto);
+                legenda.appendChild(item);
+            });
+            const instrucao = document.createElement('li');
+            instrucao.className = 'arg-tree-instrucao';
+            instrucao.textContent = emColunas
+                ? 'Leia da esquerda para a direita. Clique num item para ver o texto completo; numa pergunta, para recolher o ramo.'
+                : 'Toque num item para ver o texto completo; numa pergunta, para recolher o ramo.';
+            legenda.appendChild(instrucao);
+            cabecalho.append(veredito, legenda);
+
+            const rolagem = document.createElement('div');
+            rolagem.className = 'arg-tree-rolagem custom-scrollbar';
+            const ficha = document.createElement('aside');
+            ficha.className = 'arg-ficha';
+            ficha.hidden = true;
+            ficha.setAttribute('aria-live', 'polite');
+            // Em telas estreitas o cabeçalho rola junto, para sobrar altura para a árvore.
+            if (emColunas) moldura.append(cabecalho, rolagem, ficha);
+            else {
+                rolagem.appendChild(cabecalho);
+                moldura.append(rolagem, ficha);
+            }
+
+            const svg = d3.create('svg')
+                .attr('class', 'arg-tree-svg')
+                .attr('width', disposicao.largura)
+                .attr('height', disposicao.altura)
+                .attr('viewBox', [0, 0, disposicao.largura, disposicao.altura])
+                .attr('role', 'group')
+                .attr('aria-label', `Árvore do argumento: ${titulo}`);
+            rolagem.appendChild(svg.node());
+
+            /* Ligações em cotovelo de cantos arredondados: um tronco vertical por nó
+               e um trecho horizontal até cada filho, sem curvas que se cruzem. */
+            const caminho = (ligacao) => {
+                const o = ligacao.source.saida;
+                const d = ligacao.target.entrada;
+                if (!emColunas) {
+                    const r = Math.min(7, Math.abs(d.y - o.y), Math.abs(d.x - o.x));
+                    return `M${o.x},${o.y}V${d.y - r}Q${o.x},${d.y} ${o.x + r},${d.y}H${d.x}`;
+                }
+                if (Math.abs(o.y - d.y) < 0.5) return `M${o.x},${o.y}H${d.x}`;
+                const tronco = o.x + (ligacao.source.depth === 0 ? 22 : 12);
+                const r = Math.min(8, Math.abs(d.y - o.y) / 2, Math.abs(d.x - tronco));
+                const s = d.y > o.y ? 1 : -1;
+                return `M${o.x},${o.y}H${tronco - r}Q${tronco},${o.y} ${tronco},${o.y + s * r}V${d.y - s * r}Q${tronco},${d.y} ${tronco + r},${d.y}H${d.x}`;
+            };
+            const ligacoes = svg.append('g').attr('aria-hidden', 'true')
+                .selectAll('path')
+                .data(raiz.links())
+                .join('path')
+                .attr('class', 'arg-link')
+                .attr('d', caminho);
+
+            /* Nós: área de clique, marca e rótulo. */
+            const nos = svg.append('g')
+                .selectAll('g')
+                .data(raiz.descendants())
+                .join('g')
+                .attr('class', (no) => `arg-node arg-node-${no.data.tipo}`)
+                .attr('data-id', (no) => no.data.id)
+                .attr('tabindex', 0)
+                .attr('role', 'button')
+                .attr('aria-label', descricaoDoNo)
+                .attr('aria-expanded', (no) => (no.data.tipo === 'ramo' && no.data.filhos.length
+                    ? String(!estadoArvore.recolhidos.has(no.data.id)) : null));
+
+            nos.each(function (no) {
+                const grupo = d3.select(this);
+                const alt = alturaDasLinhas(no.linhas);
+                const larguraRotulo = larguraDasLinhas(no.linhas);
+                const ancoraFim = no.ancora === 'end';
+                const topo = emColunas ? no.y - alt / 2 : no.topoDoRotulo;
+
+                const esquerda = ancoraFim ? no.rotuloX - larguraRotulo - 6 : no.x - 12;
+                const direita = ancoraFim ? no.x + 12 : no.rotuloX + larguraRotulo + 6;
+                const cima = Math.min(topo - 4, no.y - 14);
+                const baixo = Math.max(topo + alt + 4, no.y + 14);
+                grupo.append('rect').attr('class', 'arg-hit')
+                    .attr('x', esquerda).attr('y', cima)
+                    .attr('width', direita - esquerda).attr('height', baixo - cima);
+
+                desenharMarca(
+                    grupo.append('g').attr('transform', `translate(${no.x},${no.y})`),
+                    no.data.tipo, no.data.papel, estadoArvore.recolhidos.has(no.data.id)
+                );
+
+                let base = topo;
+                no.linhas.forEach((l) => {
+                    const texto = grupo.append('text')
+                        .attr('x', no.rotuloX)
+                        .attr('y', base + l.alt * 0.72)
+                        .attr('text-anchor', ancoraFim ? 'end' : 'start');
+                    l.partes.forEach((parte) => {
+                        texto.append('tspan').attr('class', parte.c).attr('dx', parte.dx || null).text(parte.t);
+                    });
+                    base += l.alt;
+                });
+            });
+
+            /* Trilha até o dogma ao passar o mouse ou focar. */
+            const marcarTrilha = (no) => {
+                const trilha = new Set(no ? no.ancestors() : []);
+                ligacoes.classed('is-trilha', (ligacao) => trilha.has(ligacao.target));
+                nos.classed('is-trilha', (outro) => trilha.has(outro));
+            };
+
+            /* Ficha com o texto completo. */
+            const fecharFicha = () => {
+                estadoArvore.selecionado = null;
+                ficha.hidden = true;
+                ficha.replaceChildren();
+                nos.classed('is-selecionado', false);
+            };
+
+            const abrirFicha = (no) => {
+                const dado = no.data;
+                estadoArvore.selecionado = dado.id;
+                nos.classed('is-selecionado', (outro) => outro === no);
+                ficha.replaceChildren();
+
+                const topo = document.createElement('div');
+                topo.className = 'arg-ficha-topo';
+                const secao = document.createElement('span');
+                secao.className = 'folio-label text-rubric';
+                secao.textContent = dado.tipo === 'raiz' ? 'Dogma' : `${dado.secao.n} · ${dado.secao.nome}`;
+                const fechar = document.createElement('button');
+                fechar.type = 'button';
+                fechar.className = 'arg-ficha-fechar';
+                fechar.setAttribute('aria-label', 'Fechar a ficha');
+                fechar.textContent = 'Fechar';
+                fechar.addEventListener('click', () => {
+                    fecharFicha();
+                    svg.select(`[data-id="${dado.id}"]`).node()?.focus();
+                });
+                topo.append(secao, fechar);
+
+                const tituloFicha = document.createElement('h3');
+                tituloFicha.className = 'arg-ficha-titulo';
+                tituloFicha.textContent = dado.tituloFicha || dado.texto;
+                const principal = document.createElement('div');
+                principal.className = 'arg-ficha-principal';
+                principal.append(topo, tituloFicha);
+                ficha.appendChild(principal);
+
+                const corpo = dado.tipo === 'raiz' ? dado.apresentacao : dado.texto;
+                if (corpo && corpo !== tituloFicha.textContent) {
+                    const paragrafo = document.createElement('p');
+                    paragrafo.className = 'arg-ficha-texto';
+                    paragrafo.textContent = corpo;
+                    principal.appendChild(paragrafo);
+                }
+
+                if (dado.detalhes && dado.detalhes.length) {
+                    const lista = document.createElement('dl');
+                    lista.className = 'arg-ficha-detalhes';
+                    dado.detalhes.forEach(([rotulo, valor]) => {
+                        const dt = document.createElement('dt');
+                        dt.textContent = rotulo;
+                        const dd = document.createElement('dd');
+                        dd.textContent = valor;
+                        lista.append(dt, dd);
+                    });
+                    ficha.appendChild(lista);
+                }
+
+                const acoes = document.createElement('div');
+                acoes.className = 'arg-ficha-acoes';
+                const fonte = safeUrl(dado.url);
+                if (fonte) {
+                    const link = document.createElement('a');
+                    link.href = fonte;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.textContent = 'Abrir a fonte ↗';
+                    acoes.appendChild(link);
+                }
+                const dossie = document.createElement('button');
+                dossie.type = 'button';
+                dossie.textContent = dado.tipo === 'raiz' ? 'Ler o dossiê completo' : 'Ler esta parte no dossiê';
+                dossie.addEventListener('click', () => {
+                    showView('text');
+                    if (dado.tipo !== 'raiz') {
+                        requestAnimationFrame(() => document.getElementById(`dossie-${dado.secao.n}`)?.scrollIntoView({ block: 'start' }));
+                    }
+                });
+                acoes.appendChild(dossie);
+                principal.appendChild(acoes);
+                ficha.hidden = false;
+                // A ficha ocupa a parte de baixo: garante que o item escolhido continue à vista.
+                requestAnimationFrame(() => {
+                    svg.select(`[data-id="${dado.id}"]`).node()?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                });
+            };
+
+            const ativar = (no) => {
+                if (no.data.tipo === 'ramo') {
+                    if (!no.data.filhos.length) return;
+                    if (estadoArvore.recolhidos.has(no.data.id)) estadoArvore.recolhidos.delete(no.data.id);
+                    else estadoArvore.recolhidos.add(no.data.id);
+                    if (estadoArvore.selecionado && estadoArvore.selecionado.startsWith(`${no.data.id}-`)) estadoArvore.selecionado = null;
+                    renderArgumentTree(proof, container);
+                    container.querySelector(`[data-id="${no.data.id}"]`)?.focus();
+                    return;
+                }
+                if (estadoArvore.selecionado === no.data.id) fecharFicha();
+                else abrirFicha(no);
+            };
+
+            nos.on('click', (evento, no) => ativar(no))
+                .on('keydown', (evento, no) => {
+                    if (evento.key === 'Enter' || evento.key === ' ') {
+                        evento.preventDefault();
+                        ativar(no);
+                    } else if (evento.key === 'Escape' && estadoArvore.selecionado) {
+                        fecharFicha();
+                    }
+                })
+                .on('mouseenter focus', (evento, no) => marcarTrilha(no))
+                .on('mouseleave blur', () => marcarTrilha(null));
+
+            rolagem.scrollLeft = posicao[0];
+            rolagem.scrollTop = posicao[1];
+            const selecionado = estadoArvore.selecionado && raiz.descendants().find((no) => no.data.id === estadoArvore.selecionado);
+            if (selecionado) abrirFicha(selecionado);
+            else estadoArvore.selecionado = null;
         }
 
         document.getElementById('view-tree').addEventListener('click', () => showView('tree'));
@@ -1127,7 +1697,7 @@
             clearTimeout(resizeTimer);
             resizeTimer = setTimeout(() => {
                 if (currentView === 'tree' && currentProof) {
-                    renderTree(currentProof, document.getElementById('tree-container'));
+                    renderArgumentTree(currentProof, document.getElementById('tree-container'));
                 } else if (currentView === 'global') {
                     renderGlobalGraph(document.getElementById('global-graph-container'));
                 }

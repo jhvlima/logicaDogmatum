@@ -232,6 +232,72 @@
                                 </p>
                             </div>
                         </article>
+
+                        <article class="py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
+                            <div class="sm:col-span-2 folio-label text-rubric pt-1">04</div>
+                            <div class="sm:col-span-10 space-y-4">
+                                <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Como o Prolog Raciocina</h3>
+                                <p class="editorial-prose text-ink-muted max-w-[60ch]">
+                                    Prolog é uma linguagem de programação lógica. Em vez de ditar instruções passo a passo,
+                                    <strong class="font-medium text-ink">descreve-se o que é verdade e pergunta-se o que decorre&nbsp;disso</strong>.
+                                    Toda a base do projeto é feita de três&nbsp;peças:
+                                </p>
+
+                                <dl class="space-y-6 pt-1 max-w-[60ch]">
+                                    <div class="space-y-2">
+                                        <dt class="text-sm text-ink-muted"><strong class="text-ink">Fato</strong> — uma afirmação cadastrada na&nbsp;base.</dt>
+                                        <dd class="space-y-2">
+<pre class="bg-sheet border border-rule px-3.5 py-2.5 font-mono text-xs text-ink leading-relaxed overflow-x-auto"><code>suporte(trindade, passagem(mateus, 28, 19)).</code></pre>
+                                            <p class="text-xs text-ink-muted leading-relaxed">Lê-se: a Trindade tem apoio em Mateus&nbsp;28,19. Não há cálculo; é só um dado.</p>
+                                        </dd>
+                                    </div>
+
+                                    <div class="space-y-2">
+                                        <dt class="text-sm text-ink-muted"><strong class="text-ink">Regra</strong> — uma conclusão que depende de outras&nbsp;afirmações.</dt>
+                                        <dd class="space-y-2">
+<pre class="bg-sheet border border-rule px-3.5 py-2.5 font-mono text-xs text-ink leading-relaxed overflow-x-auto"><code>falha_encontrada(Dogma, Argumento, Ref) :-
+    objecao(Dogma, Ref, Argumento),
+    \+ resolucao(Argumento, _).</code></pre>
+                                            <p class="text-xs text-ink-muted leading-relaxed">
+                                                Lê-se: há uma falha <strong class="text-ink">se</strong> existe uma objeção ao dogma <strong class="text-ink">e</strong> não se encontra resposta para&nbsp;ela.
+                                            </p>
+                                            <ul class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-ink-muted">
+                                                <li><code class="font-mono text-ink">:-</code> lê-se «se»</li>
+                                                <li><code class="font-mono text-ink">,</code> lê-se «e»</li>
+                                                <li><code class="font-mono text-ink">\+</code> lê-se «não se prova»</li>
+                                                <li>inicial maiúscula indica uma variável</li>
+                                            </ul>
+                                        </dd>
+                                    </div>
+
+                                    <div class="space-y-2">
+                                        <dt class="text-sm text-ink-muted"><strong class="text-ink">Consulta</strong> — uma pergunta feita à&nbsp;base.</dt>
+                                        <dd class="space-y-2">
+<pre class="bg-sheet border border-rule px-3.5 py-2.5 font-mono text-xs text-ink leading-relaxed overflow-x-auto"><code>?- veredito_modelagem(trindade, V).
+V = definicao_magisterial_resistente.</code></pre>
+                                            <p class="text-xs text-ink-muted leading-relaxed">
+                                                O Prolog procura valores para as variáveis (aqui, <code class="font-mono text-ink">V</code>) que tornem a
+                                                pergunta verdadeira, combinando fatos e regras e tentando cada alternativa até achar uma que&nbsp;sirva.
+                                            </p>
+                                        </dd>
+                                    </div>
+                                </dl>
+
+                                <div class="callout-abbey px-4 py-3.5 space-y-1.5 max-w-[60ch]">
+                                    <span class="folio-label text-xs text-abbey block">O que o «não» quer dizer</span>
+                                    <p class="text-sm text-ink leading-relaxed">
+                                        Para o Prolog, o que não está na base não é falso: apenas <strong>não pôde ser provado</strong>.
+                                        Por isso um dogma ainda sem dados recebe <code class="badge-gold mx-1 align-middle">nao_modelado</code>,
+                                        e nunca uma&nbsp;negação.
+                                    </p>
+                                </div>
+
+                                <p class="text-sm text-ink-muted max-w-[60ch]">
+                                    Os exemplos abaixo deixam experimentar. Para ver cada passo do raciocínio sobre a base real, use o
+                                    <a href="terminalWeb.html" class="font-semibold text-abbey hover:text-rubric underline underline-offset-4">Terminal Web com o passo a passo ligado</a>.
+                                </p>
+                            </div>
+                        </article>
                     </div>
                 </div>
             </div>

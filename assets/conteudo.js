@@ -46,5 +46,54 @@ window.ConteudoDogmas = (() => {
     }
     return html;
   }
-  return { load, find, render, escape };
+
+  /* Ordem cronológica das objeções (heresias).
+     O período vem das bases como texto livre: "Século IV", "Século II-III",
+     "Século XVI+", "Diversos períodos". Vale o século em que a objeção surgiu;
+     no empate, vem antes a que se encerra antes. Sem século reconhecível
+     ("Diversos períodos"), a objeção vai para o fim, na ordem original. */
+  const ROMANOS = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+  const deRomano = (texto) => {
+    let total = 0;
+    const letras = texto.toUpperCase();
+    for (let i = 0; i < letras.length; i++) {
+      const valor = ROMANOS[letras[i]];
+      total += valor < (ROMANOS[letras[i + 1]] || 0) ? -valor : valor;
+    }
+    return total;
+  };
+  const seculosDoPeriodo = (periodo) => {
+    const texto = String(periodo ?? "");
+    const seculo =
+      /s[ée]culos?\s+([IVXLC]+)(?:\s*(?:[-–—]|a|e)\s*([IVXLC]+))?\s*(\+)?/i.exec(texto);
+    if (seculo) {
+      const inicio = deRomano(seculo[1]);
+      const fim = seculo[3] ? Infinity : seculo[2] ? deRomano(seculo[2]) : inicio;
+      return [inicio, fim];
+    }
+    // Também aceita um ano escrito por extenso, como "325" ou "1547".
+    const ano = /\b(\d{3,4})\b/.exec(texto);
+    if (ano) {
+      const inicio = Math.ceil(Number(ano[1]) / 100);
+      return [inicio, inicio];
+    }
+    return [Infinity, Infinity];
+  };
+  const ordenarObjecoes = (objecoes) =>
+    (objecoes || [])
+      .map((objecao, posicao) => ({
+        objecao,
+        posicao,
+        seculos: seculosDoPeriodo(objecao.periodo_heresia),
+      }))
+      .sort((a, b) => {
+        for (const i of [0, 1]) {
+          if (a.seculos[i] !== b.seculos[i])
+            return a.seculos[i] < b.seculos[i] ? -1 : 1;
+        }
+        return a.posicao - b.posicao;
+      })
+      .map((item) => item.objecao);
+
+  return { load, find, render, escape, ordenarObjecoes };
 })();

@@ -619,49 +619,361 @@ details.monograph-note[open] > summary .disc-sign::after {
     color: var(--rubric);
 }
 
-.node circle {
-    fill: var(--abbey);
-    stroke: var(--sheet);
-    stroke-width: 2px;
-    transition: r 0.2s ease, stroke-width 0.2s ease;
+/* =====================================================================
+   Árvore do argumento (prova.html, visão "Árvore"; desenhada em src/js/prova.js)
+   Forma e cor da marca = papel no argumento. O verde-abadia funciona como
+   neutro; a rubrica um pouco mais clara separa as objeções também para quem
+   não distingue vermelho de verde, e a forma (losango) repete a informação.
+   ===================================================================== */
+.arg-tree {
+    --arg-objecao: #a8432f;
+    --arg-ligacao: #bfb49d;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--sheet);
 }
 
-.node:hover circle {
-    r: 9;
-    stroke: var(--ink);
-    stroke-width: 2px;
-    cursor: pointer;
-}
-
-.node text {
-    font-size: 11px;
-    font-weight: 600;
-    fill: var(--ink);
-    pointer-events: none;
+.arg-tree-cabecalho {
+    flex: none;
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem 0.8rem;
+    border-bottom: 1px solid var(--rule);
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
-.link {
-    stroke: #bfb49d;
-    stroke-width: 1.75px;
+.arg-tree-veredito {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.75rem;
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
 }
 
-.node-support circle {
-    fill: var(--abbey);
+.arg-tree-selo {
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--rule);
+    background-color: var(--gold-wash);
+    color: var(--ink);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
-.node-objecao circle {
+.arg-tree-selo[data-veredito="definicao_magisterial_resistente"],
+.arg-tree-selo[data-veredito="definicao_magisterial_presente"] {
+    background-color: var(--abbey-wash);
+    border-color: #b7cbbf;
+    color: var(--abbey-dark);
+}
+
+.arg-tree-selo[data-veredito="conflito_nos_dados"] {
+    background-color: var(--rubric-wash);
+    border-color: #dec1b6;
+    color: var(--rubric);
+}
+
+.arg-tree-legenda {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+}
+
+.arg-tree-legenda li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.arg-tree-legenda svg {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    overflow: visible;
+}
+
+.arg-tree-instrucao {
+    flex-basis: 100%;
+}
+
+.arg-tree-rolagem {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+.arg-tree-svg {
+    display: block;
+}
+
+.arg-link {
+    fill: none;
+    stroke: var(--arg-ligacao);
+    stroke-width: 1.5px;
+}
+
+.arg-link.is-trilha {
+    stroke: var(--abbey);
+    stroke-width: 2px;
+}
+
+.arg-node {
+    cursor: pointer;
+    outline: none;
+}
+
+.arg-hit {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 2px;
+}
+
+.arg-node:hover .arg-hit,
+.arg-node.is-trilha .arg-hit {
+    fill: rgba(30, 58, 47, 0.06);
+}
+
+.arg-node.is-selecionado .arg-hit {
+    fill: var(--abbey-wash);
+    stroke: #b7cbbf;
+    stroke-width: 1px;
+}
+
+.arg-node:focus-visible .arg-hit {
+    stroke: var(--rubric);
+    stroke-width: 2px;
+}
+
+.arg-node text {
+    pointer-events: none;
+}
+
+.arg-titulo {
+    font: 600 22px 'Cormorant Garamond', Georgia, serif;
+    fill: var(--ink);
+}
+
+.arg-ramo {
+    font: 600 13px 'Plus Jakarta Sans', system-ui, sans-serif;
+    fill: var(--ink);
+}
+
+.arg-num,
+.arg-meta {
+    font: 500 10px 'IBM Plex Mono', ui-monospace, monospace;
+    letter-spacing: 0.6px;
+}
+
+.arg-num {
     fill: var(--rubric);
 }
 
-.node-resolucao circle {
-    fill: #1d5e45;
+.arg-meta {
+    fill: var(--ink-muted);
 }
 
-.node-raiz circle {
+.arg-nota {
+    font: 400 11.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+    fill: var(--ink-muted);
+}
+
+.arg-texto {
+    font: 400 13px 'Plus Jakarta Sans', system-ui, sans-serif;
+    fill: var(--ink);
+}
+
+.arg-forte {
+    font-weight: 600;
+}
+
+.arg-vazio {
+    fill: var(--ink-muted);
+    font-style: italic;
+}
+
+.arg-marca-raiz {
     fill: var(--abbey-dark);
     stroke: var(--gold);
     stroke-width: 2.5px;
+}
+
+.arg-marca-ramo {
+    fill: var(--abbey);
+    stroke: var(--sheet);
+    stroke-width: 2px;
+}
+
+.arg-marca-ramo.is-recolhido,
+.arg-marca-resposta {
+    fill: var(--sheet);
+    stroke: var(--abbey);
+    stroke-width: 1.5px;
+}
+
+.arg-marca-sustenta {
+    fill: var(--abbey);
+}
+
+.arg-marca-objecao {
+    fill: var(--arg-objecao);
+}
+
+.arg-marca-lacuna {
+    fill: var(--sheet);
+    stroke: var(--ink-muted);
+    stroke-width: 1.25px;
+    stroke-dasharray: 2.6 2.4;
+}
+
+.arg-sinal {
+    fill: none;
+    stroke: var(--abbey);
+    stroke-width: 1.6px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Ficha com o texto completo do item selecionado: fica encaixada embaixo da
+   árvore, para não cobrir o que está sendo lido. */
+.arg-ficha {
+    flex: none;
+    display: grid;
+    gap: 0.25rem 2.5rem;
+    max-height: 44%;
+    overflow-y: auto;
+    padding: 0.85rem 1.25rem 1rem;
+    background-color: var(--paper);
+    border-top: 2px solid var(--abbey);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: var(--ink);
+}
+
+.arg-ficha[hidden] {
+    display: none;
+}
+
+.arg-ficha-principal {
+    max-width: 64ch;
+}
+
+@media (min-width: 1180px) {
+    .arg-ficha {
+        grid-template-columns: minmax(0, 64ch) minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .arg-ficha .arg-ficha-detalhes {
+        margin-top: 0.2rem;
+        padding-top: 0;
+        padding-left: 2.5rem;
+        border-top: 0;
+        border-left: 1px solid var(--rule);
+    }
+}
+
+.arg-ficha-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.arg-ficha-fechar,
+.arg-ficha-acoes button,
+.arg-ficha-acoes a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--abbey);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.arg-ficha-fechar {
+    min-height: 32px;
+    color: var(--ink-muted);
+}
+
+.arg-ficha-fechar:hover,
+.arg-ficha-acoes button:hover,
+.arg-ficha-acoes a:hover {
+    color: var(--rubric);
+}
+
+.arg-ficha-titulo {
+    margin: 0.15rem 0 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.arg-ficha-texto {
+    margin: 0.55rem 0 0;
+    font-family: Newsreader, Georgia, serif;
+    font-size: 1.02rem;
+    line-height: 1.55;
+}
+
+.arg-ficha-detalhes {
+    display: grid;
+    gap: 0.1rem;
+    margin: 0.8rem 0 0;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
+.arg-ficha-detalhes dt {
+    margin-top: 0.4rem;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.arg-ficha-detalhes dt:first-child {
+    margin-top: 0;
+}
+
+.arg-ficha-detalhes dd {
+    margin: 0;
+}
+
+.arg-ficha-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 640px) {
+    .arg-tree-cabecalho {
+        padding: 0.65rem 0.9rem 0.7rem;
+    }
+
+    .arg-ficha {
+        max-height: 55%;
+        padding: 0.75rem 0.9rem 0.9rem;
+    }
 }
 
 .category-header {

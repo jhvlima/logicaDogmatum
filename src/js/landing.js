@@ -235,7 +235,7 @@
                 const refs = p.referencias_magisteriais || [];
                 const press = p.pressupostos_assentimento || [];
                 const revs = p.revelacoes_base || [];
-                const objs = p.objecoes || [];
+                const objs = window.ConteudoDogmas.ordenarObjecoes(p.objecoes);
                 const resolvedCount = objs.filter((o) => o.resolvida).length;
                 const safeUrl = (u) => /^https?:\/\//i.test(u || '') ? u : '';
 
