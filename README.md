@@ -54,6 +54,7 @@ Para evitar que este README ficasse extenso, a documentação detalhada foi divi
 - **[Visão do Autor](docs/VISAO_DO_AUTOR.md)**: As idealizações, ideias originais e anotações do autor humano deste projeto.
 - **[Arquitetura e Relações](docs/arquitetura.md)**: O design da base de dados, diagramas UML, inversão de dependência e como as tabelas de associação funcionam no modelo lógico.
 - **[Sistema Causal e Hierarquia](docs/sistema_causal.md)**: Explicação completa dos 3 níveis: Axiomas, Fundamentos e Dogmas. Mostra como o rastreamento lógico funciona passo a passo.
+- **[Hipóteses e Métricas de Topologia do Grafo](docs/hipoteses_topologia_grafo.md)**: Pré-registro das hipóteses estruturais sobre a conectividade dos dogmas (núcleo-periferia, ramos longos ou hierarquia em camadas) e o protocolo de métricas para medi-las sem viés de modelagem.
 - **[Guia de Contribuição e Modelagem](docs/guia_contribuicao.md)**: Tutorial detalhado sobre como inserir novos versículos, dogmas, objeções e resoluções na base de conhecimento.
 - **[Referências dos Livros por Dogma](docs/referencias_dogmas/README.md)**: Fichas dos 44 dogmas com passagens de Ott, Denzinger e textos locais, links às páginas e notas de contexto para estudo.
 - **[Deployment e JSON](docs/deployment.md)**: Detalhes de como o script exporta os dados do Prolog para JSON para serem consumidos pela interface Web interativa no GitHub Pages.
