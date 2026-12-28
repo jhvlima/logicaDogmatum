@@ -38,7 +38,7 @@
                     Menu lateral
                 </a>
             </nav>
-            <span class="badge-gold">Tau-Prolog v0.3.4</span>
+            <span id="engine-version" class="badge-gold">SWI-Prolog · WASM</span>
         </div>
     </header>
 
@@ -57,7 +57,7 @@
                 Fides et Ratio <em class="text-rubric font-normal">Computatrum</em>
             </h1>
             <p class="editorial-prose text-ink-muted max-w-[64ch]">
-                Console interativo que carrega diretamente no navegador os 13&nbsp;módulos Prolog da base de conhecimento para executar consultas formais sobre os 44&nbsp;dogmas católicos.
+                Console interativo que carrega diretamente no navegador a base de conhecimento em Prolog, com o mesmo motor SWI-Prolog usado para gerar as provas, para executar consultas formais sobre os 44&nbsp;dogmas católicos.
             </p>
         </section>
 
@@ -93,6 +93,11 @@
                             class="custom-scrollbar absolute z-20 w-full mt-1 bg-sheet border border-rule shadow-md overflow-hidden max-h-52 overflow-y-auto hidden">
                         </div>
                     </div>
+
+                    <label for="trace-toggle" class="flex items-center gap-2 min-h-[44px] text-sm text-ink-muted leading-relaxed">
+                        <input type="checkbox" id="trace-toggle" class="w-4 h-4 shrink-0" style="accent-color: #1e3a2f;">
+                        <span>Mostrar passo a passo <span class="font-mono text-xs">(trace)</span></span>
+                    </label>
 
                     <button id="run-query-btn" type="button"
                         class="w-full min-h-[44px] px-4 py-2.5 bg-abbey text-sheet hover:bg-abbey-dark font-semibold text-sm tracking-wide transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-wait">
@@ -138,7 +143,7 @@
                     <span class="folio-label text-abbey">03 · Motor</span>
                     <div id="status" class="flex items-center gap-2 text-xs font-medium text-ink">
                         <span class="w-2.5 h-2.5 bg-gold rounded-full shrink-0" aria-hidden="true"></span>
-                        <span>Iniciando Tau-Prolog...</span>
+                        <span>Iniciando SWI-Prolog...</span>
                     </div>
                 </div>
 
@@ -155,7 +160,7 @@
                                 <path d="M4 6l4 4-4 4M10 14h6" />
                             </svg>
                             <span class="font-mono text-xs tracking-[0.08em] uppercase text-[#f0ece1] truncate">
-                                SWIPL / TAU-PROLOG · CONSOLE LOCAL
+                                SWI-PROLOG (WASM) · CONSOLE LOCAL
                             </span>
                         </div>
                         <button type="button" onclick="clearTerminal()"
@@ -167,7 +172,7 @@
                     <!-- Terminal Output Window -->
                     <div id="terminal-content"
                         class="studio-scrollbar overflow-y-auto h-[420px] sm:h-[500px] lg:h-[560px] text-xs sm:text-sm leading-relaxed space-y-1.5">
-                        <div class="text-[#b8c4bc]">Aguardando inicialização da biblioteca Tau-Prolog...</div>
+                        <div class="text-[#b8c4bc]">Aguardando inicialização do SWI-Prolog...</div>
                     </div>
 
                 </div>
@@ -185,9 +190,9 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/tau-prolog@0.3.4/modules/core.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tau-prolog@0.3.4/modules/charsio.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tau-prolog@0.3.4/modules/lists.min.js"></script>
+    <!-- SWI-Prolog em WebAssembly. O terminal.js busca swipl-web.wasm e swipl-web.data
+         na mesma pasta deste script; para atualizar o motor, troque só a versão abaixo. -->
+    <script data-swipl src="https://cdn.jsdelivr.net/npm/swipl-wasm@8.3.1/dist/swipl/swipl-web.js"></script>
 
     <script src="src/js/terminal.js"></script>
 </body>

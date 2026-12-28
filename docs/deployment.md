@@ -32,6 +32,20 @@ Este projeto implementa um **sistema de exploração de dogmas católicos** atra
 - **`.github/workflows/export-and-deploy.yml`** — GitHub Actions que executa o export automaticamente a cada push
 - **`prova.html`** — Interface web estática que lista e visualiza os dogmas
 
+### Terminal web (`terminalWeb.html`)
+
+O terminal roda o **SWI-Prolog compilado para WebAssembly** (pacote `swipl-wasm`, baixado do CDN jsDelivr) dentro do navegador do visitante. É o mesmo motor que gera as provas e roda os testes, então a base não precisa ser escrita num dialeto à parte para o site, e nada disso exige servidor: o GitHub Pages só entrega arquivos.
+
+- **`src/js/terminal.js`** — Baixa o motor, busca os arquivos `.pl`, grava-os no sistema de arquivos virtual do motor e executa `consult('main.pl')`.
+- **`motor/terminal_web.pl`** — Recebe o texto digitado, executa a consulta com limite de inferências e de respostas (para não travar a aba) e devolve as respostas já formatadas. Não é carregado pelo `main.pl`.
+- **`tests/terminal_web_tests.pl`** — Testes desse módulo, incluindo os comandos anunciados na mensagem de boas-vindas.
+
+**Como o terminal sabe quais arquivos buscar:** ele lê `main.pl` e segue as diretivas `:- consult('...').` de cada arquivo, com caminhos relativos ao arquivo que as contém. Um arquivo novo listado em `bases/load.pl` entra no terminal automaticamente. Para isso, mantenha cada diretiva numa linha própria, com o caminho entre aspas simples.
+
+**Passo a passo (trace):** com a caixa "Mostrar passo a passo" marcada, o terminal mostra cada passo da execução com as portas clássicas do Prolog: `Call` (entrou no predicado), `Exit` (saiu com sucesso), `Fail` (falhou) e `Redo` (voltou para tentar outra alternativa), com recuo conforme a profundidade. Digitar `trace, objetivo.` tem o mesmo efeito. O rastreador do SWI-Prolog normalmente espera uma tecla a cada passo; aqui um gancho (`prolog_trace_interception/4` em `motor/terminal_web.pl`) responde "continue" e escreve o passo na tela. Só aparecem predicados do projeto, e o rastreio é cortado em 600 linhas por consulta.
+
+**Para atualizar o motor:** troque a versão na tag `<script data-swipl ...>` de `terminalWeb.html`. O selo no topo da página mostra a versão do SWI-Prolog em uso.
+
 ## Como Usar
 
 ### Localmente
@@ -92,11 +106,12 @@ GitHub Pages (hospedagem gratuita)
 | **Versionamento** | JSONs no git = histórico completo de mudanças nas provas. |
 | **Sem latência** | Sem HTTP roundtrips para o servidor. HTML/JS carregam tudo localmente. |
 
-**Alternativa descartada: Tau-Prolog no navegador**
-- ❌ Lento (executa Prolog no JavaScript)
-- ❌ Limitações de módulos (Tau-Prolog não tem todas as librariries)
-- ❌ Não consegue rastrear árvore de decisão bem
-- ✅ JSONs pré-calculados = 100x mais rápido
+**Alternativa descartada para as provas: calcular tudo no navegador**
+- ❌ Cada visitante teria de baixar e iniciar um motor Prolog só para ler uma prova
+- ❌ As páginas de prova dependeriam de JavaScript pesado para mostrar conteúdo que não muda
+- ✅ JSONs pré-calculados abrem na hora
+
+O motor Prolog no navegador fica reservado ao terminal web, onde a consulta livre é o objetivo (ver "Terminal web" acima).
 
 **Fluxo completo do usuário:**
 
@@ -152,6 +167,15 @@ Cada prova é um JSON estruturado:
     "documentos": ["Credo de Niceia (325)"],
     "concilios": ["Primeiro Concilio de Niceia (325)"]
   },
+  "axiomas": [
+    {
+      "id": "deus_existe",
+      "descricao": "Deus existe como verdade fundamental...",
+      "categorias": ["deus", "ontologia"],
+      "peso": 10,
+      "justificativa": "Por que este axioma sustenta este dogma."
+    }
+  ],
   "referencias_magisteriais": [
     {
       "titulo": "Catecismo da Igreja Catolica",
