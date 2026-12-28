@@ -11,7 +11,8 @@
     "test:editor": "node scripts/executar.js python -m unittest discover -s tests -p test_editor_local.py -v",
     "test:prolog": "node scripts/executar.js swipl -q -s tests/tracador_tests.pl && node scripts/executar.js swipl -q -s tests/terminal_web_tests.pl",
     "test:refs": "node scripts/executar.js python scripts/organizar_referencias_livros.py --check",
-    "test": "npm run test:editor && npm run test:prolog && npm run test:refs"
+    "test:research": "node scripts/executar.js python -m unittest discover -s tests -p test_magisterium_research.py -v",
+    "test": "npm run test:editor && npm run test:prolog && npm run test:refs && npm run test:research"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.17"
