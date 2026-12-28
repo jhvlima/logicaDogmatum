@@ -1,4 +1,20 @@
 {
+  "axiomas": [
+    {
+      "categorias": ["deus", "ontologia" ],
+      "descricao":"Deus existe como verdade fundamental, causa primeira de tudo que existe.",
+      "id":"deus_existe",
+      "justificativa":"Deus é objeto de fé para os que O buscam.",
+      "peso":10
+    },
+    {
+      "categorias": ["biblia", "revelacao", "palavra_de_deus" ],
+      "descricao":"A Bíblia é verdadeira e fala verdades incontestáveis.",
+      "id":"biblia_verdadeira",
+      "justificativa":"A Bíblia atesta que Deus é objeto de fé.",
+      "peso":9
+    }
+  ],
   "definicao_dogmatica": {},
   "dogma":"existencia_deus_fe",
   "nome":"A Existencia de Deus como Objeto de Fe",

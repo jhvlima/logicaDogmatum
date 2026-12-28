@@ -1,4 +1,13 @@
 {
+  "axiomas": [
+    {
+      "categorias": ["jesus", "historia", "testemunho" ],
+      "descricao":"Jesus existe historicamente e fala verdades incontestáveis através do Evangelho.",
+      "id":"jesus_existe",
+      "justificativa":"Jesus ressuscitou dos mortos, validando Suas afirmações.",
+      "peso":9
+    }
+  ],
   "definicao_dogmatica": {},
   "dogma":"ressurreicao",
   "nome":"Cristo ressuscitou dos mortos ao terceiro dia",

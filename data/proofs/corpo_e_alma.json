@@ -1,4 +1,13 @@
 {
+  "axiomas": [
+    {
+      "categorias": ["biblia", "revelacao", "palavra_de_deus" ],
+      "descricao":"A Bíblia é verdadeira e fala verdades incontestáveis.",
+      "id":"biblia_verdadeira",
+      "justificativa":"A Bíblia declara que o ser humano é corpo e alma unificados.",
+      "peso":9
+    }
+  ],
   "definicao_dogmatica": {},
   "dogma":"corpo_e_alma",
   "nome":"O ser humano e composto de corpo material e alma espiritual",

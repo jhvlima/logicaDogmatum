@@ -1,4 +1,13 @@
 {
+  "axiomas": [
+    {
+      "categorias": ["jesus", "historia", "testemunho" ],
+      "descricao":"Jesus existe historicamente e fala verdades incontestáveis através do Evangelho.",
+      "id":"jesus_existe",
+      "justificativa":"Jesus, existente e divino, ofereceu-Se em sacrifício.",
+      "peso":9
+    }
+  ],
   "definicao_dogmatica": {},
   "dogma":"sacrificio_cruz",
   "nome":"O sacrificio de Cristo na Cruz foi um verdadeiro sacrificio",

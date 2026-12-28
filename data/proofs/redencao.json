@@ -1,4 +1,27 @@
 {
+  "axiomas": [
+    {
+      "categorias": ["deus", "ontologia" ],
+      "descricao":"Deus existe como verdade fundamental, causa primeira de tudo que existe.",
+      "id":"deus_existe",
+      "justificativa":"Deus é a causa primeira e possibilitador de toda redenção.",
+      "peso":10
+    },
+    {
+      "categorias": ["biblia", "revelacao", "palavra_de_deus" ],
+      "descricao":"A Bíblia é verdadeira e fala verdades incontestáveis.",
+      "id":"biblia_verdadeira",
+      "justificativa":"A Bíblia testemunha que Deus reconciliou a humanidade através de Cristo.",
+      "peso":9
+    },
+    {
+      "categorias": ["biblia", "jesus", "revelacao", "palavra_de_deus" ],
+      "descricao":"Os Evangelhos são a Palavra de Deus, revelação divina em forma narrativa.",
+      "id":"evangelhos_palavra_de_deus",
+      "justificativa":"O Evangelho atesta que Cristo redimiu a humanidade.",
+      "peso":8
+    }
+  ],
   "definicao_dogmatica": {},
   "dogma":"redencao",
   "nome":"Cristo redimiu e reconciliou a humanidade com Deus",

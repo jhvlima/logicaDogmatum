@@ -3,11 +3,17 @@
 % Traçador de provas e exportador JSON para árvores de decisão de dogmas
 % ======================================================================
 
+% O SWI-Prolog recente (e o build WebAssembly do terminal web) traz o JSON em
+% library(json); versões antigas só têm library(http/json).
+:- if(exists_source(library(json))).
+:- use_module(library(json)).
+:- else.
 :- use_module(library(http/json)).
+:- endif.
 
 % tracar_dogma(+DogmaId, -Veredito, -ProvaDict)
 % Retorna um dict com dogma, nome, significado, definicao_dogmatica,
-% pressupostos_assentimento, revelacoes_base, sustentacao, objecoes,
+% pressupostos_assentimento, revelacoes_base, sustentacao, axiomas, objecoes,
 % referencias_magisteriais e veredito.
 tracar_dogma(DogmaId, Veredito, ProvaDict) :-
     ( dogma(DogmaId, Nome) -> true ; Nome = '' ),
@@ -40,6 +46,7 @@ tracar_dogma(DogmaId, Veredito, ProvaDict) :-
     pressupostos_assentimento_dicts(DogmaId, PressupostosAssentimento),
     revelacoes_base_dicts(DogmaId, RevelacoesBase),
     referencias_magisteriais(DogmaId, ReferenciasMagisteriais),
+    axiomas_dicts(DogmaId, Axiomas),
 
     determine_veredito(DogmaId, _{biblicos:Biblicos, objecoes:Objecoes}, Veredito),
     ProvaDict = _{
@@ -50,6 +57,7 @@ tracar_dogma(DogmaId, Veredito, ProvaDict) :-
         pressupostos_assentimento:PressupostosAssentimento,
         revelacoes_base:RevelacoesBase,
         sustentacao:Sustentacao,
+        axiomas:Axiomas,
         referencias_magisteriais:ReferenciasMagisteriais,
         objecoes:Objecoes,
         veredito:Veredito
@@ -129,3 +137,21 @@ revelacoes_base_dicts(DogmaId, Revelacoes) :-
           }
         ),
         Revelacoes).
+
+% axiomas_dicts(+DogmaId, -Axiomas)
+% Axiomas do modelo que justificam o dogma: cada justifica(Axioma, Dogma, Texto)
+% cujo Axioma está definido em axioma_def/4, na ordem em que aparece na base.
+% A justificativa diz por que aquele axioma sustenta este dogma em particular.
+axiomas_dicts(DogmaId, Axiomas) :-
+    findall(AxiomaDict,
+        ( justifica(AxiomaId, DogmaId, Justificativa),
+          axioma_def(AxiomaId, Descricao, Categorias, Peso),
+          AxiomaDict = _{
+              id:AxiomaId,
+              descricao:Descricao,
+              categorias:Categorias,
+              peso:Peso,
+              justificativa:Justificativa
+          }
+        ),
+        Axiomas).

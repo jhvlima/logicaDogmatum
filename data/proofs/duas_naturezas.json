@@ -1,4 +1,13 @@
 {
+  "axiomas": [
+    {
+      "categorias": ["biblia", "jesus", "revelacao", "palavra_de_deus" ],
+      "descricao":"Os Evangelhos são a Palavra de Deus, revelação divina em forma narrativa.",
+      "id":"evangelhos_palavra_de_deus",
+      "justificativa":"Os Evangelhos mostram Cristo com duas operações: divina e humana.",
+      "peso":8
+    }
+  ],
   "definicao_dogmatica": {},
   "dogma":"duas_naturezas",
   "nome":"Jesus possui duas naturezas (divina e humana) sem confusao",

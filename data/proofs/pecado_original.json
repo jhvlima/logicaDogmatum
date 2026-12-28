@@ -1,4 +1,13 @@
 {
+  "axiomas": [
+    {
+      "categorias": ["biblia", "revelacao", "palavra_de_deus" ],
+      "descricao":"A Bíblia é verdadeira e fala verdades incontestáveis.",
+      "id":"biblia_verdadeira",
+      "justificativa":"A Bíblia testemunha que o pecado original propagou-se por gerações.",
+      "peso":9
+    }
+  ],
   "definicao_dogmatica": {},
   "dogma":"pecado_original",
   "nome":"O pecado de Adao propaga-se por geracao (Pecado Original)",

@@ -1,4 +1,20 @@
 {
+  "axiomas": [
+    {
+      "categorias": ["jesus", "historia", "testemunho" ],
+      "descricao":"Jesus existe historicamente e fala verdades incontestáveis através do Evangelho.",
+      "id":"jesus_existe",
+      "justificativa":"Se Jesus fala verdades e os Evangelhos O declaram Deus, Ele é verdadeiro Deus.",
+      "peso":9
+    },
+    {
+      "categorias": ["biblia", "jesus", "revelacao", "palavra_de_deus" ],
+      "descricao":"Os Evangelhos são a Palavra de Deus, revelação divina em forma narrativa.",
+      "id":"evangelhos_palavra_de_deus",
+      "justificativa":"Os Evangelhos declaram explicitamente que Jesus é Deus.",
+      "peso":8
+    }
+  ],
   "definicao_dogmatica": {},
   "dogma":"jesus_deus_essencia",
   "nome":"Jesus Cristo e verdadeiro Deus e Filho de Deus por Essencia",

@@ -1,4 +1,13 @@
 {
+  "axiomas": [
+    {
+      "categorias": ["deus", "ontologia" ],
+      "descricao":"Deus existe como verdade fundamental, causa primeira de tudo que existe.",
+      "id":"deus_existe",
+      "justificativa":"O ser humano é finito; apenas Deus infinito pode redimir.",
+      "peso":10
+    }
+  ],
   "definicao_dogmatica": {},
   "dogma":"homem_nao_se_redime",
   "nome":"O homem caido nao pode redimir-se a si mesmo",

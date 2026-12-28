@@ -16,9 +16,10 @@ tem_fundamento(Dogma) :-
 % Regra 3: O Veredito Final (Dogma Sólido)
 % Compatibilidade histórica: hoje "sólido" significa que há uma definição
 % magisterial aprovada e que os dados não possuem conflitos conhecidos.
+% Com Dogma livre, percorre todos os dogmas sólidos.
 dogma_solido(Dogma) :-
     veredito_modelagem(Dogma, Veredito),
-    member(Veredito, [definicao_magisterial_presente, definicao_magisterial_resistente]).
+    memberchk(Veredito, [definicao_magisterial_presente, definicao_magisterial_resistente]).
 
 % ============================================================================
 % --- Veredito de Qualidade de Modelagem ---
@@ -69,6 +70,17 @@ integridade_erro(revelacao_inexistente(Dogma, RevelacaoId)) :-
 integridade_erro(objecao_sem_resolucao(Dogma, Argumento)) :-
     falha_encontrada(Dogma, Argumento, _).
 
+% Uma justificativa parte de um axioma (ou fundamento) e aponta para um dogma
+% (ou para outro axioma). Se um dos lados não existe, ela sumiria da exportação
+% sem aviso; este erro a torna visível nos testes. Não altera o veredito.
+integridade_erro(justificativa_invalida(Origem, Alvo)) :-
+    justifica(Origem, Alvo, _),
+    (   \+ axioma_def(Origem, _, _, _),
+        \+ fundamento(Origem, _, _, _, _, _)
+    ;   \+ dogma(Alvo, _),
+        \+ axioma_def(Alvo, _, _, _)
+    ).
+
 conflito_nos_dados(Dogma) :-
     integridade_erro(definicao_sem_dogma(Dogma));
     integridade_erro(definicao_sem_fonte_aprovada(Dogma, _));
@@ -76,23 +88,40 @@ conflito_nos_dados(Dogma) :-
     integridade_erro(revelacao_inexistente(Dogma, _));
     integridade_erro(objecao_sem_resolucao(Dogma, _)).
 
-veredito_modelagem(Dogma, nao_modelado) :-
+% veredito_modelagem(?Dogma, ?Veredito)
+% Cada dogma tem exatamente um veredito: o da primeira regra aplicável, na
+% ordem de veredito_calculado/2. Funciona nos três usos:
+%   veredito_modelagem(trindade, V).           -> calcula o veredito
+%   veredito_modelagem(trindade, incompleto).  -> confere (falha se for outro)
+%   veredito_modelagem(D, V).                  -> percorre os dogmas cadastrados
+veredito_modelagem(Dogma, Veredito) :-
+    (   var(Dogma)
+    ->  dogma(Dogma, _)
+    ;   true
+    ),
+    veredito_calculado(Dogma, Calculado),
+    Veredito = Calculado.
+
+% veredito_calculado(+Dogma, -Veredito)
+% Uso interno: os cortes só escolhem a regra certa porque o Dogma chega
+% preenchido e o Veredito livre. Não chame diretamente; use veredito_modelagem/2.
+veredito_calculado(Dogma, nao_modelado) :-
     \+ dogma(Dogma, _), !.
 
-veredito_modelagem(Dogma, conflito_nos_dados) :-
+veredito_calculado(Dogma, conflito_nos_dados) :-
     conflito_nos_dados(Dogma), !.
 
-veredito_modelagem(Dogma, definicao_magisterial_resistente) :-
+veredito_calculado(Dogma, definicao_magisterial_resistente) :-
     definicao_magisterial_aprovada(Dogma),
     tem_objecoes(Dogma), !.
 
-veredito_modelagem(Dogma, definicao_magisterial_presente) :-
+veredito_calculado(Dogma, definicao_magisterial_presente) :-
     definicao_magisterial_aprovada(Dogma), !.
 
-veredito_modelagem(Dogma, incompleto) :-
+veredito_calculado(Dogma, incompleto) :-
     dados_parciais(Dogma), !.
 
-veredito_modelagem(_, nao_modelado).
+veredito_calculado(_, nao_modelado).
 
 % Regra Auxiliar: Explica por que falhou (para o usuário ver)
 diagnostico(Dogma) :-

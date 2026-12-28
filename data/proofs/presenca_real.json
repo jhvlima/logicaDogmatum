@@ -1,4 +1,13 @@
 {
+  "axiomas": [
+    {
+      "categorias": ["biblia", "jesus", "revelacao", "palavra_de_deus" ],
+      "descricao":"Os Evangelhos são a Palavra de Deus, revelação divina em forma narrativa.",
+      "id":"evangelhos_palavra_de_deus",
+      "justificativa":"Os Evangelhos registram a instituição da Eucaristia por Cristo.",
+      "peso":8
+    }
+  ],
   "definicao_dogmatica": {},
   "dogma":"presenca_real",
   "nome":"A Presenca Real de Cristo na Eucaristia pela Transubstanciacao",

@@ -1,4 +1,13 @@
 {
+  "axiomas": [
+    {
+      "categorias": ["deus", "ontologia" ],
+      "descricao":"Deus existe como verdade fundamental, causa primeira de tudo que existe.",
+      "id":"deus_existe",
+      "justificativa":"A razão pode conhecer que Deus existe pela causalidade universal.",
+      "peso":10
+    }
+  ],
   "definicao_dogmatica": {},
   "dogma":"existencia_deus_razao",
   "nome":"A Existencia de Deus (conhecivel pela razao)",
