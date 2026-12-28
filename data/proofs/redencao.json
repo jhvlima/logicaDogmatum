@@ -51,6 +51,15 @@
   ],
   "pressupostos_assentimento": [],
   "referencias_magisteriais": [],
+  "relacoes_dogmaticas": [
+    {
+      "alvo":"sacrificio_cruz",
+      "fonte":"Concílio de Trento; CIC §§ 613–617",
+      "justificativa":"A compreensão católica da redenção passa pelo sacrifício único e redentor de Cristo na cruz.",
+      "status_revisao":"revisado_editorial",
+      "tipo":"pressupoe_dogma"
+    }
+  ],
   "revelacoes_base": [],
   "significado":"Cristo pela sua Paixao, Morte e Ressurreicao resgatou e reconciliou toda a humanidade com Deus.",
   "status_objecoes":"objecoes_registradas_resolvidas",

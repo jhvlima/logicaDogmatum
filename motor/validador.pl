@@ -4,6 +4,7 @@
 % ==============================================================================
 
 :- dynamic pesquisa_objecoes/2.
+:- dynamic relacao_dogmatica/6.
 
 % Regra 1: Identifica se existe alguma objeção SEM resolução para o dogma.
 % Isso é o que chamamos de "Heresia não tratada" ou "Falha Lógica".
@@ -81,6 +82,14 @@ integridade_erro(justificativa_invalida(Origem, Alvo)) :-
         \+ fundamento(Origem, _, _, _, _, _)
     ;   \+ dogma(Alvo, _),
         \+ axioma_def(Alvo, _, _, _)
+    ).
+
+integridade_erro(relacao_dogmatica_invalida(Origem, Alvo)) :-
+    relacao_dogmatica(Origem, Alvo, Tipo, _, _, _),
+    (   \+ dogma(Origem, _)
+    ;   \+ dogma(Alvo, _)
+    ;   Origem == Alvo
+    ;   \+ memberchk(Tipo, [pressupoe_dogma, iluminado_por, desenvolvido_em])
     ).
 
 conflito_nos_dados(Dogma) :-

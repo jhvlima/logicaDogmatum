@@ -38,6 +38,8 @@ main :-
     test16,
     test17,
     test18,
+    test19,
+    test20,
     write('=== TODOS OS TESTES PASSARAM ==='), nl,
     halt.
 
@@ -276,6 +278,38 @@ test18 :-
     \+ (X1 \= Y1, X1 = pai, Y1 = filho),
     ( dif(X2, Y2), X2 = pai, Y2 = filho ),
     \+ ( dif(X3, Y3), X3 = pai, Y3 = pai ),
+    write('PASSOU'), nl.
+
+% Teste 19: Relações tipadas dogma -> dogma são exportadas com justificativa e fonte.
+test19 :-
+    write('Teste 19: Relacoes dogmaticas tipadas exportadas... '),
+    pressupoe_dogma(maternidade_divina, duas_naturezas),
+    tracar_dogma(maternidade_divina, _, Prova),
+    get_dict(relacoes_dogmaticas, Prova, Rels),
+    member(R1, Rels),
+    get_dict(alvo, R1, duas_naturezas),
+    get_dict(tipo, R1, pressupoe_dogma),
+    get_dict(justificativa, R1, J1), J1 \== '',
+    get_dict(fonte, R1, F1), F1 \== '',
+    member(R2, Rels),
+    get_dict(alvo, R2, jesus_deus_essencia),
+    get_dict(tipo, R2, pressupoe_dogma),
+    write('PASSOU'), nl.
+
+% Teste 20: Validador detecta relação dogmática com alvo ou tipo inválidos.
+test20 :-
+    write('Teste 20: Integridade de relacoes dogmaticas... '),
+    \+ integridade_erro(relacao_dogmatica_invalida(_, _)),
+    setup_call_cleanup(
+        assertz(relacao_dogmatica(trindade, dogma_inexistente, pressupoe_dogma, 'Teste.', 'Ref.', revisado_editorial)),
+        integridade_erro(relacao_dogmatica_invalida(trindade, dogma_inexistente)),
+        retractall(relacao_dogmatica(trindade, dogma_inexistente, _, _, _, _))
+    ),
+    setup_call_cleanup(
+        assertz(relacao_dogmatica(trindade, unidade_deus, tipo_invalido, 'Teste.', 'Ref.', revisado_editorial)),
+        integridade_erro(relacao_dogmatica_invalida(trindade, unidade_deus)),
+        retractall(relacao_dogmatica(trindade, unidade_deus, tipo_invalido, _, _, _))
+    ),
     write('PASSOU'), nl.
 
 :- initialization(main).

@@ -68,6 +68,22 @@
       "url":"https://www.vatican.va/archive/cathechism_po/index_new/p1s2cap2_422-682_po.html"
     }
   ],
+  "relacoes_dogmaticas": [
+    {
+      "alvo":"duas_naturezas",
+      "fonte":"Concílio de Éfeso (431); CIC §§ 466, 495",
+      "justificativa":"Maria é Mãe de Deus porque a única Pessoa do Verbo subsiste em natureza divina e humana (união hipostática).",
+      "status_revisao":"revisado_editorial",
+      "tipo":"pressupoe_dogma"
+    },
+    {
+      "alvo":"jesus_deus_essencia",
+      "fonte":"Concílio de Éfeso (431); CIC § 495",
+      "justificativa":"O título Theotokos só tem sentido pleno se aquele que nasceu de Maria segundo a carne é verdadeiramente Deus.",
+      "status_revisao":"revisado_editorial",
+      "tipo":"pressupoe_dogma"
+    }
+  ],
   "revelacoes_base": [
     {
       "id":"verbo_encarnado",

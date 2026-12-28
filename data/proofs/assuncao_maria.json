@@ -18,6 +18,15 @@
   ],
   "pressupostos_assentimento": [],
   "referencias_magisteriais": [],
+  "relacoes_dogmaticas": [
+    {
+      "alvo":"maternidade_divina",
+      "fonte":"Const. Apost. Munificentissimus Deus (1950); CIC § 966",
+      "justificativa":"A glorificação integral de Maria em corpo e alma vincula-se à sua íntima união com Cristo como Mãe de Deus.",
+      "status_revisao":"revisado_editorial",
+      "tipo":"iluminado_por"
+    }
+  ],
   "revelacoes_base": [],
   "significado":"Maria foi elevada ao Ceu em Corpo e Alma e permanece na gloria como Mae de Deus e Rainha.",
   "status_objecoes":"objecoes_registradas_resolvidas",

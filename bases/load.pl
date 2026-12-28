@@ -11,6 +11,7 @@
 :- consult('nucleo/magisterio_definicoes.pl').
 :- consult('nucleo/fontes_magisteriais.pl').
 :- consult('nucleo/definicoes_dogmaticas.pl').
+:- consult('nucleo/relacoes_dogmaticas.pl').
 
 % Revelação e pressupostos de assentimento.
 :- consult('revelacao/escrituras.pl').

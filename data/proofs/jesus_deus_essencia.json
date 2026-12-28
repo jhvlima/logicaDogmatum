@@ -44,6 +44,15 @@
   ],
   "pressupostos_assentimento": [],
   "referencias_magisteriais": [],
+  "relacoes_dogmaticas": [
+    {
+      "alvo":"trindade",
+      "fonte":"Concílio de Niceia I (325); CIC §§ 242, 465",
+      "justificativa":"A divindade do Filho é compreendida no seio da comunhão trinitária como consubstancial ao Pai e ao Espírito Santo.",
+      "status_revisao":"revisado_editorial",
+      "tipo":"iluminado_por"
+    }
+  ],
   "revelacoes_base": [],
   "significado":"Jesus Cristo e verdadeiro Deus e verdadeiro Filho de Deus unigenito por essencia, nao por adocao.",
   "status_objecoes":"objecoes_registradas_resolvidas",

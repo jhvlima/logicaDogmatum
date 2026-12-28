@@ -6,6 +6,15 @@
   "objecoes": [],
   "pressupostos_assentimento": [],
   "referencias_magisteriais": [],
+  "relacoes_dogmaticas": [
+    {
+      "alvo":"trindade",
+      "fonte":"CIC §§ 200–202, 253–254",
+      "justificativa":"O monoteísmo bíblico não é revogado, mas explicitado na revelação de um único Deus em três Pessoas realmente distintas.",
+      "status_revisao":"revisado_editorial",
+      "tipo":"desenvolvido_em"
+    }
+  ],
   "revelacoes_base": [],
   "significado":"Ha um so e unico Deus, substancia infinita, imutavel, eterno, incompreensivel, onipotente e beatissimo.",
   "status_objecoes":"objecoes_nao_pesquisadas",

@@ -18,6 +18,22 @@
   ],
   "pressupostos_assentimento": [],
   "referencias_magisteriais": [],
+  "relacoes_dogmaticas": [
+    {
+      "alvo":"primado_pedro",
+      "fonte":"Concílio Vaticano I (Pastor Aeternus); CIC § 891",
+      "justificativa":"O carisma da infalibilidade pontifícia ex cathedra é exercício do primado de Pedro na confirmação dos irmãos.",
+      "status_revisao":"revisado_editorial",
+      "tipo":"pressupoe_dogma"
+    },
+    {
+      "alvo":"infalibilidade_igreja",
+      "fonte":"Concílio Vaticano I (Pastor Aeternus); CIC §§ 889–891",
+      "justificativa":"A infalibilidade do Romano Pontífice é participação na infalibilidade prometida por Cristo à Igreja inteira.",
+      "status_revisao":"revisado_editorial",
+      "tipo":"iluminado_por"
+    }
+  ],
   "revelacoes_base": [],
   "significado":"O Papa e infalivel quando fala ex cathedra em materia de fe e costumes para toda a Igreja.",
   "status_objecoes":"objecoes_registradas_resolvidas",

@@ -49,6 +49,7 @@ tracar_dogma(DogmaId, Veredito, ProvaDict) :-
     revelacoes_base_dicts(DogmaId, RevelacoesBase),
     referencias_magisteriais(DogmaId, ReferenciasMagisteriais),
     axiomas_dicts(DogmaId, Axiomas),
+    relacoes_dogmaticas_dicts(DogmaId, RelacoesDogmaticas),
 
     determine_veredito(DogmaId, _{biblicos:Biblicos, objecoes:Objecoes}, Veredito),
     status_objecoes(DogmaId, StatusObjecoes),
@@ -61,6 +62,7 @@ tracar_dogma(DogmaId, Veredito, ProvaDict) :-
         revelacoes_base:RevelacoesBase,
         sustentacao:Sustentacao,
         axiomas:Axiomas,
+        relacoes_dogmaticas:RelacoesDogmaticas,
         referencias_magisteriais:ReferenciasMagisteriais,
         objecoes:Objecoes,
         status_objecoes:StatusObjecoes,
@@ -178,3 +180,19 @@ axiomas_dicts(DogmaId, Axiomas) :-
           }
         ),
         Axiomas).
+
+% relacoes_dogmaticas_dicts(+DogmaId, -Relacoes)
+% Relações explícitas e tipadas (dogma -> dogma) cadastradas em
+% bases/nucleo/relacoes_dogmaticas.pl.
+relacoes_dogmaticas_dicts(DogmaId, Relacoes) :-
+    findall(RelDict,
+        ( relacao_dogmatica(DogmaId, Alvo, Tipo, Justificativa, FonteRef, StatusRevisao),
+          RelDict = _{
+              alvo:Alvo,
+              tipo:Tipo,
+              justificativa:Justificativa,
+              fonte:FonteRef,
+              status_revisao:StatusRevisao
+          }
+        ),
+        Relacoes).

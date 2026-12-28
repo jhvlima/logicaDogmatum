@@ -18,6 +18,22 @@
   ],
   "pressupostos_assentimento": [],
   "referencias_magisteriais": [],
+  "relacoes_dogmaticas": [
+    {
+      "alvo":"maternidade_divina",
+      "fonte":"Bula Ineffabilis Deus (1854); CIC §§ 490–492",
+      "justificativa":"A preservação preventiva de Maria é entendida em vista da sua vocação de Mãe do Verbo encarnado.",
+      "status_revisao":"revisado_editorial",
+      "tipo":"iluminado_por"
+    },
+    {
+      "alvo":"pecado_original",
+      "fonte":"Bula Ineffabilis Deus (1854); CIC § 491",
+      "justificativa":"Afirmar que Maria foi preservada de toda mancha do pecado original pressupõe o conceito doutrinal de pecado original.",
+      "status_revisao":"revisado_editorial",
+      "tipo":"pressupoe_dogma"
+    }
+  ],
   "revelacoes_base": [],
   "significado":"Maria foi concebida sem a mancha do pecado original pela graca preventiva de Deus.",
   "status_objecoes":"objecoes_registradas_resolvidas",

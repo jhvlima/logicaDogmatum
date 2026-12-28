@@ -18,6 +18,15 @@
   ],
   "pressupostos_assentimento": [],
   "referencias_magisteriais": [],
+  "relacoes_dogmaticas": [
+    {
+      "alvo":"fundacao_igreja",
+      "fonte":"Concílio Vaticano I (Pastor Aeternus); CIC §§ 552, 881",
+      "justificativa":"O ministério de Pedro como princípio de unidade supõe a fundação da própria Igreja por Cristo.",
+      "status_revisao":"revisado_editorial",
+      "tipo":"pressupoe_dogma"
+    }
+  ],
   "revelacoes_base": [],
   "significado":"Cristo conferiu a Pedro o primado de jurisdicao sobre toda a Igreja como cabeça visivel dela.",
   "status_objecoes":"objecoes_registradas_resolvidas",
