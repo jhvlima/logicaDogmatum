@@ -7,10 +7,10 @@
     "build:css": "tailwindcss -i ./src/styles/main.css -o ./assets/css/site.css --minify",
     "watch:css": "tailwindcss -i ./src/styles/main.css -o ./assets/css/site.css --watch",
     "build": "npm run build:css",
-    "dev": "python3 tools/editor_local/servidor.py --port 8765",
-    "test:editor": "python3 -m unittest discover -s tests -p 'test_editor_local.py' -v",
-    "test:prolog": "LC_ALL=C.UTF-8 swipl -q -s tests/tracador_tests.pl",
-    "test:refs": "python3 scripts/organizar_referencias_livros.py --check",
+    "dev": "node scripts/executar.js python tools/editor_local/servidor.py --port 8765",
+    "test:editor": "node scripts/executar.js python -m unittest discover -s tests -p test_editor_local.py -v",
+    "test:prolog": "node scripts/executar.js swipl -q -s tests/tracador_tests.pl && node scripts/executar.js swipl -q -s tests/terminal_web_tests.pl",
+    "test:refs": "node scripts/executar.js python scripts/organizar_referencias_livros.py --check",
     "test": "npm run test:editor && npm run test:prolog && npm run test:refs"
   },
   "devDependencies": {

@@ -4,11 +4,11 @@ import argparse
 import hashlib
 import importlib.util
 import json
-import os
 import re
 import secrets
 import shutil
 import subprocess
+import sys
 import tempfile
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -143,12 +143,28 @@ def validate_catalogo(data):
                     raise ValueError(f'{ident}: referência {idx} (Markdown) não deve conter pagina_pdf.')
 
 
+# Tipos fixos para a prévia. O mimetypes do Python consulta o registro do Windows,
+# que em algumas máquinas devolve text/plain para .js; como as respostas levam
+# "nosniff", o navegador se recusaria a executar o script.
+PREVIEW_TYPES = {
+    '.html': 'text/html; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.js': 'text/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.svg': 'image/svg+xml',
+    '.png': 'image/png',
+    '.jpeg': 'image/jpeg',
+    '.jpg': 'image/jpeg',
+    '.pl': 'text/plain; charset=utf-8',
+}
+
+
 def execute(command, root):
-    env = os.environ.copy()
-    env['LC_ALL'] = 'C.UTF-8'
-    env['LANG'] = 'C.UTF-8'
-    result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=90, env=env)
-    output = result.stdout + result.stderr
+    # "swipl" vira o caminho completo do executável, com erro claro se faltar.
+    if command and command[0] == 'swipl':
+        command = [prolog_modelo.swipl_executavel(), *command[1:]]
+    result = prolog_modelo.executar_processo(command, root, 90)
+    output = (result.stdout or '') + (result.stderr or '')
     if result.returncode or any(line.startswith('ERROR:') for line in output.splitlines()):
         raise ValueError(output[-20000:] or 'Comando falhou.')
     return output[-20000:]
@@ -161,8 +177,9 @@ class EditorServer(HTTPServer):
         super().__init__(address, Handler)
 
     def editable(self):
+        # Só os dois JSON das abas de formulário. As bases .pl são gravadas pela aba
+        # Modelagem Prolog (save_prolog_modelo) ou editadas direto na IDE.
         paths = [self.root / 'data/conteudo.json', self.root / 'docs/referencias_dogmas/catalogo.json']
-        paths.extend(sorted((self.root / 'bases').rglob('*.pl')))
         return {p.relative_to(self.root).as_posix(): p for p in paths if p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(self.root)}
 
     def save(self, name, content, expected):
@@ -172,20 +189,12 @@ class EditorServer(HTTPServer):
         previous = path.read_bytes()
         if revision(previous) != expected:
             raise ValueError('O arquivo mudou fora do editor. Recarregue antes de salvar para preservar as alterações.')
-        if path.suffix == '.json':
-            data = json.loads(content)
-            if name == 'data/conteudo.json':
-                validate_content(data)
-            elif name == 'docs/referencias_dogmas/catalogo.json':
-                validate_catalogo(data)
-            content = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
-        elif path.suffix == '.pl':
-            # Ler termos verifica sintaxe sem executar as diretivas do arquivo editado.
-            with tempfile.NamedTemporaryFile(mode='w', suffix='.pl', encoding='utf-8') as temp:
-                temp.write(content)
-                temp.flush()
-                goal = "current_prolog_flag(argv,[F]),setup_call_cleanup(open(F,read,S,[encoding(utf8)]),(repeat,read_term(S,T,[syntax_errors(error)]),(T==end_of_file->!;fail)),close(S))"
-                execute(['swipl', '-q', '-f', 'none', '-g', goal, '-t', 'halt', '--', temp.name], self.root)
+        data = json.loads(content)
+        if name == 'data/conteudo.json':
+            validate_content(data)
+        elif name == 'docs/referencias_dogmas/catalogo.json':
+            validate_catalogo(data)
+        content = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
         backup = self.root / '.editor-local/backups' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') / name
         backup.parent.mkdir(parents=True, exist_ok=True)
         backup.write_bytes(previous)
@@ -201,6 +210,7 @@ class EditorServer(HTTPServer):
 
     def action(self, name):
         if name == 'exportar':
+            prolog_modelo.swipl_executavel()  # falha logo, com mensagem clara, se faltar o SWI-Prolog
             # Exportar numa cópia evita deixar provas parcialmente atualizadas em caso de erro.
             with tempfile.TemporaryDirectory(prefix='dogmas-export-') as directory:
                 stage = Path(directory)
@@ -210,10 +220,10 @@ class EditorServer(HTTPServer):
                 output = execute(['swipl', '-q', '-s', 'scripts/export_proofs.pl'], stage)
                 generated = stage / 'data/proofs'
                 for file in generated.glob('*.json'):
-                    json.loads(file.read_text())
+                    json.loads(file.read_text(encoding='utf-8'))
                 if not (generated / 'index.json').exists():
                     raise ValueError('A exportação não produziu o índice.')
-                index = json.loads((generated / 'index.json').read_text())
+                index = json.loads((generated / 'index.json').read_text(encoding='utf-8'))
                 ids = [entry['id'] for entry in index]
                 if len(ids) != len(set(ids)) or any('/' in ident or not (generated / f'{ident}.json').is_file() for ident in ids) or 'Failed to export' in output:
                     raise ValueError('A exportação não produziu uma prova válida para cada dogma.\n' + output)
@@ -223,7 +233,8 @@ class EditorServer(HTTPServer):
                     shutil.copy2(file, target / file.name)
                 return output
         if name == 'fichas':
-            return execute(['python3', 'scripts/organizar_referencias_livros.py'], self.root)
+            # O mesmo Python que está rodando o editor ("python3" não existe no Windows).
+            return execute([sys.executable, 'scripts/organizar_referencias_livros.py'], self.root)
         raise ValueError('Ação desconhecida.')
 
     def prolog_modelo_data(self):
@@ -269,10 +280,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(403, {'erro': 'Host não permitido.'})
         url = urlsplit(self.path)
         if url.path == '/editor/':
-            page = (HERE / 'index.html').read_text().replace('__TOKEN__', self.server.token)
+            page = (HERE / 'index.html').read_text(encoding='utf-8').replace('__TOKEN__', self.server.token)
             return self.reply(200, page.encode(), 'text/html; charset=utf-8')
-        if url.path == '/api/arquivos':
-            return self.reply(200, list(self.server.editable()))
         if url.path == '/api/prolog/modelo':
             try:
                 return self.reply(200, self.server.prolog_modelo_data())
@@ -292,15 +301,16 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, {'conteudo': raw.decode('utf-8'), 'revisao': revision(raw)})
         # Só os arquivos públicos necessários à prévia; nunca expor .git, backups ou PDFs.
         name = unquote(url.path).lstrip('/') or 'index.html'
+        # No Windows, "\" também separa pastas e ":" dá acesso a unidades e a fluxos
+        # alternativos de um arquivo; nenhum dos dois aparece nos caminhos da prévia.
+        if '\\' in name or ':' in name:
+            return self.reply(404, {'erro': 'Arquivo não disponível na prévia.'})
         path = (self.server.root / name).resolve()
         prolog_source = (name == 'main.pl' or name.startswith(('bases/', 'motor/'))) and path.suffix == '.pl'
         allowed = name in ('index.html', 'prova.html', 'terminalWeb.html') or name.startswith(('data/', 'assets/', 'src/js/', 'lab/')) or prolog_source
         if not allowed or not path.is_relative_to(self.server.root) or any(p.startswith('.') for p in Path(name).parts) or path.suffix not in ('.html', '.json', '.js', '.css', '.svg', '.png', '.jpeg', '.jpg', '.pl') or not path.is_file():
             return self.reply(404, {'erro': 'Arquivo não disponível na prévia.'})
-        if prolog_source:
-            return self.reply(200, path.read_bytes(), 'text/plain; charset=utf-8')
-        import mimetypes
-        return self.reply(200, path.read_bytes(), mimetypes.guess_type(path.name)[0] or 'application/octet-stream')
+        return self.reply(200, path.read_bytes(), PREVIEW_TYPES[path.suffix])
 
     def do_POST(self):
         origin = self.headers.get('Origin')

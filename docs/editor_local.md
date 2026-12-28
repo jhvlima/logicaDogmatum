@@ -3,10 +3,12 @@
 Na raiz do projeto, execute com Python 3.10 ou mais recente:
 
 ```bash
-python3 tools/editor_local/servidor.py
+npm run dev
 ```
 
-Abra **http://127.0.0.1:8765/editor/**. Para escolher outra porta, acrescente `--port 8766`. Encerre com Ctrl+C no terminal. O editor usa a biblioteca padrão do Python; a aba **Modelagem Prolog** e a regeneração de provas também precisam do SWI-Prolog já utilizado pelo projeto.
+O comando funciona em Linux, macOS e Windows: ele encontra o Python instalado (`python3`, `python` ou `py`) e liga a saída em UTF-8. Sem o npm, chame o servidor direto com `python3 tools/editor_local/servidor.py` (no Windows, `python` ou `py` no lugar de `python3`).
+
+Abra **http://127.0.0.1:8765/editor/**. Para escolher outra porta, chame o servidor direto e acrescente `--port 8766`. Encerre com Ctrl+C no terminal. O editor usa a biblioteca padrão do Python; a aba **Modelagem Prolog** e a regeneração de provas também precisam do SWI-Prolog já utilizado pelo projeto.
 
 ## 1. Conteúdo do site
 
@@ -39,16 +41,16 @@ A aba **Referências dos livros** edita `docs/referencias_dogmas/catalogo.json` 
 - **Salvar catálogo** valida a estrutura e os tipos antes de gravar `catalogo.json`.
 - **Regenerar fichas dos livros** executa `scripts/organizar_referencias_livros.py`, validando localizadores e PDFs (requer os materiais locais e `pdftotext`) antes de gerar os Markdown em `docs/referencias_dogmas/`.
 
-## 4. Código bruto
+## 4. O que fica fora do editor
 
-A aba **Código bruto** mantém a edição textual direta para arquivos auxiliares não cobertos pelo formulário por dogma (`axiomas.pl`, `fundamentos.pl`, `escrituras.pl`, `hipoteses.pl`) ou para inspeção direta dos JSONs e `.pl`. Salvar um arquivo `.pl` valida a sintaxe dos termos com `swipl` sem executar diretivas.
+O editor cobre só o que tem formulário. Os arquivos auxiliares das bases (`axiomas.pl`, `fundamentos.pl`, `escrituras.pl`, `hipoteses.pl`, `load.pl`) e o motor (`motor/*.pl`) são editados direto na IDE. Depois de alterá-los, use **Regenerar provas com Prolog** na aba Modelagem Prolog (ou `swipl -s scripts/export_proofs.pl`) para atualizar o site.
 
 ## Arquivos, histórico e segurança
 
 | Fonte editável | Resultado |
 | --- | --- |
 | `data/conteudo.json` | Apresentação, explicações e fontes no site, sem executar Prolog |
-| `bases/**/*.pl` | Modelagem lógica; regenerar `data/proofs/*.json` após editar |
+| Os 7 arquivos `.pl` da aba Modelagem Prolog | Modelagem lógica; regenerar `data/proofs/*.json` após editar |
 | `docs/referencias_dogmas/catalogo.json` | Fichas Markdown; regenerar após editar |
 
 Os JSONs em `data/proofs/` são gerados e não são editados pela interface. Antes de sobrescrever qualquer arquivo, o editor guarda a versão anterior em `.editor-local/backups/`, ignorada pelo Git. Se outro programa modificar o arquivo desde sua abertura, o salvamento será recusado; preserve sua edição e recarregue antes de tentar novamente.
@@ -60,7 +62,17 @@ Depois de conferir o resultado, revise `git diff` e faça seus commits normalmen
 ## Verificação
 
 ```bash
-python3 -m unittest discover -s tests -p 'test_editor_local.py' -v
-LC_ALL=C.UTF-8 swipl -q -s tests/tracador_tests.pl
-python3 scripts/organizar_referencias_livros.py --check
+npm test
 ```
+
+Ou uma parte de cada vez:
+
+```bash
+npm run test:editor   # editor local (Python); os testes que usam o Prolog são pulados se o swipl não estiver instalado
+npm run test:prolog   # traçador e terminal web (SWI-Prolog)
+npm run test:refs     # fichas dos livros (requer os PDFs locais e o pdftotext)
+```
+
+Esses comandos passam por `scripts/executar.js`, que localiza o Python e o SWI-Prolog em qualquer sistema. Se o programa não estiver no PATH, defina `PYTHON` ou `SWIPL` com o caminho do executável.
+
+No Windows, instale o SWI-Prolog marcando a opção de adicionar ao PATH: a aba **Modelagem Prolog**, a verificação de sintaxe e a regeneração de provas chamam o comando `swipl`. Sem ele, o editor avisa na própria tela e as demais abas continuam funcionando.

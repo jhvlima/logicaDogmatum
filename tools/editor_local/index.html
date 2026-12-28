@@ -280,13 +280,6 @@
       border-color: #a32c2c;
       color: var(--danger);
     }
-    #codigo {
-      min-height: 480px;
-      font:
-        14px/1.6 ui-monospace,
-        monospace;
-      tab-size: 4;
-    }
     select[size] {
       min-height: 380px;
     }
@@ -333,9 +326,6 @@
       </button>
       <button role="tab" data-tab="catalogo" aria-selected="false">
         Referências dos livros
-      </button>
-      <button role="tab" data-tab="codigo" aria-selected="false">
-        Código bruto
       </button>
       <a class="button" href="/" target="_blank" rel="noopener"
         >Abrir prévia ↗</a
@@ -720,40 +710,10 @@
       </div>
     </section>
 
-    <!-- TAB 4: CÓDIGO BRUTO -->
-    <section id="arquivos" hidden>
-      <h2 id="titulo-arquivos">Código bruto</h2>
-      <p id="ajuda-arquivos" class="muted">
-        Edite diretamente arquivos auxiliares (como axiomas, fundamentos,
-        escrituras e hipóteses) ou inspecione o texto cru de JSONs e bases.
-      </p>
-      <label for="arquivo">Arquivo</label>
-      <select id="arquivo"></select>
-      <label for="codigo">Conteúdo do arquivo</label>
-      <textarea id="codigo" spellcheck="false"></textarea>
-      <div class="actions">
-        <button id="salvar-arquivo">Salvar arquivo</button>
-        <button id="exportar" class="secondary">
-          Regenerar provas com Prolog
-        </button>
-        <button id="fichas" class="secondary" hidden>
-          Regenerar fichas dos livros
-        </button>
-      </div>
-    </section>
   </main>
 
   <script>
     const token = "__TOKEN__";
-    const PROLOG_MODEL_FILES = new Set([
-      "bases/nucleo/magisterio_definicoes.pl",
-      "bases/nucleo/definicoes_dogmaticas.pl",
-      "bases/nucleo/fontes_magisteriais.pl",
-      "bases/revelacao/pressupostos.pl",
-      "bases/revelacao/revelacao.pl",
-      "bases/sustentacao/magisterio_suportes.pl",
-      "bases/debate/objecoes.pl",
-    ]);
     const VEREDITO_LABELS = {
       definicao_magisterial_resistente: "Definição resistente",
       definicao_magisterial_presente: "Definição presente",
@@ -794,14 +754,10 @@
       catalogoRevision = "",
       catalogoAux = { cabecalhos: {} },
       catalogoActiveId = "",
-      files = [],
-      fileName = "",
-      fileRevision = "",
       tab = "conteudo",
       dirtyContent = false,
       dirtyProlog = false,
-      dirtyCatalogo = false,
-      dirtyFile = false;
+      dirtyCatalogo = false;
 
     const $ = (id) => document.getElementById(id);
 
@@ -811,20 +767,41 @@
     }
 
     async function api(path, data) {
-      const response = await fetch(
-        path,
-        data
-          ? {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "X-Editor-Token": token,
-              },
-              body: JSON.stringify(data),
-            }
-          : {},
-      );
-      const result = await response.json();
+      let response;
+      try {
+        response = await fetch(
+          path,
+          data
+            ? {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "X-Editor-Token": token,
+                },
+                body: JSON.stringify(data),
+              }
+            : {},
+        );
+      } catch (e) {
+        throw Error(
+          "Sem resposta do editor. Confira se ele ainda está rodando no terminal e recarregue esta página.",
+        );
+      }
+      // O servidor do editor sempre responde em JSON. Se vier outra coisa, a
+      // resposta partiu de outro programa (outro servidor na mesma porta, um
+      // proxy, um antivírus): mostrar o que chegou ajuda a descobrir qual.
+      const text = await response.text();
+      let result;
+      try {
+        result = JSON.parse(text);
+      } catch (e) {
+        const trecho = text.trim().replace(/\s+/g, " ").slice(0, 120);
+        throw Error(
+          `Resposta inesperada (HTTP ${response.status}${trecho ? `: "${trecho}"` : ""}). ` +
+            `Ela não veio do editor local. Confira se o endereço é o que o terminal mostrou ` +
+            `(http://127.0.0.1:.../editor/) e se o editor ainda está rodando; depois recarregue esta página.`,
+        );
+      }
       if (!response.ok) throw Error(result.erro || "Falha na requisição.");
       return result;
     }
@@ -2598,86 +2575,13 @@
       });
 
     /* =====================================================================
-       ABA 4: CÓDIGO BRUTO
-       ===================================================================== */
-    async function loadFile(name) {
-      const result = await api("/api/arquivo?path=" + encodeURIComponent(name));
-      fileName = name;
-      fileRevision = result.revisao;
-      $("exportar").hidden = !name.endsWith(".pl");
-      $("fichas").hidden = name !== "docs/referencias_dogmas/catalogo.json";
-      $("codigo").value = result.conteudo;
-      dirtyFile = false;
-    }
-    function abandonFile() {
-      return (
-        !dirtyFile ||
-        confirm("Descartar as alterações não salvas deste arquivo?")
-      );
-    }
-    $("arquivo").onchange = () => {
-      if (!abandonFile()) {
-        $("arquivo").value = fileName;
-        return;
-      }
-      task(() => loadFile($("arquivo").value));
-    };
-    $("codigo").oninput = () => {
-      dirtyFile = true;
-      status("Alterações no arquivo ainda não salvas.");
-    };
-    $("salvar-arquivo").onclick = () =>
-      task(async () => {
-        const result = await api("/api/salvar", {
-          path: fileName,
-          conteudo: $("codigo").value,
-          revisao: fileRevision,
-        });
-        fileRevision = result.revisao;
-        dirtyFile = false;
-        if (fileName === "data/conteudo.json") await loadContent();
-        else if (fileName === "docs/referencias_dogmas/catalogo.json")
-          await loadCatalogo();
-        else if (PROLOG_MODEL_FILES.has(fileName)) await loadProlog();
-        status(
-          fileName.endsWith(".pl")
-            ? "Prolog salvo com sintaxe verificada. Regenere as provas para atualizar o site."
-            : "JSON salvo. Recarregue a prévia; para o catálogo de livros, regenere as fichas.",
-        );
-      });
-
-    for (const [id, acao] of [
-      ["exportar", "exportar"],
-      ["fichas", "fichas"],
-    ])
-      $(id).onclick = () =>
-        task(async () => {
-          if (dirtyFile) throw Error("Salve o arquivo antes de regenerar.");
-          status("Gerando arquivos…");
-          const result = await api("/api/acao", { acao });
-          status("Geração concluída. Recarregue a prévia.\n" + result.saida);
-        });
-
-    /* =====================================================================
        NAVEGAÇÃO ENTRE ABAS E PROTEÇÃO DE SAÍDA
        ===================================================================== */
     async function changeTab(next) {
-      if (tab === "codigo" && next !== "codigo" && !abandonFile()) return;
-      if (
-        next === "codigo" &&
-        (dirtyContent || dirtyProlog || dirtyCatalogo)
-      ) {
-        status(
-          "Salve as alterações das abas estruturadas antes de abrir o Código bruto.",
-          true,
-        );
-        return;
-      }
       tab = next;
       $("conteudo").hidden = tab !== "conteudo";
       $("prolog").hidden = tab !== "prolog";
       $("catalogo").hidden = tab !== "catalogo";
-      $("arquivos").hidden = tab !== "codigo";
       document
         .querySelectorAll("[data-tab]")
         .forEach((b) =>
@@ -2686,15 +2590,6 @@
 
       if (tab === "prolog" && !prologData) await loadProlog();
       else if (tab === "catalogo" && !catalogoData) await loadCatalogo();
-      else if (tab === "codigo") {
-        $("arquivo").replaceChildren(
-          ...files.map((path) => new Option(path, path)),
-        );
-        const preferred =
-          fileName && files.includes(fileName) ? fileName : files[0];
-        $("arquivo").value = preferred;
-        await loadFile(preferred);
-      }
     }
 
     document
@@ -2705,14 +2600,13 @@
       );
 
     addEventListener("beforeunload", (e) => {
-      if (dirtyContent || dirtyProlog || dirtyCatalogo || dirtyFile) {
+      if (dirtyContent || dirtyProlog || dirtyCatalogo) {
         e.preventDefault();
         e.returnValue = "";
       }
     });
 
     task(async () => {
-      files = await api("/api/arquivos");
       await loadContent();
       status("Pronto. Escolha um dogma ou área de edição.");
     });

@@ -47,7 +47,7 @@ Comandos básicos de exploração no Prolog:
 
 ## ✦ Documentação do Projeto
 
-Para editar textos, fontes e bases pela interface local, execute `python3 tools/editor_local/servidor.py` e abra **http://127.0.0.1:8765/editor/**. Consulte o [guia do editor local](docs/editor_local.md).
+Para editar textos, fontes e bases pela interface local, execute `npm run dev` (ou `python3 tools/editor_local/servidor.py`; no Windows, `python` no lugar de `python3`) e abra **http://127.0.0.1:8765/editor/**. Consulte o [guia do editor local](docs/editor_local.md).
 
 Para evitar que este README ficasse extenso, a documentação detalhada foi dividida na pasta `docs/`. Acesse os guias abaixo para se aprofundar:
 

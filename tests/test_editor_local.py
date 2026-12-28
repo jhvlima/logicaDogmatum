@@ -9,6 +9,7 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('editor', ROOT / 'tools/editor_local/servidor.py')
@@ -25,7 +26,7 @@ class EditorTests(unittest.TestCase):
             (self.root / directory).mkdir()
         self.path = self.root / 'data/conteudo.json'
         self.original = {'versao': 1, 'categorias': {'Deus': [{'id': 'trindade', 'title': 'Trindade'}]}}
-        self.path.write_text(json.dumps(self.original))
+        self.path.write_text(json.dumps(self.original), encoding='utf-8')
         self.server = editor.EditorServer(('127.0.0.1', 0), self.root)
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
@@ -95,15 +96,15 @@ class EditorTests(unittest.TestCase):
         data['categorias']['Deus'][0]['fontes'] = [{'titulo': 'Fonte de explicação', 'url': 'https://example.org/§1'}]
         previous = self.path.read_bytes()
         self.save(json.dumps(data))
-        self.assertEqual(json.loads(self.path.read_text()), data)
+        self.assertEqual(json.loads(self.path.read_text(encoding='utf-8')), data)
         self.assertEqual(next((self.root / '.editor-local/backups').rglob('conteudo.json')).read_bytes(), previous)
 
     def test_rejects_stale_revision_without_overwriting(self):
         expected = editor.revision(self.path.read_bytes())
-        self.path.write_text('alteração externa')
+        self.path.write_text('alteração externa', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'mudou fora'):
             self.save(json.dumps(self.original), expected)
-        self.assertEqual(self.path.read_text(), 'alteração externa')
+        self.assertEqual(self.path.read_text(encoding='utf-8'), 'alteração externa')
 
     def test_rejects_invalid_content_and_unsafe_links(self):
         for source in ['javascript:alert(1)', 'data:text/html,teste']:
@@ -124,23 +125,19 @@ class EditorTests(unittest.TestCase):
     def test_failed_export_preserves_existing_proofs(self):
         for folder in ('motor', 'scripts', 'data/proofs'):
             (self.root / folder).mkdir(parents=True, exist_ok=True)
-        (self.root / 'main.pl').write_text('% base temporária\n')
-        (self.root / 'scripts/export_proofs.pl').write_text(':- initialization((writeln(\'ERROR: erro simulado\'),halt(1))).\n')
+        (self.root / 'main.pl').write_text('% base temporária\n', encoding='utf-8')
+        (self.root / 'scripts/export_proofs.pl').write_text(':- initialization((writeln(\'ERROR: erro simulado\'),halt(1))).\n', encoding='utf-8')
         proof = self.root / 'data/proofs/trindade.json'
-        proof.write_text('{"preservar":true}')
+        proof.write_text('{"preservar":true}', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'erro simulado'):
             self.server.action('exportar')
-        self.assertEqual(proof.read_text(), '{"preservar":true}')
+        self.assertEqual(proof.read_text(encoding='utf-8'), '{"preservar":true}')
 
     @unittest.skipUnless(shutil.which('swipl'), 'SWI-Prolog não disponível')
     def test_prolog_syntax_check_does_not_execute_directives(self):
-        file = self.root / 'bases/teste.pl'
-        file.write_text('fato(original).\n')
-        self.save(":- throw(nao_executar).\nfato('ação').\n", path='bases/teste.pl')
-        previous = file.read_bytes()
+        prolog_modelo.verificar_sintaxe_prolog(self.root, ":- throw(nao_executar).\nfato('ação').\n")
         with self.assertRaises(ValueError):
-            self.save('fato( .', path='bases/teste.pl')
-        self.assertEqual(file.read_bytes(), previous)
+            prolog_modelo.verificar_sintaxe_prolog(self.root, 'fato( .')
 
     @unittest.skipUnless(shutil.which('swipl'), 'SWI-Prolog não disponível')
     def test_prolog_model_roundtrip_and_selective_save(self):
@@ -250,7 +247,7 @@ class EditorTests(unittest.TestCase):
 
         valid['dogmas'][0]['limite'] = 'Limite atualizado'
         self.save(json.dumps(valid), path='docs/referencias_dogmas/catalogo.json')
-        self.assertEqual(json.loads(cat_path.read_text())['dogmas'][0]['limite'], 'Limite atualizado')
+        self.assertEqual(json.loads(cat_path.read_text(encoding='utf-8'))['dogmas'][0]['limite'], 'Limite atualizado')
 
         bad_tipo = self.sample_catalogo()
         bad_tipo['dogmas'][0]['referencias'][0]['tipo'] = 'inexistente'
@@ -277,6 +274,66 @@ class EditorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'duplicado'):
             self.save(json.dumps(dup_id), path='docs/referencias_dogmas/catalogo.json')
 
+    def test_missing_swipl_gives_clear_message(self):
+        with mock.patch.object(prolog_modelo.shutil, 'which', return_value=None):
+            with self.assertRaisesRegex(ValueError, 'SWI-Prolog não encontrado'):
+                prolog_modelo.verificar_sintaxe_prolog(self.root, 'fato(a).\n')
+            with self.assertRaisesRegex(ValueError, 'SWI-Prolog não encontrado'):
+                self.server.prolog_modelo_data()
+            with self.assertRaisesRegex(ValueError, 'SWI-Prolog não encontrado'):
+                self.server.action('exportar')
+
+    @unittest.skipUnless(shutil.which('swipl'), 'SWI-Prolog não disponível')
+    def test_prolog_syntax_check_handles_accents(self):
+        prolog_modelo.verificar_sintaxe_prolog(self.root, "fato('Definição da fé — § 232').\nfato(ação).\n")
+        # O erro de sintaxe também precisa chegar legível, apesar dos acentos do arquivo.
+        with self.assertRaisesRegex(ValueError, '(?i)syntax error'):
+            prolog_modelo.verificar_sintaxe_prolog(self.root, "fato('ação' 'quebrada').\n")
+
+    def test_prolog_files_are_not_saved_as_raw_text(self):
+        # As bases são gravadas pela modelagem estruturada ou editadas na IDE:
+        # o salvamento de texto livre aceita só os dois JSON dos formulários.
+        file = self.root / 'bases/teste.pl'
+        file.write_text('fato(original).\n', encoding='utf-8')
+        self.assertEqual(set(self.server.editable()), {'data/conteudo.json'})
+        with self.assertRaisesRegex(ValueError, 'não editável'):
+            self.save('fato(alterado).\n', path='bases/teste.pl')
+        self.assertEqual(file.read_text(encoding='utf-8'), 'fato(original).\n')
+
+    def test_preview_content_types_and_windows_separators(self):
+        for name, content in [('src/js/pagina.js', 'var a = 1;'), ('assets/css/site.css', 'body{}'),
+                              ('motor/regra.pl', "fato('ação')."), ('index.html', '<p>ação</p>')]:
+            target = self.root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding='utf-8')
+        thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        thread.start()
+        url = f'http://127.0.0.1:{self.server.server_port}'
+
+        def request(path):
+            return self.opener.open(urllib.request.Request(url + path))
+
+        try:
+            # Com "nosniff", o navegador só executa scripts e aplica estilos com o tipo certo.
+            for path, expected in [('/src/js/pagina.js', 'text/javascript'), ('/assets/css/site.css', 'text/css'),
+                                   ('/motor/regra.pl', 'text/plain'), ('/index.html', 'text/html'),
+                                   ('/data/conteudo.json', 'application/json')]:
+                with request(path) as response:
+                    self.assertTrue(response.headers['Content-Type'].startswith(expected), path)
+                    self.assertIn('charset=utf-8', response.headers['Content-Type'], path)
+                    self.assertEqual(response.headers['X-Content-Type-Options'], 'nosniff')
+            with request('/motor/regra.pl') as response:
+                self.assertEqual(response.read().decode('utf-8'), "fato('ação').")
+            # No Windows a barra invertida também separa pastas: não pode servir para sair da prévia.
+            for path in ['/assets/..%5Cdata%5Cconteudo.json', '/data%5C..%5Cindex.html', '/assets%5Ccss%5Csite.css',
+                         '/data/conteudo.json::$DATA', '/index.html.']:
+                with self.assertRaises(urllib.error.HTTPError, msg=path) as caught:
+                    request(path)
+                self.assertEqual(caught.exception.code, 404, path)
+        finally:
+            self.server.shutdown()
+            thread.join()
+
     def test_http_token_host_and_private_paths(self):
         thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         thread.start()
@@ -286,7 +343,8 @@ class EditorTests(unittest.TestCase):
             return self.opener.open(urllib.request.Request(url + path, data=data, headers=headers or {}))
 
         try:
-            for path in ['/.git/config', '/.editor-local/backups/teste', '/books/livro.pdf', '/api/arquivo?path=../fora', '/data/../tools/editor_local/index.html']:
+            for path in ['/.git/config', '/.editor-local/backups/teste', '/books/livro.pdf', '/api/arquivo?path=../fora', '/data/../tools/editor_local/index.html',
+                         '/api/arquivos', '/api/arquivo?path=bases/load.pl']:
                 with self.assertRaises(urllib.error.HTTPError) as caught:
                     request(path)
                 self.assertEqual(caught.exception.code, 404)

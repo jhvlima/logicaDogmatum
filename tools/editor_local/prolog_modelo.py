@@ -4,8 +4,10 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -29,7 +31,13 @@ IDENT_RE = re.compile(r'^[^\s\'",()\[\]{}.]+$')
 SIMPLE_ATOM_RE = re.compile(r'^[a-z][a-z0-9_]*$')
 
 _READER_PL = r"""
+% O SWI-Prolog recente traz o JSON em library(json); versões antigas só têm
+% library(http/json).
+:- if(exists_source(library(json))).
+:- use_module(library(json)).
+:- else.
 :- use_module(library(http/json)).
+:- endif.
 
 main :-
     current_prolog_flag(argv, Files),
@@ -139,26 +147,87 @@ def _utf8_env():
     return env
 
 
+def swipl_executavel() -> str:
+    """Caminho do SWI-Prolog, com uma mensagem clara quando ele não está instalado."""
+    caminho = shutil.which('swipl')
+    if not caminho:
+        raise ValueError(
+            'SWI-Prolog não encontrado. Instale-o (https://www.swi-prolog.org) e confirme '
+            'que o comando "swipl" funciona no terminal; no Windows, marque a opção de '
+            'adicionar ao PATH durante a instalação.'
+        )
+    return caminho
+
+
+def executar_processo(comando, cwd, timeout):
+    """Executa um programa externo lendo a saída como UTF-8 em qualquer sistema.
+
+    Sem o encoding explícito, o Windows decodifica a saída com a página de
+    código local e os acentos vindos do Prolog causam erro.
+    """
+    return subprocess.run(
+        comando,
+        cwd=cwd,
+        capture_output=True,
+        text=True,
+        encoding='utf-8',
+        errors='replace',
+        timeout=timeout,
+        env=_utf8_env(),
+    )
+
+
+@contextmanager
+def arquivo_prolog_temporario(conteudo: str):
+    """Grava `conteudo` num arquivo .pl temporário, já fechado, e devolve o caminho.
+
+    O swipl precisa abrir o arquivo por conta própria, e no Windows um arquivo
+    temporário ainda aberto pelo Python não pode ser aberto por outro processo.
+    """
+    with tempfile.TemporaryDirectory(prefix='dogmas-editor-') as pasta:
+        caminho = Path(pasta) / 'conteudo.pl'
+        caminho.write_text(conteudo, encoding='utf-8', newline='\n')
+        yield caminho
+
+
+SYNTAX_GOAL = (
+    "current_prolog_flag(argv,[F]),"
+    "setup_call_cleanup(open(F,read,S,[encoding(utf8)]),"
+    "(repeat,read_term(S,T,[syntax_errors(error)]),(T==end_of_file->!;fail)),"
+    "close(S))"
+)
+
+
+def verificar_sintaxe_prolog(root: Path, conteudo: str):
+    """Lê os termos de `conteudo` com o swipl, sem executar as diretivas."""
+    with arquivo_prolog_temporario(conteudo) as caminho:
+        proc = executar_processo(
+            [swipl_executavel(), '-q', '-f', 'none', '-g', SYNTAX_GOAL, '-t', 'halt', '--', str(caminho)],
+            root,
+            30,
+        )
+    output = (proc.stdout or '') + (proc.stderr or '')
+    if proc.returncode != 0 or any(line.startswith('ERROR:') for line in output.splitlines()):
+        raise ValueError(output[-20000:] or 'Erro de sintaxe Prolog.')
+
+
 def _revision(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
 def _read_terms_from_files(root: Path, rel_paths):
     abs_paths = [str((root / rel).resolve()) for rel in rel_paths]
-    with tempfile.NamedTemporaryFile(mode='w', suffix='.pl', encoding='utf-8') as reader:
-        reader.write(_READER_PL)
-        reader.flush()
-        proc = subprocess.run(
-            ['swipl', '-q', '-f', 'none', '-s', reader.name, '--', *abs_paths],
-            cwd=root,
-            capture_output=True,
-            text=True,
-            timeout=30,
-            env=_utf8_env(),
+    with arquivo_prolog_temporario(_READER_PL) as reader:
+        proc = executar_processo(
+            [swipl_executavel(), '-q', '-f', 'none', '-s', str(reader), '--', *abs_paths],
+            root,
+            30,
         )
-    if proc.returncode != 0 or any(line.startswith('ERROR:') for line in proc.stderr.splitlines()):
-        raise ValueError(proc.stderr.strip() or proc.stdout.strip() or 'Falha ao ler bases Prolog.')
-    raw_map = json.loads(proc.stdout)
+    stdout = proc.stdout or ''
+    stderr = proc.stderr or ''
+    if proc.returncode != 0 or any(line.startswith('ERROR:') for line in stderr.splitlines()):
+        raise ValueError(stderr.strip() or stdout.strip() or 'Falha ao ler bases Prolog.')
+    raw_map = json.loads(stdout)
     return {rel: raw_map.get(abs_path, []) for rel, abs_path in zip(rel_paths, abs_paths)}
 
 
@@ -978,26 +1047,7 @@ def render_file(rel_path: str, modelo: dict) -> str:
 
 
 def _default_check_syntax(root: Path, rendered: str):
-    goal = (
-        "current_prolog_flag(argv,[F]),"
-        "setup_call_cleanup(open(F,read,S,[encoding(utf8)]),"
-        "(repeat,read_term(S,T,[syntax_errors(error)]),(T==end_of_file->!;fail)),"
-        "close(S))"
-    )
-    with tempfile.NamedTemporaryFile(mode='w', suffix='.pl', encoding='utf-8') as temp:
-        temp.write(rendered)
-        temp.flush()
-        proc = subprocess.run(
-            ['swipl', '-q', '-f', 'none', '-g', goal, '-t', 'halt', '--', temp.name],
-            cwd=root,
-            capture_output=True,
-            text=True,
-            timeout=30,
-            env=_utf8_env(),
-        )
-    output = proc.stdout + proc.stderr
-    if proc.returncode != 0 or any(line.startswith('ERROR:') for line in output.splitlines()):
-        raise ValueError(output[-20000:] or 'Erro de sintaxe Prolog.')
+    verificar_sintaxe_prolog(root, rendered)
 
 
 def save_prolog_model(root: Path, modelo: dict, expected_revisoes: dict, check_syntax_fn=None) -> dict:

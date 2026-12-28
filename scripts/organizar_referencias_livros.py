@@ -34,7 +34,7 @@ def slug(heading):
 
 
 def headings(path):
-    return re.findall(r'^#{1,6}\s+(.+?)\s*$', path.read_text(), re.M)
+    return re.findall(r'^#{1,6}\s+(.+?)\s*$', path.read_text(encoding='utf-8'), re.M)
 
 
 def plain_heading(heading):
@@ -46,7 +46,7 @@ def sha256(path):
 
 
 def load_and_verify(data):
-    canonical = re.findall(r"^dogma\((\w+),", (ROOT / 'bases/nucleo/magisterio_definicoes.pl').read_text(), re.M)
+    canonical = re.findall(r"^dogma\((\w+),", (ROOT / 'bases/nucleo/magisterio_definicoes.pl').read_text(encoding='utf-8'), re.M)
     ids = [d['id'] for d in data['dogmas']]
     if len(ids) != len(set(ids)) or set(ids) != set(canonical):
         raise ValueError('O catálogo deve cobrir exatamente os dogmas cadastrados, sem duplicatas.')
@@ -67,7 +67,7 @@ def load_and_verify(data):
                           paginas_com_texto=sum(bool(p.strip()) for p in pages[key]),
                           caracteres_extraidos=sum(len(p) for p in pages[key]))
         else:
-            record['linhas'] = len(path.read_text().splitlines())
+            record['linhas'] = len(path.read_text(encoding='utf-8').splitlines())
         manifest[key] = record
     for dogma in data['dogmas']:
         if not {'ott', 'denzinger'} <= {r['fonte'] for r in dogma['referencias'] if r['tipo'] == 'afirmacao_explicita'}:
@@ -84,7 +84,7 @@ def load_and_verify(data):
                 text = ' '.join(pages[ref['fonte']][start - 1:end])
             else:
                 path = ROOT / source['arquivo']
-                text = path.read_text()
+                text = path.read_text(encoding='utf-8')
                 if ref['cabecalho'] not in headings(path):
                     raise ValueError(f'Cabeçalho ausente em {dogma["id"]}: {ref["cabecalho"]}')
             if norm(ref['localizador']) not in norm(text):
@@ -254,17 +254,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='verifica sem alterar arquivos')
     args = parser.parse_args()
-    data = json.loads((OUT / 'catalogo.json').read_text())
+    data = json.loads((OUT / 'catalogo.json').read_text(encoding='utf-8'))
     manifest = load_and_verify(data)
     results = render(data, manifest)
     verify_local_links(results)
     if args.check:
-        stale = [str(p.relative_to(ROOT)) for p, content in results.items() if not p.is_file() or p.read_text() != content]
+        stale = [str(p.relative_to(ROOT)) for p, content in results.items() if not p.is_file() or p.read_text(encoding='utf-8') != content]
         if stale:
             raise ValueError('Arquivos gerados ausentes ou desatualizados: ' + ', '.join(stale))
     else:
         for path, text in results.items():
-            path.write_text(text)
+            path.write_text(text, encoding='utf-8', newline='\n')
     count = sum(len(d['referencias']) for d in data['dogmas'])
     total_pages = sum(m.get('paginas_pdf', 0) for m in manifest.values())
     referenced = sum(len(m['paginas_referenciadas']) for m in manifest.values())
