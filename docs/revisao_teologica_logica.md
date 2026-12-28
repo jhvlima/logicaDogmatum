@@ -53,8 +53,11 @@ Este documento registra a revisão editorial, teológica e lógica realizada sob
 
 ---
 
-## Pacote 3 — Grafo com Arestas Tipadas (Estrutural)
+## Pacote 3 — Grafo com Arestas Tipadas (Concluído)
 
-- [ ] Adotar rótulos explícitos para cada relação no grafo (`definido_em`, `explicita_revelacao`, `pressupoe`, `pressupoe_dogma`, `fundamentado_em`, `responde_a`, `desenvolvido_em`).
-- [ ] Permitir inspecionar cada aresta em `prova.html` com justificativa, fonte e status de revisão.
-- [ ] Integrar a convenção `pressupoe_dogma/2` com o protocolo de medição em [hipoteses_topologia_grafo.md](hipoteses_topologia_grafo.md).
+- [x] Criada base canônica `bases/nucleo/relacoes_dogmaticas.pl` (`relacao_dogmatica/6` + projeção `pressupoe_dogma/2`), carregada em `bases/load.pl` e validada por `integridade_erro(relacao_dogmatica_invalida/2)` em `motor/validador.pl`, com 14 relações iniciais justificadas entre dogmas.
+- [x] Exportado o campo `relacoes_dogmaticas` em `motor/tracador.pl` / `data/proofs/*.json`.
+- [x] Removidas as arestas artificiais/hardcoded do Grafo Geral em `src/js/prova.js` (`inter-dogma` e `specificConnections`).
+- [x] Adicionados rótulos e estilos distintos para os 8 tipos de relação (`definido_em`, `explicita_revelacao`, `pressupoe`, `pressupoe_dogma`, `fundamentado_em`, `responde_a`, `iluminado_por`, `desenvolvido_em`), com setas direcionais, filtro de **Axiomas**, legenda de arestas e **inspetor clicável de arestas** mostrando tipo, justificativa, fonte, status de revisão e nota epistemológica.
+- [x] Adicionados testes `test19`–`test20` em `tests/tracador_tests.pl` cobrindo exportação e integridade das relações entre dogmas.
+- [x] Atualizado [hipoteses_topologia_grafo.md](hipoteses_topologia_grafo.md) apontando para `bases/nucleo/relacoes_dogmaticas.pl`.

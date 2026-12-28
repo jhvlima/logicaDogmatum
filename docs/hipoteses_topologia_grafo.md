@@ -47,7 +47,7 @@ Representa-se a base como um grafo dirigido $G = (V, E)$, onde uma aresta $u \to
 | `axioma -> fundamento` | `fundamento/6` | `bases/sustentacao/fundamentos.pl` | Liga cada axioma sustentador ao fundamento bíblico correspondente (terceiro argumento). |
 | `pressuposto -> dogma` | `pressuposto_essencial/2` | `bases/revelacao/pressupostos.pl` | Condições de inteligibilidade e assentimento associadas ao dogma. |
 | `revelacao_base -> dogma` | `dogma_explica_revelacao/4` | `bases/revelacao/revelacao.pl` | Explicitação de verdades reveladas mais elementares (invertendo a leitura do predicado para manter a orientação de sustentação). |
-| `dogma -> dogma` *(planejado)* | `pressupoe_dogma/2` | *a definir* | Dependência conceitual explícita entre dogmas (`DogmaBase -> DogmaDerivado`). Necessária para evitar que todos os dogmas sejam folhas por construção. |
+| `dogma -> dogma` | `relacao_dogmatica/6` e `pressupoe_dogma/2` | `bases/nucleo/relacoes_dogmaticas.pl` | Dependências conceituais (`pressupoe_dogma`), iluminações explicativas (`iluminado_por`) e desenvolvimentos (`desenvolvido_em`) entre dogmas, com justificativa, fonte e status de revisão. |
 
 > **Nota epistemológica:** conforme `docs/arquitetura.md`, arestas de `pressuposto_assentimento` e `axioma` modelam inteligibilidade e sustentação interna da base — não implicam que a verdade objetiva do dogma dependa de dedução privada.
 

@@ -54,8 +54,10 @@
             revelacao: true,
             pressuposto: true,
             magisterio: true,
+            axioma: true,
             objecao: true
         };
+        let hideIsolatedNodes = false;
 
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileCloseBtn = document.getElementById('mobile-close-btn');
@@ -1402,6 +1404,73 @@
 
         document.getElementById('welcome-global-btn')?.addEventListener('click', () => showView('global'));
 
+        const EDGE_META = {
+            definido_em: {
+                label: 'Definido em',
+                cls: 'badge-marian',
+                stroke: '#23435c',
+                dash: 'none',
+                width: 2.2,
+                note: 'Vínculo documental entre o dogma e uma fonte magisterial ou concílio.'
+            },
+            explicita_revelacao: {
+                label: 'Explicita revelação',
+                cls: 'badge-rubric',
+                stroke: '#8f3a2b',
+                dash: 'none',
+                width: 1.8,
+                note: 'Mostra qual verdade revelada de base o dogma explicita ou conserva.'
+            },
+            pressupoe: {
+                label: 'Pressupõe assentimento',
+                cls: 'badge-gold',
+                stroke: '#b88b35',
+                dash: '4,3',
+                width: 1.5,
+                note: 'Condição de inteligibilidade ou assentimento — não é causa da verdade objetiva do dogma.'
+            },
+            pressupoe_dogma: {
+                label: 'Pressupõe dogma',
+                cls: 'badge-abbey',
+                stroke: '#1e3a2f',
+                dash: 'none',
+                width: 2.4,
+                note: 'Dependência conceitual explícita entre dois enunciados dogmáticos na base canônica.'
+            },
+            fundamentado_em: {
+                label: 'Fundamentado em',
+                cls: 'badge-abbey',
+                stroke: '#3d6352',
+                dash: '6,3',
+                width: 1.6,
+                note: 'Ligação a um axioma adotado no modelo lógico interno.'
+            },
+            responde_a: {
+                label: 'Responde à objeção',
+                cls: 'badge-rubric',
+                stroke: '#7a2222',
+                dash: '2,3',
+                width: 1.6,
+                note: 'Associa o dogma a uma objeção histórica registrada e à respectiva resposta.'
+            },
+            iluminado_por: {
+                label: 'Iluminado por',
+                cls: 'badge-gold',
+                stroke: '#6e5013',
+                dash: '5,3',
+                width: 1.8,
+                note: 'Relação teológica explicativa (nexus mysteriorum), não uma dedução necessária isolada.'
+            },
+            desenvolvido_em: {
+                label: 'Desenvolvido em',
+                cls: 'badge-abbey',
+                stroke: '#2b5c49',
+                dash: '8,3',
+                width: 2.0,
+                note: 'Mostra o desenvolvimento ou explicitação doutrinal de um enunciado em outro.'
+            }
+        };
+
         async function prepareGlobalGraphData() {
             if (globalGraphData) return globalGraphData;
 
@@ -1415,6 +1484,7 @@
             const nodes = [];
             const links = [];
             const nodeMap = new Map();
+            const linkKeys = new Set();
 
             function addNode(id, label, type, extra = {}) {
                 if (!id) return null;
@@ -1427,52 +1497,113 @@
                 return nodeMap.get(key);
             }
 
-            function addLink(sourceKey, targetKey, relType) {
-                if (sourceKey && targetKey && sourceKey !== targetKey) {
-                    links.push({ source: sourceKey, target: targetKey, relType });
-                }
+            function addLink(sourceKey, targetKey, relType, meta = {}) {
+                if (!sourceKey || !targetKey || sourceKey === targetKey) return;
+                const edgeKey = `${sourceKey}|${relType}|${targetKey}`;
+                if (linkKeys.has(edgeKey)) return;
+                linkKeys.add(edgeKey);
+                links.push({
+                    id: edgeKey,
+                    source: sourceKey,
+                    target: targetKey,
+                    relType,
+                    justificativa: meta.justificativa || '',
+                    fonte: meta.fonte || '',
+                    status_revisao: meta.status_revisao || '',
+                    url: meta.url || ''
+                });
             }
 
+            // Pré-cadastra todos os dogmas para garantir que arestas dogma -> dogma resolvam sempre.
             proofs.forEach((proof, idx) => {
-                if (!proof) {
-                    const item = allDogmas[idx];
-                    if (item) addNode(item.id, item.nome, 'dogma');
-                    return;
-                }
+                const item = allDogmas[idx];
+                const dogmaId = proof?.dogma || item?.id;
+                if (!dogmaId) return;
+                addNode(dogmaId, proof?.nome || item?.nome || dogmaId, 'dogma', {
+                    veredito: proof?.veredito || 'nao_modelado',
+                    significado: proof?.significado || '',
+                    categoria: categoryLookup[proof?.nome] || categoryLookup[dogmaId] || 'Geral'
+                });
+            });
+
+            proofs.forEach((proof, idx) => {
+                if (!proof) return;
 
                 const dogmaId = proof.dogma || allDogmas[idx]?.id;
-                const dogmaNode = addNode(dogmaId, proof.nome || proof.dogma, 'dogma', {
-                    veredito: proof.veredito,
-                    significado: proof.significado,
-                    categoria: categoryLookup[proof.nome] || categoryLookup[proof.dogma] || 'Geral'
-                });
+                const dogmaNode = nodeMap.get(`dogma:${dogmaId}`);
+                if (!dogmaNode) return;
 
                 if (Array.isArray(proof.pressupostos_assentimento)) {
                     proof.pressupostos_assentimento.forEach((p) => {
                         const pNode = addNode(p.id, p.proposicao || p.id, 'pressuposto', { nivel: p.nivel, papel: p.papel });
-                        if (pNode && dogmaNode) addLink(dogmaNode.id, pNode.id, 'pressupostos');
+                        if (pNode) {
+                            addLink(dogmaNode.id, pNode.id, 'pressupoe', {
+                                justificativa: p.papel || p.proposicao,
+                                fonte: 'bases/revelacao/pressupostos.pl',
+                                status_revisao: 'Base canônica'
+                            });
+                        }
                     });
                 }
 
                 if (Array.isArray(proof.revelacoes_base)) {
                     proof.revelacoes_base.forEach((r) => {
                         const rNode = addNode(r.id, r.proposicao || r.id, 'revelacao', { tipo: r.tipo, modo: r.modo, nota: r.nota });
-                        if (rNode && dogmaNode) addLink(dogmaNode.id, rNode.id, 'revelacao');
+                        if (rNode) {
+                            addLink(dogmaNode.id, rNode.id, 'explicita_revelacao', {
+                                justificativa: r.nota || r.proposicao,
+                                fonte: 'bases/revelacao/revelacao.pl',
+                                status_revisao: 'Base canônica'
+                            });
+                        }
                     });
                 }
 
                 if (Array.isArray(proof.referencias_magisteriais)) {
                     proof.referencias_magisteriais.forEach((m) => {
                         const magId = m.id || m.titulo;
-                        const mNode = addNode(magId, m.titulo || m.id, 'magisterio', { ano: m.ano, autor: m.autor, referencia: m.referencia });
-                        if (mNode && dogmaNode) addLink(dogmaNode.id, mNode.id, 'magisterio');
+                        const mNode = addNode(magId, `${m.titulo || m.id}${m.referencia ? ` (${m.referencia})` : ''}`, 'magisterio', {
+                            ano: m.ano,
+                            autor: m.autor,
+                            referencia: m.referencia,
+                            tipo_fonte: m.tipo_fonte,
+                            url: m.url
+                        });
+                        if (mNode) {
+                            const relType = m.papel === 'definicao' ? 'definido_em' : 'iluminado_por';
+                            addLink(dogmaNode.id, mNode.id, relType, {
+                                justificativa: m.nota || 'Referência magisterial vinculada ao dogma.',
+                                fonte: `${m.titulo || m.id}${m.referencia ? ` (${m.referencia})` : ''}`,
+                                status_revisao: m.status_revisao === 'aprovado_manual' ? 'Conferida manualmente' : 'Base canônica',
+                                url: m.url
+                            });
+                        }
                     });
                 }
 
                 if (proof.sustentacao && Array.isArray(proof.sustentacao.concilios)) {
                     proof.sustentacao.concilios.forEach((c) => {
                         const cNode = addNode(c, c, 'magisterio', { tipo: 'concilio' });
-                        if (cNode && dogmaNode) addLink(dogmaNode.id, cNode.id, 'concilio');
+                        if (cNode) {
+                            addLink(dogmaNode.id, cNode.id, 'definido_em', {
+                                justificativa: 'Concílio ecumênico registrado como sustentação documental do dogma.',
+                                fonte: c,
+                                status_revisao: 'Base canônica'
+                            });
+                        }
+                    });
+                }
+
+                if (Array.isArray(proof.axiomas)) {
+                    proof.axiomas.forEach((a) => {
+                        const aNode = addNode(a.id, a.descricao || a.id, 'axioma', { peso: a.peso, categorias: a.categorias });
+                        if (aNode) {
+                            addLink(dogmaNode.id, aNode.id, 'fundamentado_em', {
+                                justificativa: a.justificativa || a.descricao,
+                                fonte: 'bases/sustentacao/axiomas.pl',
+                                status_revisao: 'Modelo axiomático'
+                            });
+                        }
                     });
                 }
 
@@ -1484,53 +1615,27 @@
                             suporte: o.suporte_argumento,
                             resolucao: o.resolucao?.texto
                         });
-                        if (oNode && dogmaNode) addLink(dogmaNode.id, oNode.id, 'objecao');
+                        if (oNode) {
+                            addLink(dogmaNode.id, oNode.id, 'responde_a', {
+                                justificativa: o.resolucao?.texto || 'Objeção ainda sem resolução cadastrada.',
+                                fonte: o.suporte_argumento || formatarPassagem(o.versiculo),
+                                status_revisao: o.resolvida ? 'Resposta cadastrada' : 'Pendente de resposta'
+                            });
+                        }
                     });
                 }
-            });
 
-            const dogmaNodes = nodes.filter((n) => n.type === 'dogma');
-            const categoryGroups = {};
-            dogmaNodes.forEach((dn) => {
-                if (!categoryGroups[dn.categoria]) categoryGroups[dn.categoria] = [];
-                categoryGroups[dn.categoria].push(dn);
-            });
-
-            Object.values(categoryGroups).forEach((group) => {
-                for (let i = 0; i < group.length - 1; i++) {
-                    addLink(group[i].id, group[i + 1].id, 'inter-dogma');
-                }
-            });
-
-            const specificConnections = [
-                ['trindade', 'jesus_deus_essencia'],
-                ['trindade', 'unidade_deus'],
-                ['jesus_deus_essencia', 'duas_naturezas'],
-                ['duas_naturezas', 'maternidade_divina'],
-                ['maternidade_divina', 'imaculada_conceicao'],
-                ['imaculada_conceicao', 'assuncao_maria'],
-                ['imaculada_conceicao', 'pecado_original'],
-                ['fundacao_igreja', 'primado_pedro'],
-                ['primado_pedro', 'jurisdicao_papa'],
-                ['jurisdicao_papa', 'infalibilidade_papa'],
-                ['infalibilidade_papa', 'infalibilidade_igreja'],
-                ['eucaristia_sacramento', 'presenca_real'],
-                ['criacao_ex_nihilo', 'existencia_deus_razao'],
-                ['existencia_deus_razao', 'existencia_deus_fe'],
-                ['redencao', 'sacrificio_cruz'],
-                ['ressurreicao', 'ascensao'],
-                ['ascensao', 'volta_cristo'],
-                ['volta_cristo', 'juizo_universal'],
-                ['juizo_universal', 'ressurreicao_mortos'],
-                ['ceu_justos', 'purgatorio_existencia'],
-                ['purgatorio_existencia', 'inferno_eterno']
-            ];
-
-            specificConnections.forEach(([id1, id2]) => {
-                const k1 = `dogma:${id1}`;
-                const k2 = `dogma:${id2}`;
-                if (nodeMap.has(k1) && nodeMap.has(k2)) {
-                    addLink(k1, k2, 'thematic-dogma');
+                if (Array.isArray(proof.relacoes_dogmaticas)) {
+                    proof.relacoes_dogmaticas.forEach((rel) => {
+                        const targetNode = nodeMap.get(`dogma:${rel.alvo}`);
+                        if (targetNode && EDGE_META[rel.tipo]) {
+                            addLink(dogmaNode.id, targetNode.id, rel.tipo, {
+                                justificativa: rel.justificativa,
+                                fonte: rel.fonte,
+                                status_revisao: rel.status_revisao === 'revisado_editorial' ? 'Revisão editorial' : rel.status_revisao
+                            });
+                        }
+                    });
                 }
             });
 
@@ -1539,6 +1644,29 @@
         }
 
         async function renderGlobalGraph(container) {
+            const data = await prepareGlobalGraphData();
+            if (!data || !data.nodes.length) return;
+
+            const typeFilteredNodes = data.nodes.filter((n) => activeFilters[n.type]);
+            const typeFilteredNodeIds = new Set(typeFilteredNodes.map((n) => n.id));
+            const filteredLinks = data.links.filter((l) =>
+                typeFilteredNodeIds.has(typeof l.source === 'object' ? l.source.id : l.source) &&
+                typeFilteredNodeIds.has(typeof l.target === 'object' ? l.target.id : l.target)
+            );
+
+            const degreeMap = new Map();
+            typeFilteredNodes.forEach((n) => degreeMap.set(n.id, 0));
+            filteredLinks.forEach((l) => {
+                const sId = typeof l.source === 'object' ? l.source.id : l.source;
+                const tId = typeof l.target === 'object' ? l.target.id : l.target;
+                degreeMap.set(sId, (degreeMap.get(sId) || 0) + 1);
+                degreeMap.set(tId, (degreeMap.get(tId) || 0) + 1);
+            });
+            const isolatedCount = typeFilteredNodes.filter((n) => (degreeMap.get(n.id) || 0) === 0).length;
+            const filteredNodes = (hideIsolatedNodes && isolatedCount > 0)
+                ? typeFilteredNodes.filter((n) => (degreeMap.get(n.id) || 0) > 0)
+                : typeFilteredNodes;
+
             container.innerHTML = `
                 <div class="flex flex-col h-full relative overflow-hidden">
                     <div class="p-3 sm:p-4 bg-paper border-b border-rule z-10 flex flex-wrap items-center justify-between gap-3 shrink-0">
@@ -1556,35 +1684,64 @@
                             <button type="button" data-type="magisterio" class="filter-chip min-h-[36px] ${activeFilters.magisterio ? 'bg-[#e5ecf2] border-marian text-ink' : 'opacity-45 bg-sheet border-rule text-ink-muted'} flex items-center gap-2 px-3 border transition-opacity">
                                 <span class="w-2.5 h-2.5 rounded-full bg-marian" aria-hidden="true"></span> Magistério
                             </button>
+                            <button type="button" data-type="axioma" class="filter-chip min-h-[36px] ${activeFilters.axioma ? 'bg-[#e6efe9] border-[#3d6352] text-ink' : 'opacity-45 bg-sheet border-rule text-ink-muted'} flex items-center gap-2 px-3 border transition-opacity">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#3d6352]" aria-hidden="true"></span> Axiomas
+                            </button>
                             <button type="button" data-type="objecao" class="filter-chip min-h-[36px] ${activeFilters.objecao ? 'bg-[#efe1e1] border-[#7a2222] text-ink' : 'opacity-45 bg-sheet border-rule text-ink-muted'} flex items-center gap-2 px-3 border transition-opacity">
                                 <span class="w-2.5 h-2.5 rounded-full bg-[#7a2222]" aria-hidden="true"></span> Objeções
                             </button>
+                            ${isolatedCount > 0 ? `
+                            <button id="toggle-isolated-nodes" type="button"
+                                class="min-h-[36px] px-3 border text-xs font-semibold transition-colors ${hideIsolatedNodes ? 'bg-abbey border-abbey text-sheet' : 'bg-sheet border-rule text-ink-muted hover:border-abbey hover:text-ink'}"
+                                title="Ocultar ou mostrar dogmas ainda sem ligações cadastradas">
+                                ${hideIsolatedNodes ? `Mostrar isolados (${isolatedCount})` : `Só conectados`}
+                            </button>` : ''}
                         </div>
                         <div class="flex items-center gap-2">
                             <label for="global-graph-search" class="sr-only">Filtrar nós do grafo</label>
                             <input type="search" id="global-graph-search" placeholder="Filtrar nós…"
                                 class="min-h-[38px] px-3 bg-sheet border border-rule text-xs font-medium text-ink placeholder-ink-muted/80 focus:border-abbey">
-                            <button id="reset-global-zoom" type="button"
-                                class="min-h-[38px] px-3 bg-paper-alt border border-rule text-xs font-semibold text-ink hover:border-abbey transition-colors inline-flex items-center gap-1.5"
-                                title="Centralizar Grafo">
-                                <svg class="w-3.5 h-3.5 text-abbey shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="7"/>
-                                    <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
-                                    <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
-                                </svg>
-                                <span>Centralizar</span>
-                            </button>
+                            <div class="inline-flex border border-rule bg-paper-alt shrink-0" role="group" aria-label="Zoom do grafo">
+                                <button id="zoom-out-global" type="button"
+                                    class="min-h-[36px] w-[34px] text-sm font-semibold text-ink hover:bg-sheet transition-colors border-r border-rule"
+                                    title="Afastar zoom" aria-label="Afastar zoom">−</button>
+                                <button id="zoom-in-global" type="button"
+                                    class="min-h-[36px] w-[34px] text-sm font-semibold text-ink hover:bg-sheet transition-colors border-r border-rule"
+                                    title="Aproximar zoom" aria-label="Aproximar zoom">+</button>
+                                <button id="reset-global-zoom" type="button"
+                                    class="min-h-[36px] px-3 text-xs font-semibold text-ink hover:bg-sheet transition-colors inline-flex items-center gap-1.5"
+                                    title="Enquadrar e centralizar todo o grafo">
+                                    <svg class="w-3.5 h-3.5 text-abbey shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="7"/>
+                                        <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+                                        <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+                                    </svg>
+                                    <span>Centralizar</span>
+                                </button>
+                            </div>
                         </div>
+                    </div>
+
+                    <div class="px-3 sm:px-4 py-2 bg-paper-alt border-b border-rule z-10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-muted shrink-0">
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                            ${Object.entries(EDGE_META).map(([, m]) => `
+                                <span class="inline-flex items-center gap-1.5">
+                                    <svg width="20" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="${m.stroke}" stroke-width="${Math.min(m.width, 2.2)}" stroke-dasharray="${m.dash === 'none' ? '' : m.dash}"/></svg>
+                                    <span>${esc(m.label)}</span>
+                                </span>
+                            `).join('')}
+                        </div>
+                        <span class="italic">Use o scroll para zoom. Clique em um nó ou em uma aresta para inspecionar.</span>
                     </div>
 
                     <div id="global-graph-canvas" class="flex-1 w-full h-full relative cursor-grab active:cursor-grabbing"></div>
 
                     <div id="node-inspector"
                         class="absolute bottom-4 right-4 max-w-sm w-[calc(100%-2rem)] bg-sheet border border-rule border-t-2 border-t-abbey p-5 z-20 text-xs hidden space-y-2.5">
-                        <div class="flex items-center justify-between border-b border-rule pb-2">
+                        <div class="flex items-center justify-between border-b border-rule pb-2 gap-2">
                             <span id="inspector-badge"></span>
                             <button id="close-inspector" type="button"
-                                class="w-[34px] h-[34px] border border-rule bg-paper text-ink flex items-center justify-center hover:border-ink transition-colors"
+                                class="w-[34px] h-[34px] border border-rule bg-paper text-ink flex items-center justify-center hover:border-ink transition-colors shrink-0"
                                 aria-label="Fechar inspetor">
                                 <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
                                     <path d="M5 5l10 10M15 5L5 15"/>
@@ -1593,30 +1750,22 @@
                         </div>
                         <h4 id="inspector-title" class="font-display text-xl font-semibold text-ink leading-snug"></h4>
                         <p id="inspector-desc" class="editorial-prose text-[0.95rem] text-ink-muted leading-relaxed"></p>
+                        <div id="inspector-meta" class="space-y-1 text-[11px] text-ink-muted empty:hidden"></div>
                         <div id="inspector-action" class="pt-1"></div>
                     </div>
                 </div>
             `;
 
-            const data = await prepareGlobalGraphData();
-            if (!data || !data.nodes.length) return;
-
             const canvas = document.getElementById('global-graph-canvas');
             const width = canvas.clientWidth || 800;
             const height = canvas.clientHeight || 600;
-
-            const filteredNodes = data.nodes.filter((n) => activeFilters[n.type]);
-            const filteredNodeIds = new Set(filteredNodes.map((n) => n.id));
-            const filteredLinks = data.links.filter((l) =>
-                filteredNodeIds.has(typeof l.source === 'object' ? l.source.id : l.source) &&
-                filteredNodeIds.has(typeof l.target === 'object' ? l.target.id : l.target)
-            );
 
             const colorMap = {
                 dogma: { fill: '#1e3a2f', stroke: '#b88b35', radius: 12 },
                 revelacao: { fill: '#8f3a2b', stroke: '#fbf9f4', radius: 8 },
                 pressuposto: { fill: '#b88b35', stroke: '#fbf9f4', radius: 8 },
                 magisterio: { fill: '#23435c', stroke: '#fbf9f4', radius: 7 },
+                axioma: { fill: '#3d6352', stroke: '#fbf9f4', radius: 7 },
                 objecao: { fill: '#7a2222', stroke: '#f3e4de', radius: 7 }
             };
 
@@ -1627,41 +1776,83 @@
                 .attr('height', '100%')
                 .attr('viewBox', `0 0 ${width} ${height}`);
 
+            const defs = svg.append('defs');
+            Object.entries(EDGE_META).forEach(([relType, meta]) => {
+                defs.append('marker')
+                    .attr('id', `arrow-${relType}`)
+                    .attr('viewBox', '0 -4 8 8')
+                    .attr('refX', 18)
+                    .attr('refY', 0)
+                    .attr('markerWidth', 5)
+                    .attr('markerHeight', 5)
+                    .attr('orient', 'auto')
+                    .append('path')
+                    .attr('d', 'M0,-3.5L8,0L0,3.5')
+                    .attr('fill', meta.stroke);
+            });
+
             const g = svg.append('g');
             const zoom = d3.zoom()
                 .scaleExtent([0.15, 4])
                 .on('zoom', (event) => g.attr('transform', event.transform));
             svg.call(zoom);
 
-            document.getElementById('reset-global-zoom')?.addEventListener('click', () => {
-                svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity);
-            });
-
-            const simNodes = JSON.parse(JSON.stringify(filteredNodes));
+            const simNodes = JSON.parse(JSON.stringify(filteredNodes)).map((n) => ({
+                ...n,
+                degree: degreeMap.get(n.id) || 0
+            }));
             const simLinks = JSON.parse(JSON.stringify(filteredLinks));
+            let lockedSelection = false;
+
+            const outerRingRadius = Math.max(Math.min(width, height) * 0.72, 420);
 
             if (globalSimulation) globalSimulation.stop();
 
             globalSimulation = d3.forceSimulation(simNodes)
-                .force('link', d3.forceLink(simLinks).id((d) => d.id).distance((d) => d.relType === 'thematic-dogma' ? 85 : 48))
-                .force('charge', d3.forceManyBody().strength(-120))
-                .force('collide', d3.forceCollide().radius((d) => (colorMap[d.type]?.radius || 8) + 8))
-                .force('center', d3.forceCenter(width / 2, height / 2));
+                .force('link', d3.forceLink(simLinks).id((d) => d.id)
+                    .distance((d) => (d.relType === 'pressupoe_dogma' || d.relType === 'iluminado_por' || d.relType === 'desenvolvido_em') ? 185 : 145)
+                    .strength(0.45))
+                .force('charge', d3.forceManyBody()
+                    .strength((d) => d.type === 'dogma' ? -580 : -380)
+                    .distanceMax(700))
+                .force('collide', d3.forceCollide()
+                    .radius((d) => d.type === 'dogma' ? 58 : 42)
+                    .iterations(3))
+                .force('radial', d3.forceRadial(outerRingRadius, width / 2, height / 2)
+                    .strength((d) => d.degree === 0 ? 0.22 : 0))
+                .force('x', d3.forceX(width / 2).strength((d) => d.degree > 0 ? 0.045 : 0.01))
+                .force('y', d3.forceY(height / 2).strength((d) => d.degree > 0 ? 0.045 : 0.01));
 
-            const link = g.append('g')
-                .attr('stroke', '#c7bda8')
-                .attr('stroke-opacity', 0.65)
-                .selectAll('line')
-                .data(simLinks)
-                .join('line')
-                .attr('stroke-width', (d) => d.relType === 'thematic-dogma' ? 2 : 1)
-                .attr('stroke-dasharray', (d) => d.relType === 'thematic-dogma' ? 'none' : '3,3');
+            // Pré-estabiliza a simulação para abrir espaçado e sem tremores.
+            globalSimulation.stop();
+            for (let i = 0; i < 180; i += 1) {
+                globalSimulation.tick();
+            }
+
+            const linkGroup = g.append('g').selectAll('g').data(simLinks).join('g');
+
+            const link = linkGroup.append('line')
+                .attr('class', 'edge-line')
+                .attr('stroke', (d) => EDGE_META[d.relType]?.stroke || '#c7bda8')
+                .attr('stroke-opacity', 0.72)
+                .attr('stroke-width', (d) => EDGE_META[d.relType]?.width || 1.2)
+                .attr('stroke-dasharray', (d) => {
+                    const dash = EDGE_META[d.relType]?.dash;
+                    return dash && dash !== 'none' ? dash : null;
+                })
+                .attr('marker-end', (d) => EDGE_META[d.relType] ? `url(#arrow-${d.relType})` : null);
+
+            const edgeHit = linkGroup.append('line')
+                .attr('class', 'edge-hit cursor-pointer')
+                .attr('stroke', 'transparent')
+                .attr('stroke-width', 16);
 
             const node = g.append('g')
                 .selectAll('g')
                 .data(simNodes)
                 .join('g')
                 .attr('class', 'global-node cursor-pointer')
+                .style('opacity', (d) => d.degree === 0 ? 0.78 : 1)
                 .call(d3.drag()
                     .on('start', dragstarted)
                     .on('drag', dragged)
@@ -1675,16 +1866,134 @@
                 .style('transition', 'r 0.2s, stroke-width 0.2s');
 
             node.append('text')
-                .text((d) => d.label.length > 22 ? d.label.substring(0, 20) + '…' : d.label)
-                .attr('x', (d) => (colorMap[d.type]?.radius || 8) + 5)
-                .attr('y', 4)
-                .attr('font-size', (d) => d.type === 'dogma' ? '12px' : '9.5px')
+                .text((d) => d.label.length > 26 ? d.label.substring(0, 24) + '…' : d.label)
+                .attr('text-anchor', 'middle')
+                .attr('x', 0)
+                .attr('y', (d) => (colorMap[d.type]?.radius || 8) + 14)
+                .attr('font-size', (d) => d.type === 'dogma' ? '12px' : '10px')
                 .attr('font-weight', (d) => d.type === 'dogma' ? '600' : '500')
                 .attr('font-family', (d) => d.type === 'dogma' ? '"Cormorant Garamond", Georgia, serif' : '"Plus Jakarta Sans", system-ui, sans-serif')
                 .attr('fill', '#17201c')
+                .style('paint-order', 'stroke')
+                .style('stroke', '#f6f2e9')
+                .style('stroke-width', '4.5px')
+                .style('stroke-linejoin', 'round')
                 .style('pointer-events', 'none');
 
+            const edgeHoverLabel = g.append('text')
+                .attr('id', 'edge-hover-label')
+                .attr('text-anchor', 'middle')
+                .attr('font-size', '11px')
+                .attr('font-weight', '600')
+                .attr('font-family', '"Plus Jakarta Sans", system-ui, sans-serif')
+                .style('paint-order', 'stroke')
+                .style('stroke', '#f6f2e9')
+                .style('stroke-width', '5px')
+                .style('stroke-linejoin', 'round')
+                .style('pointer-events', 'none')
+                .style('opacity', 0);
+
+            const showEdgeLabelAt = (d) => {
+                const em = EDGE_META[d.relType];
+                if (!em || !d.source || !d.target) return;
+                edgeHoverLabel
+                    .text(em.label)
+                    .attr('x', (d.source.x + d.target.x) / 2)
+                    .attr('y', (d.source.y + d.target.y) / 2 - 6)
+                    .attr('fill', em.stroke)
+                    .style('opacity', 1);
+            };
+
+            const hideEdgeLabel = () => {
+                edgeHoverLabel.style('opacity', 0);
+            };
+
+            const resetStyles = () => {
+                link
+                    .style('stroke-opacity', 0.72)
+                    .style('stroke', (l) => EDGE_META[l.relType]?.stroke || '#c7bda8')
+                    .style('stroke-width', (l) => EDGE_META[l.relType]?.width || 1.2);
+                node.style('opacity', (d) => d.degree === 0 ? 0.78 : 1);
+                hideEdgeLabel();
+            };
+
+            const updatePositions = () => {
+                link
+                    .attr('x1', (d) => d.source.x)
+                    .attr('y1', (d) => d.source.y)
+                    .attr('x2', (d) => d.target.x)
+                    .attr('y2', (d) => d.target.y);
+                edgeHit
+                    .attr('x1', (d) => d.source.x)
+                    .attr('y1', (d) => d.source.y)
+                    .attr('x2', (d) => d.target.x)
+                    .attr('y2', (d) => d.target.y);
+                node.attr('transform', (d) => `translate(${d.x},${d.y})`);
+            };
+
+            const fitGraphToView = (animate = true) => {
+                if (!simNodes.length) return;
+                let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+                simNodes.forEach((n) => {
+                    if (n.x < minX) minX = n.x;
+                    if (n.x > maxX) maxX = n.x;
+                    if (n.y < minY) minY = n.y;
+                    if (n.y > maxY) maxY = n.y;
+                });
+                const pad = 72;
+                const boxW = Math.max(maxX - minX, 1);
+                const boxH = Math.max(maxY - minY, 1);
+                const k = Math.max(0.2, Math.min(1.15, Math.min((width - pad * 2) / boxW, (height - pad * 2) / boxH)));
+                const tx = width / 2 - k * (minX + maxX) / 2;
+                const ty = height / 2 - k * (minY + maxY) / 2;
+                const transform = d3.zoomIdentity.translate(tx, ty).scale(k);
+                if (animate) {
+                    svg.transition().duration(450).call(zoom.transform, transform);
+                } else {
+                    svg.call(zoom.transform, transform);
+                }
+            };
+
+            updatePositions();
+            fitGraphToView(false);
+
+            document.getElementById('reset-global-zoom')?.addEventListener('click', () => fitGraphToView(true));
+            document.getElementById('zoom-in-global')?.addEventListener('click', () => {
+                svg.transition().duration(250).call(zoom.scaleBy, 1.3);
+            });
+            document.getElementById('zoom-out-global')?.addEventListener('click', () => {
+                svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.3);
+            });
+            document.getElementById('toggle-isolated-nodes')?.addEventListener('click', () => {
+                hideIsolatedNodes = !hideIsolatedNodes;
+                renderGlobalGraph(document.getElementById('global-graph-container'));
+            });
+
+            edgeHit
+                .on('mouseover', function (event, d) {
+                    if (lockedSelection) return;
+                    link.style('stroke-opacity', (l) => l.id === d.id ? 1 : 0.14)
+                        .style('stroke-width', (l) => l.id === d.id ? (EDGE_META[l.relType]?.width || 1.5) + 1.6 : 1);
+                    node.style('opacity', (n) => (n.id === d.source.id || n.id === d.target.id) ? 1 : 0.25);
+                    showEdgeLabelAt(d);
+                    showEdgeInspector(d);
+                })
+                .on('mouseout', function () {
+                    if (lockedSelection) return;
+                    resetStyles();
+                })
+                .on('click', function (event, d) {
+                    event.stopPropagation();
+                    lockedSelection = true;
+                    link.style('stroke-opacity', (l) => l.id === d.id ? 1 : 0.14)
+                        .style('stroke-width', (l) => l.id === d.id ? (EDGE_META[l.relType]?.width || 1.5) + 1.8 : 1);
+                    node.style('opacity', (n) => (n.id === d.source.id || n.id === d.target.id) ? 1 : 0.25);
+                    showEdgeLabelAt(d);
+                    showEdgeInspector(d, () => { lockedSelection = false; resetStyles(); });
+                });
+
             node.on('mouseover', function (event, d) {
+                if (lockedSelection) return;
                 const connectedNodeIds = new Set([d.id]);
                 link.style('stroke-opacity', (l) => {
                     if (l.source.id === d.id || l.target.id === d.id) {
@@ -1693,31 +2002,37 @@
                         return 1;
                     }
                     return 0.12;
-                }).style('stroke', (l) => (l.source.id === d.id || l.target.id === d.id) ? '#1e3a2f' : '#c7bda8')
-                    .style('stroke-width', (l) => (l.source.id === d.id || l.target.id === d.id) ? 2.4 : 1);
+                }).style('stroke-width', (l) => (l.source.id === d.id || l.target.id === d.id) ? (EDGE_META[l.relType]?.width || 1.2) + 1 : 1);
 
                 node.style('opacity', (n) => connectedNodeIds.has(n.id) ? 1 : 0.2);
                 d3.select(this).select('circle').attr('r', (colorMap[d.type]?.radius || 8) + 4);
                 showNodeInspector(d);
             }).on('mouseout', function (event, d) {
-                link.style('stroke-opacity', 0.65).style('stroke', '#c7bda8').style('stroke-width', (l) => l.relType === 'thematic-dogma' ? 2 : 1);
-                node.style('opacity', 1);
                 d3.select(this).select('circle').attr('r', colorMap[d.type]?.radius || 8);
+                if (lockedSelection) return;
+                resetStyles();
             }).on('click', function (event, d) {
-                if (d.type === 'dogma') loadProof(d.rawId, d.label);
+                event.stopPropagation();
+                if (d.type === 'dogma') {
+                    loadProof(d.rawId, d.label);
+                } else {
+                    lockedSelection = true;
+                    showNodeInspector(d, () => { lockedSelection = false; resetStyles(); });
+                }
             });
 
-            globalSimulation.on('tick', () => {
-                link
-                    .attr('x1', (d) => d.source.x)
-                    .attr('y1', (d) => d.source.y)
-                    .attr('x2', (d) => d.target.x)
-                    .attr('y2', (d) => d.target.y);
-                node.attr('transform', (d) => `translate(${d.x},${d.y})`);
+            svg.on('click', () => {
+                if (lockedSelection) {
+                    lockedSelection = false;
+                    resetStyles();
+                    document.getElementById('node-inspector')?.classList.add('hidden');
+                }
             });
+
+            globalSimulation.on('tick', updatePositions);
 
             function dragstarted(event, d) {
-                if (!event.active) globalSimulation.alphaTarget(0.3).restart();
+                if (!event.active) globalSimulation.alphaTarget(0.25).restart();
                 d.fx = d.x;
                 d.fy = d.y;
             }
@@ -1742,8 +2057,7 @@
             document.getElementById('global-graph-search')?.addEventListener('input', function (e) {
                 const query = e.target.value.toLowerCase();
                 if (!query) {
-                    node.style('opacity', 1);
-                    link.style('stroke-opacity', 0.65);
+                    resetStyles();
                     return;
                 }
                 const matchedIds = new Set();
@@ -1754,14 +2068,90 @@
                 });
                 node.style('opacity', (n) => matchedIds.has(n.id) ? 1 : 0.15);
                 link.style('stroke-opacity', 0.05);
+                hideEdgeLabel();
             });
         }
 
-        function showNodeInspector(d) {
+        function showEdgeInspector(edge, onClose) {
             const inspector = document.getElementById('node-inspector');
             const badge = document.getElementById('inspector-badge');
             const title = document.getElementById('inspector-title');
             const desc = document.getElementById('inspector-desc');
+            const metaEl = document.getElementById('inspector-meta');
+            const action = document.getElementById('inspector-action');
+            if (!inspector) return;
+
+            const em = EDGE_META[edge.relType] || { label: edge.relType, cls: 'badge-gold', note: '' };
+            badge.textContent = `${em.label} · ${edge.relType}`;
+            badge.className = em.cls;
+
+            const srcLabel = edge.source?.label || String(edge.source);
+            const tgtLabel = edge.target?.label || String(edge.target);
+            title.textContent = `${srcLabel} → ${tgtLabel}`;
+            desc.textContent = noStraggler(edge.justificativa || em.note || 'Relação registrada na base canônica.');
+
+            metaEl.replaceChildren();
+            if (edge.fonte) {
+                const p = document.createElement('p');
+                p.innerHTML = `<strong class="text-ink">Fonte:</strong> ${esc(edge.fonte)}`;
+                metaEl.appendChild(p);
+            }
+            if (edge.status_revisao) {
+                const p = document.createElement('p');
+                p.innerHTML = `<strong class="text-ink">Status:</strong> ${esc(edge.status_revisao)}`;
+                metaEl.appendChild(p);
+            }
+            if (em.note) {
+                const p = document.createElement('p');
+                p.className = 'italic border-l-2 border-rule pl-2 pt-0.5';
+                p.textContent = em.note;
+                metaEl.appendChild(p);
+            }
+
+            action.replaceChildren();
+            const btnWrap = document.createElement('div');
+            btnWrap.className = 'flex flex-wrap gap-2';
+            if (edge.source?.type === 'dogma') {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'flex-1 min-h-[38px] px-3 bg-abbey text-sheet font-semibold text-xs hover:bg-abbey-dark transition-colors';
+                b.textContent = 'Abrir origem →';
+                b.addEventListener('click', () => loadProof(edge.source.rawId, edge.source.label));
+                btnWrap.appendChild(b);
+            }
+            if (edge.target?.type === 'dogma') {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'flex-1 min-h-[38px] px-3 border border-abbey text-abbey font-semibold text-xs hover:bg-[#e4ede8] transition-colors';
+                b.textContent = 'Abrir destino →';
+                b.addEventListener('click', () => loadProof(edge.target.rawId, edge.target.label));
+                btnWrap.appendChild(b);
+            }
+            const linkUrl = safeUrl(edge.url);
+            if (linkUrl) {
+                const a = document.createElement('a');
+                a.href = linkUrl;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.className = 'w-full min-h-[36px] px-3 border border-rule text-ink font-semibold text-xs hover:border-abbey inline-flex items-center justify-center';
+                a.textContent = 'Abrir fonte primária ↗';
+                btnWrap.appendChild(a);
+            }
+            if (btnWrap.children.length) action.appendChild(btnWrap);
+
+            inspector.classList.remove('hidden');
+            document.getElementById('close-inspector').onclick = () => {
+                inspector.classList.add('hidden');
+                if (typeof onClose === 'function') onClose();
+            };
+        }
+
+        function showNodeInspector(d, onClose) {
+            const inspector = document.getElementById('node-inspector');
+            const badge = document.getElementById('inspector-badge');
+            const title = document.getElementById('inspector-title');
+            const desc = document.getElementById('inspector-desc');
+            const metaEl = document.getElementById('inspector-meta');
             const action = document.getElementById('inspector-action');
             if (!inspector) return;
 
@@ -1770,6 +2160,7 @@
                 revelacao: { text: 'Verdade Revelada', cls: 'badge-rubric' },
                 pressuposto: { text: 'Pressuposto Epistêmico', cls: 'badge-gold' },
                 magisterio: { text: 'Magistério / Concílio', cls: 'badge-marian' },
+                axioma: { text: 'Axioma do Modelo', cls: 'badge-abbey' },
                 objecao: { text: 'Heresia / Objeção', cls: 'badge-rubric' }
             };
 
@@ -1778,7 +2169,8 @@
             badge.className = meta.cls;
 
             title.textContent = d.label;
-            desc.textContent = noStraggler(d.significado || d.nota || d.papel || d.resolucao || (d.type === 'dogma' ? 'Clique para abrir o dossiê epistêmico.' : 'Conexão estrutural na teologia.'));
+            desc.textContent = noStraggler(d.significado || d.nota || d.papel || d.resolucao || (d.type === 'dogma' ? 'Clique para abrir o dossiê epistêmico.' : 'Conexão estrutural na base lógica.'));
+            if (metaEl) metaEl.replaceChildren();
 
             action.replaceChildren();
             if (d.type === 'dogma') {
@@ -1791,7 +2183,10 @@
             }
 
             inspector.classList.remove('hidden');
-            document.getElementById('close-inspector').onclick = () => inspector.classList.add('hidden');
+            document.getElementById('close-inspector').onclick = () => {
+                inspector.classList.add('hidden');
+                if (typeof onClose === 'function') onClose();
+            };
         }
 
         window.addEventListener('resize', () => {
