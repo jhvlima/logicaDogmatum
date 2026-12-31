@@ -30,7 +30,7 @@ module.exports = {
       fontFamily: {
         display: ['"Cormorant Garamond"', 'Georgia', '"Times New Roman"', 'serif'],
         reading: ['Newsreader', 'Georgia', '"Times New Roman"', 'serif'],
-        ui: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        ui: ['"Source Sans 3"', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', '"Cascadia Mono"', 'monospace'],
       },
     },

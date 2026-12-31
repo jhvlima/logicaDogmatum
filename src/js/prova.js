@@ -871,10 +871,10 @@
         // As mesmas fontes do CSS (.arg-titulo, .arg-ramo, .arg-nota, .arg-texto, .arg-meta).
         const FONTE = {
             titulo: { css: '600 22px "Cormorant Garamond", Georgia, serif', alt: 25 },
-            ramo: { css: '600 13px "Plus Jakarta Sans", system-ui, sans-serif', alt: 18 },
-            nota: { css: '400 11.5px "Plus Jakarta Sans", system-ui, sans-serif', alt: 15 },
-            texto: { css: '400 13px "Plus Jakarta Sans", system-ui, sans-serif', alt: 18 },
-            forte: { css: '600 13px "Plus Jakarta Sans", system-ui, sans-serif', alt: 18 },
+            ramo: { css: '600 13px "Source Sans 3", system-ui, sans-serif', alt: 18 },
+            nota: { css: '400 11.5px "Source Sans 3", system-ui, sans-serif', alt: 15 },
+            texto: { css: '400 13px "Source Sans 3", system-ui, sans-serif', alt: 18 },
+            forte: { css: '600 13px "Source Sans 3", system-ui, sans-serif', alt: 18 },
             meta: { css: '500 10px "IBM Plex Mono", ui-monospace, monospace', alt: 18, espacamento: 0.6 }
         };
 
@@ -1872,7 +1872,7 @@
                 .attr('y', (d) => (colorMap[d.type]?.radius || 8) + 14)
                 .attr('font-size', (d) => d.type === 'dogma' ? '12px' : '10px')
                 .attr('font-weight', (d) => d.type === 'dogma' ? '600' : '500')
-                .attr('font-family', (d) => d.type === 'dogma' ? '"Cormorant Garamond", Georgia, serif' : '"Plus Jakarta Sans", system-ui, sans-serif')
+                .attr('font-family', (d) => d.type === 'dogma' ? '"Cormorant Garamond", Georgia, serif' : '"Source Sans 3", system-ui, sans-serif')
                 .attr('fill', '#17201c')
                 .style('paint-order', 'stroke')
                 .style('stroke', '#f6f2e9')
@@ -1885,7 +1885,7 @@
                 .attr('text-anchor', 'middle')
                 .attr('font-size', '11px')
                 .attr('font-weight', '600')
-                .attr('font-family', '"Plus Jakarta Sans", system-ui, sans-serif')
+                .attr('font-family', '"Source Sans 3", system-ui, sans-serif')
                 .style('paint-order', 'stroke')
                 .style('stroke', '#f6f2e9')
                 .style('stroke-width', '5px')

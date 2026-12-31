@@ -32,7 +32,7 @@ Sistema visual de **Logica Dogmatum (*Fides et Ratio*)**, orientado pelos princ�
 | --- | --- | --- | --- |
 | Display / Títulos | `Cormorant Garamond` | `Georgia, 'Times New Roman', serif` | H1 monumental (`clamp(2.75rem, 5.8vw, 4.9rem)`, `line-height: 1.05`, `letter-spacing: -0.025em`), H2 (`2.25rem–3rem`), títulos de dogmas e numerais |
 | Leitura / Corpo | `Newsreader` | `Georgia, 'Times New Roman', serif` | Parágrafos editoriais, definições dogmáticas e citações (`62ch–68ch` de medida máxima) |
-| UI / Rótulos | `Plus Jakarta Sans` | `system-ui, -apple-system, sans-serif` | Navegação, botões, formulários e rótulos curtos |
+| UI / Rótulos | `Source Sans 3` | `system-ui, -apple-system, sans-serif` | Navegação, botões, formulários e rótulos curtos |
 | Código / Referências | `IBM Plex Mono` | `ui-monospace, 'Cascadia Mono', monospace` | Código Prolog, consultas, índices (`CIC`, `DH`, `§ 66`) e tags |
 
 ## 4. Regras de Composição (Anti-Slop)
