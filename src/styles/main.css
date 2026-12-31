@@ -30,7 +30,7 @@
 html {
     background-color: var(--paper);
     color: var(--ink);
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
 }
@@ -58,13 +58,13 @@ html.page-landing body {
 html.page-prova,
 html.page-prova body {
     height: 100%;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
 }
 
 html.page-terminal,
 html.page-terminal body {
     min-height: 100%;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
 }
 
 h1, h2, h3, h4, h5,
@@ -439,12 +439,19 @@ details.monograph-note[open] > summary .disc-sign::after {
 .banner-veil {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        100deg,
-        rgba(19, 30, 25, 0.65) 0%,
-        rgba(19, 30, 25, 0.56) 48%,
-        rgba(19, 30, 25, 0.22) 100%
-    );
+    --hero-veil: 0.83;
+    background:
+        linear-gradient(
+            100deg,
+            rgba(19, 30, 25, var(--hero-veil)) 0%,
+            rgba(19, 30, 25, calc(var(--hero-veil) * 0.88)) 52%,
+            rgba(19, 30, 25, calc(var(--hero-veil) * 0.42)) 100%
+        ),
+        linear-gradient(
+            to top,
+            rgba(19, 30, 25, calc(var(--hero-veil) * 0.65)) 0%,
+            rgba(19, 30, 25, 0) 58%
+        );
 }
 
 .banner-inner {
@@ -490,7 +497,8 @@ details.monograph-note[open] > summary .disc-sign::after {
     font-style: normal;
     font-size: clamp(1.02rem, 1.3vw, 1.18rem);
     line-height: 1.55;
-    color: #e5dfd2;
+    color: #f1ece0;
+    text-shadow: 0 1px 10px rgba(13, 21, 17, 0.45);
     max-width: 56ch;
 }
 
@@ -582,6 +590,597 @@ details.monograph-note[open] > summary .disc-sign::after {
     gap: 0.9rem;
 }
 
+/* Epistemic Layers — Stepped Vertical Strata with Left Hairline Spine (accepted from Live f91aebc1) */
+.cl-v1-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding-left: 1.5rem;
+}
+
+.cl-v1-wrap::before {
+    content: '';
+    position: absolute;
+    left: 0.35rem;
+    top: 1.35rem;
+    bottom: 1.35rem;
+    width: 1px;
+    background-color: var(--rule);
+}
+
+.cl-v1-step {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1.25rem;
+    background-color: var(--sheet);
+    border: 1px solid var(--rule);
+    padding: 0.9rem 1.15rem;
+}
+
+.cl-v1-step::before {
+    content: '';
+    position: absolute;
+    left: -1.15rem;
+    top: 50%;
+    width: 0.75rem;
+    height: 1px;
+    background-color: var(--rule);
+}
+
+.cl-v1-node {
+    position: absolute;
+    left: -1.42rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+    background-color: var(--sheet);
+    border: 1.5px solid var(--abbey);
+}
+
+.cl-v1-step.is-core {
+    background-color: var(--abbey);
+    border-color: var(--abbey-dark);
+    border-top: 2px solid var(--gold);
+    color: #f6f2e9;
+}
+
+.cl-v1-step.is-core .cl-v1-node {
+    background-color: var(--gold);
+    border-color: var(--abbey-dark);
+}
+
+.cl-v1-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.cl-v1-step.is-core .cl-v1-head {
+    color: #f6f2e9;
+}
+
+.cl-v1-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--rubric);
+}
+
+.cl-v1-step.is-core .cl-v1-num {
+    color: #e8c982;
+}
+
+.cl-v1-desc {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    line-height: 1.45;
+    margin: 0;
+}
+
+.cl-v1-step.is-core .cl-v1-desc {
+    color: #e7e2d6;
+}
+
+.cl-v1-split {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    border: 1px solid var(--rule);
+    background-color: var(--sheet);
+}
+
+@media (min-width: 640px) {
+    .cl-v1-split {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.cl-v1-split::before {
+    content: '';
+    position: absolute;
+    left: -1.15rem;
+    top: 50%;
+    width: 0.75rem;
+    height: 1px;
+    background-color: var(--rule);
+}
+
+.cl-v1-branch {
+    padding: 0.9rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.cl-v1-branch + .cl-v1-branch {
+    border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 640px) {
+    .cl-v1-branch + .cl-v1-branch {
+        border-top: 0;
+        border-left: 1px solid var(--rule);
+    }
+}
+
+.cl-v1-bhead {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.cl-v1-step.is-expanded {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+}
+
+.cl-v1-step.is-expanded::before {
+    top: 1.45rem;
+}
+
+.cl-v1-step.is-expanded > .cl-v1-node {
+    top: 1.45rem;
+}
+
+.cl-v1-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+}
+
+.cl-v1-subgrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem 1.25rem;
+    padding-top: 0.2rem;
+}
+
+@media (min-width: 640px) {
+    .cl-v1-subgrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.cl-v1-subitem {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    font-size: 0.82rem;
+    line-height: 1.48;
+    color: var(--ink-muted);
+}
+
+.cl-v1-subitem strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.cl-v1-kinds {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.45rem 1rem;
+    padding-top: 0.1rem;
+}
+
+@media (min-width: 640px) {
+    .cl-v1-kinds {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.cl-v1-kind {
+    font-size: 0.81rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+}
+
+.cl-v1-kind strong {
+    display: block;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--abbey);
+    font-weight: 600;
+    margin-bottom: 0.1rem;
+}
+
+.metodo-toc {
+    display: flex;
+    flex-direction: column;
+    max-width: 42ch;
+}
+
+.metodo-toc-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    transition: color 0.15s ease;
+}
+
+.metodo-toc-link:hover {
+    color: var(--ink);
+}
+
+.metodo-toc-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--rubric);
+}
+
+/* Pesquisa Acadêmica Correlata — Hairline Bullet List (accepted from Live 09e467be) */
+.pa-v1 {
+    padding: 2rem 0;
+    max-width: 60ch;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.pa-v1-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.75rem;
+}
+
+.pa-v1-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.65rem, 2.5vw, 2rem);
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.15;
+}
+
+.pa-v1-lead {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    margin: 0;
+}
+
+.pa-v1-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+}
+
+.pa-v1-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+}
+
+.pa-v1-dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    transform: translateY(-1px);
+    background-color: var(--abbey);
+}
+
+.pa-v1-dot.is-gold {
+    background-color: var(--gold);
+}
+
+.pa-v1-dot.is-rubric {
+    background-color: var(--rubric);
+}
+
+.pa-v1-dot.is-marian {
+    background-color: var(--marian);
+}
+
+.pa-v1-item strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* Índice dos Dogmas — Vertical Category Rail */
+.dogma-cat-rail {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+}
+
+@media (min-width: 480px) {
+    .dogma-cat-rail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.35rem 0.6rem;
+    }
+
+    .dogma-cat-btn[data-cat="Todas"] {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 1024px) {
+    .dogma-cat-rail {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    .dogma-cat-btn[data-cat="Todas"] {
+        grid-column: auto;
+    }
+}
+
+.dogma-cat-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    background-color: transparent;
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.dogma-cat-btn:hover {
+    background-color: var(--sheet);
+    color: var(--ink);
+}
+
+.dogma-cat-btn[aria-pressed="true"] {
+    background-color: var(--abbey);
+    color: #f6f2e9;
+    font-weight: 600;
+}
+
+.dogma-cat-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+}
+
+.dogma-cat-dot {
+    width: 6px;
+    height: 6px;
+    flex: none;
+}
+
+.dogma-cat-btn[aria-pressed="true"] .dogma-cat-dot {
+    background-color: #e8c982;
+}
+
+.dogma-cat-count {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    flex: none;
+}
+
+.dogma-cat-btn[aria-pressed="true"] .dogma-cat-count {
+    color: #e8c982;
+}
+
+.dogma-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.65rem;
+    padding-top: 0.15rem;
+}
+
+.dogma-meta-cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.dogma-meta-ref {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: var(--abbey);
+}
+
+.dogma-btn-sec {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    background-color: var(--sheet);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.dogma-btn-sec:hover {
+    border-color: var(--abbey);
+    color: var(--abbey);
+    background-color: var(--abbey-wash);
+}
+
+.dogma-btn-pri {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0 1.05rem;
+    background-color: var(--abbey);
+    border: 1px solid var(--abbey);
+    color: var(--sheet);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.dogma-btn-pri:hover {
+    background-color: var(--abbey-dark);
+    border-color: var(--abbey-dark);
+}
+
+/* Entre em Contato — Open Two-Column Without Dividers (accepted from Live 327bdeb3) */
+.ct-v1 {
+    padding: 7.5rem 0;
+}
+
+.ct-v1-inner {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+@media (min-width: 640px) {
+    .ct-v1-inner {
+        padding: 0 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .ct-v1-inner {
+        padding: 0 3rem;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 6.5rem;
+    }
+}
+
+.ct-v1-channels {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+}
+
+@media (min-width: 640px) {
+    .ct-v1-channels {
+        grid-template-columns: 1fr 1fr;
+        gap: 3.5rem;
+    }
+}
+
+.ct-v1-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: 100%;
+}
+
+.ct-v1-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.ct-v1-act {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+}
+
+.ct-v1-btn-pri {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1.35rem;
+    background-color: var(--abbey);
+    color: var(--sheet);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+}
+
+.ct-v1-btn-pri:hover {
+    background-color: var(--abbey-dark);
+}
+
+.ct-v1-btn-sec {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1.35rem;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ct-v1-btn-sec:hover {
+    background-color: var(--ink);
+    color: var(--sheet);
+}
+
+.ct-v1-meta {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    word-break: break-all;
+    margin: 0;
+}
+
 /* =====================================================================
    Explorador de Provas (prova.html)
    ===================================================================== */
@@ -642,7 +1241,7 @@ details.monograph-note[open] > summary .disc-sign::after {
     gap: 0.5rem;
     padding: 0.75rem 1.25rem 0.8rem;
     border-bottom: 1px solid var(--rule);
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Source Sans 3', system-ui, sans-serif;
 }
 
 .arg-tree-veredito {
@@ -769,7 +1368,7 @@ details.monograph-note[open] > summary .disc-sign::after {
 }
 
 .arg-ramo {
-    font: 600 13px 'Plus Jakarta Sans', system-ui, sans-serif;
+    font: 600 13px 'Source Sans 3', system-ui, sans-serif;
     fill: var(--ink);
 }
 
@@ -788,12 +1387,12 @@ details.monograph-note[open] > summary .disc-sign::after {
 }
 
 .arg-nota {
-    font: 400 11.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+    font: 400 11.5px 'Source Sans 3', system-ui, sans-serif;
     fill: var(--ink-muted);
 }
 
 .arg-texto {
-    font: 400 13px 'Plus Jakarta Sans', system-ui, sans-serif;
+    font: 400 13px 'Source Sans 3', system-ui, sans-serif;
     fill: var(--ink);
 }
 
@@ -859,7 +1458,7 @@ details.monograph-note[open] > summary .disc-sign::after {
     padding: 0.85rem 1.25rem 1rem;
     background-color: var(--paper);
     border-top: 2px solid var(--abbey);
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Source Sans 3', system-ui, sans-serif;
     color: var(--ink);
 }
 

@@ -49,6 +49,21 @@
         trackedSections.forEach((sec) => spy.observe(sec));
 
         /* -------------------------------------------------------------------
+           Prolog Pieces Tabs (Fato / Regra / Consulta)
+           ------------------------------------------------------------------- */
+        const pieceTabs = document.querySelectorAll('.prolog-piece-tab');
+        const piecePanels = document.querySelectorAll('.prolog-piece-panel');
+        pieceTabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.piece;
+                pieceTabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+                piecePanels.forEach((p) => {
+                    p.classList.toggle('hidden', p.dataset.piecePanel !== target);
+                });
+            });
+        });
+
+        /* -------------------------------------------------------------------
            Interactive Prolog Lab (Dark Studio Band)
            ------------------------------------------------------------------- */
         const labCases = {
@@ -186,7 +201,7 @@
             readingShelfEl.replaceChildren();
             list.forEach((item) => {
                 const entry = document.createElement('article');
-                entry.className = 'py-7 flex flex-col justify-between gap-3';
+                entry.className = 'py-7 border-b border-rule flex flex-col justify-between gap-3';
                 const catClass = item.categoria === 'Encíclicas'
                     ? 'badge-rubric'
                     : item.categoria === 'Clássicos'
@@ -209,13 +224,15 @@
             });
         }
 
-        readingFilterBtns.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                readingFilterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-                renderReadingShelf(btn.dataset.filter);
+        if (readingShelfEl) {
+            readingFilterBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    readingFilterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+                    renderReadingShelf(btn.dataset.filter);
+                });
             });
-        });
-        renderReadingShelf('Todas');
+            renderReadingShelf('Todas');
+        }
 
         /* -------------------------------------------------------------------
            Sala de Leitura — Tufte-style Monograph Sheet (Live Proof JSON)
@@ -372,13 +389,15 @@
             }
         }
 
-        roomBtns.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                roomBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-                loadReadingRoom(btn.dataset.proof);
+        if (readingRoomEl) {
+            roomBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    roomBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+                    loadReadingRoom(btn.dataset.proof);
+                });
             });
-        });
-        loadReadingRoom('trindade');
+            loadReadingRoom('trindade');
+        }
 
         /* -------------------------------------------------------------------
            Dogmas Index (Indexed Hairline List)
@@ -386,6 +405,7 @@
         let categoriasMap = {};
         let selectedCategory = 'Todas';
         let showAllDogmas = false;
+        const INITIAL_DOGMA_LIMIT = 5;
 
         const searchEl = document.getElementById('dogma-search');
         const catBarEl = document.getElementById('dogma-categories');
@@ -400,18 +420,35 @@
             );
         }
 
+        function categoryDotClass(cat) {
+            if (cat === 'Todas') return 'cat-dot-rubric';
+            if (cat === 'Sobre Deus' || cat === 'Sobre a Criação') return 'cat-dot-abbey';
+            if (cat === 'Sobre Jesus Cristo' || cat === 'Sobre o Ser Humano') return 'cat-dot-rubric';
+            if (cat === 'Dogmas Marianos' || cat === 'Sobre o Papa e a Igreja') return 'cat-dot-marian';
+            return 'cat-dot-gold';
+        }
+
         function renderCategoryPills() {
             catBarEl.replaceChildren();
             const cats = ['Todas', ...Object.keys(categoriasMap)];
             cats.forEach((cat) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'tab-underline text-xs sm:text-sm';
+                btn.className = 'dogma-cat-btn';
+                btn.dataset.cat = cat;
                 btn.setAttribute('aria-pressed', String(cat === selectedCategory));
                 const total = cat === 'Todas'
                     ? flattenDogmas().length
                     : (categoriasMap[cat]?.length || 0);
-                btn.textContent = `${cat} (${total})`;
+                const countLabel = String(total).padStart(2, '0');
+                const dotCls = categoryDotClass(cat);
+                btn.innerHTML = `
+                    <span class="dogma-cat-label">
+                        <span class="dogma-cat-dot ${dotCls}" aria-hidden="true"></span>
+                        <span class="truncate">${esc(cat)}</span>
+                    </span>
+                    <span class="dogma-cat-count">${countLabel}</span>
+                `;
                 btn.addEventListener('click', () => {
                     selectedCategory = cat;
                     showAllDogmas = false;
@@ -420,13 +457,6 @@
                 });
                 catBarEl.appendChild(btn);
             });
-        }
-
-        function categoryBadgeClass(cat) {
-            if (cat === 'Sobre Deus' || cat === 'Sobre a Criação') return 'badge-abbey';
-            if (cat === 'Sobre Jesus Cristo' || cat === 'Sobre o Ser Humano') return 'badge-rubric';
-            if (cat === 'Dogmas Marianos' || cat === 'Sobre o Papa e a Igreja') return 'badge-marian';
-            return 'badge-gold';
         }
 
         function renderDogmaGrid() {
@@ -438,8 +468,8 @@
                 return `${d.title} ${d.ref} ${d.def} ${d.category} ${d.id}`.toLocaleLowerCase().includes(term);
             });
 
-            const limitApplied = selectedCategory === 'Todas' && !term && !showAllDogmas && filtered.length > 10;
-            const visible = limitApplied ? filtered.slice(0, 10) : filtered;
+            const limitApplied = selectedCategory === 'Todas' && !term && !showAllDogmas && filtered.length > INITIAL_DOGMA_LIMIT;
+            const visible = limitApplied ? filtered.slice(0, INITIAL_DOGMA_LIMIT) : filtered;
 
             countEl.textContent = filtered.length === 0
                 ? 'Nenhum dogma encontrado para este filtro.'
@@ -448,28 +478,32 @@
             gridEl.replaceChildren();
             visible.forEach((item, idx) => {
                 const row = document.createElement('article');
-                row.className = 'py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start md:items-center hover:bg-sheet/80 transition-colors -mx-2 px-2';
+                row.className = 'py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-sheet/80 transition-colors -mx-2 px-2';
                 const num = String(idx + 1).padStart(2, '0');
-                const badgeCls = categoryBadgeClass(item.category);
+                const dotCls = categoryDotClass(item.category);
                 row.innerHTML = `
-                    <div class="md:col-span-2 flex md:flex-col items-start gap-2">
-                        <span class="font-mono text-xs text-rubric font-semibold">${num}</span>
-                        <span class="${badgeCls}">${esc(item.category)}</span>
+                    <div class="space-y-1.5 min-w-0 flex-1">
+                        <div class="flex items-baseline gap-2.5">
+                            <span class="font-mono text-xs text-rubric font-semibold shrink-0">${num}</span>
+                            <h3 class="font-display text-2xl font-semibold text-ink leading-snug">${esc(item.title)}</h3>
+                        </div>
+                        <p class="text-sm text-ink-muted line-clamp-2 leading-relaxed max-w-[64ch] pl-6">${esc(noStraggler(item.def))}</p>
+                        <div class="dogma-meta-line pl-6">
+                            <span class="dogma-meta-cat">
+                                <span class="dogma-cat-dot ${dotCls}" aria-hidden="true"></span>
+                                <span>${esc(item.category)}</span>
+                            </span>
+                            <span class="text-rule" aria-hidden="true">·</span>
+                            <span class="dogma-meta-ref">${esc(item.ref)}</span>
+                        </div>
                     </div>
-                    <div class="md:col-span-6 space-y-1">
-                        <h3 class="font-display text-2xl font-semibold text-ink leading-snug">${esc(item.title)}</h3>
-                        <p class="text-sm text-ink-muted line-clamp-2 leading-relaxed max-w-[60ch]">${esc(noStraggler(item.def))}</p>
-                    </div>
-                    <div class="md:col-span-2">
-                        <span class="inline-block font-mono text-xs bg-sheet border border-rule px-2 py-1 text-abbey font-medium">${esc(item.ref)}</span>
-                    </div>
-                    <div class="md:col-span-2 flex md:justify-end items-center gap-3">
-                        <button type="button" class="open-dossier-btn min-h-[44px] px-3 text-sm font-semibold text-abbey hover:text-rubric underline underline-offset-4">
+                    <div class="flex items-center gap-2.5 shrink-0 pl-6 sm:pl-0">
+                        <button type="button" class="open-dossier-btn dogma-btn-sec">
                             Ler dossiê
                         </button>
                         <a href="prova.html#${esc(item.id)}" target="_blank" rel="noopener noreferrer"
-                            class="inline-flex items-center min-h-[44px] px-2 text-sm font-semibold text-ink hover:text-rubric">
-                            Prova →
+                            class="dogma-btn-pri">
+                            <span>Prova</span><span aria-hidden="true">→</span>
                         </a>
                     </div>
                 `;
@@ -477,10 +511,10 @@
                 gridEl.appendChild(row);
             });
 
-            if (selectedCategory === 'Todas' && !term && filtered.length > 10) {
+            if (selectedCategory === 'Todas' && !term && filtered.length > INITIAL_DOGMA_LIMIT) {
                 toggleWrapEl.classList.remove('hidden');
                 showAllBtn.textContent = showAllDogmas
-                    ? 'Mostrar apenas os 10 primeiros'
+                    ? `Mostrar apenas os ${INITIAL_DOGMA_LIMIT} primeiros`
                     : `Mostrar todos os ${filtered.length} dogmas`;
             } else {
                 toggleWrapEl.classList.add('hidden');

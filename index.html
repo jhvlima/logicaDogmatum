@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 </head>
 
@@ -66,7 +66,7 @@
 
         <!-- Mobile Dropdown -->
         <div id="mobile-nav-panel" class="lg:hidden hidden border-t border-rule bg-paper-alt">
-            <nav aria-label="Navegação móvel" class="max-w-7xl mx-auto px-5 py-3 flex flex-col divide-y divide-rule text-sm font-medium">
+            <nav aria-label="Navegação móvel" class="max-w-7xl mx-auto px-5 py-3 flex flex-col gap-1 text-sm font-medium">
                 <a href="#inicio" class="mobile-nav-link min-h-[44px] flex items-center text-ink">Início</a>
                 <a href="#metodo" class="mobile-nav-link min-h-[44px] flex items-center text-ink">Método</a>
                 <a href="#estudos" class="mobile-nav-link min-h-[44px] flex items-center text-ink">Estudos &amp; Leitura</a>
@@ -94,21 +94,15 @@
                         class="banner-bg">
                     <div class="banner-veil" aria-hidden="true"></div>
                     <div class="banner-inner">
-                        <span class="banner-kicker">
-                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 20" fill="none" stroke="#f0bfb3" stroke-width="1.5" aria-hidden="true">
-                                <path d="M8 1.5v17M3 6.5h10"/>
-                            </svg>
-                            <span>Fides Quaerens Intellectum</span>
-                        </span>
                         <h1 class="banner-title">
-                            A Coerência Lógica da <em>Fé Católica</em>
+                            A Coerência Lógica da <span class="text-[#f0bfb3] font-medium">Fé Católica</span>
                         </h1>
                         <p class="banner-motto">
                             Um estudo aberto organizado em 44 enunciados dogmáticos: fontes do Magistério, objeções históricas e relações lógicas navegáveis em árvores e&nbsp;grafos.
                         </p>
                         <div class="flex flex-wrap items-center gap-4 pt-1">
                             <a href="prova.html" class="banner-cta-primary">
-                                <span>Explorar Provas e Grafos</span>
+                                <span>Explorar Provas e Grafo</span>
                                 <span aria-hidden="true">→</span>
                             </a>
                             <a href="#dogmas" class="banner-cta-secondary">
@@ -131,20 +125,18 @@
                 </figure>
 
                 <div class="epigraph-lower">
-                    <div class="space-y-3 border-t border-rule pt-5">
+                    <div class="space-y-2.5">
                         <span class="folio-label text-rubric">Apresentação</span>
-                        <p class="editorial-prose text-ink-muted max-w-[60ch]">
-                            O <strong class="key-abbey">Logica Dogmatum</strong> reúne o estudo de um
-                            <span class="key-highlight">catálogo editorial de 44 enunciados dogmáticos</span> e a programação lógica em SWI-Prolog. Sem pretender reduzir o
-                            mistério ao cálculo, o projeto explicita <span class="key-rubric">definições magisteriais, pressupostos, fontes
-                            aprovadas e objeções históricas</span> em uma edição clara, aberta e&nbsp;auditável.
+                        <p class="editorial-prose text-ink-muted max-w-[54ch]">
+                            Sem pretender reduzir o mistério ao cálculo, o <strong class="font-medium text-ink">Logica Dogmatum</strong>
+                            explicita definições magisteriais, pressupostos, fontes aprovadas e objeções históricas em SWI-Prolog — de forma aberta e&nbsp;auditável.
                         </p>
                     </div>
                     <dl class="epigraph-dl">
-                        <div class="bg-sheet border border-rule border-t-2 border-t-rubric p-4"><dt class="folio-label text-xs text-ink-muted">Dogmas</dt><dd class="font-display text-4xl font-semibold text-rubric mt-1">44</dd></div>
-                        <div class="bg-sheet border border-rule border-t-2 border-t-abbey p-4"><dt class="folio-label text-xs text-ink-muted">Referências</dt><dd class="font-display text-4xl font-semibold text-abbey mt-1">149</dd></div>
-                        <div class="bg-sheet border border-rule border-t-2 border-t-rubric p-4"><dt class="folio-label text-xs text-ink-muted">Camadas</dt><dd class="font-display text-4xl font-semibold text-rubric mt-1">04</dd></div>
-                        <div class="bg-sheet border border-rule border-t-2 border-t-abbey p-4"><dt class="folio-label text-xs text-ink-muted">Motor</dt><dd class="font-display text-3xl sm:text-4xl font-semibold text-abbey mt-1">Prolog</dd></div>
+                        <div class="bg-sheet border border-rule border-t-2 border-t-rubric p-4 flex flex-col justify-between"><dt class="folio-label text-xs text-ink-muted">Dogmas</dt><dd class="font-display text-4xl font-semibold text-rubric mt-1">44</dd></div>
+                        <div class="bg-sheet border border-rule border-t-2 border-t-abbey p-4 flex flex-col justify-between"><dt class="folio-label text-xs text-ink-muted">Referências</dt><dd class="font-display text-4xl font-semibold text-abbey mt-1">149</dd></div>
+                        <div class="bg-sheet border border-rule border-t-2 border-t-rubric p-4 flex flex-col justify-between"><dt class="folio-label text-xs text-ink-muted">Objeções respondidas</dt><dd class="font-display text-4xl font-semibold text-rubric mt-1">27</dd></div>
+                        <div class="bg-sheet border border-rule border-t-2 border-t-abbey p-4 flex flex-col justify-between"><dt class="folio-label text-xs text-ink-muted">Motor de inferência</dt><dd class="font-display text-3xl sm:text-4xl font-semibold text-abbey mt-1">Prolog</dd></div>
                     </dl>
                 </div>
             </div>
@@ -155,15 +147,28 @@
             <!-- Upper Light Editorial Spread -->
             <div class="sacred-band border-t border-rule py-16 sm:py-24">
                 <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-                    <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
-                        <span class="folio-label text-rubric">I · O Método</span>
-                        <h2 class="section-title text-ink">Fé, Razão &amp; Arquitetura Lógica</h2>
-                        <p class="editorial-prose text-ink-muted max-w-[42ch]">
-                            Em vez de reduzir um dogma a deduções privadas de versículos isolados, o modelo posiciona a
-                            <strong class="font-medium text-ink">definição magisterial e sua fonte aprovada</strong> no
-                            núcleo, cercadas por pressupostos e objeções históricas&nbsp;resolvidas.
-                        </p>
-                        <div class="callout-rubric p-5 space-y-2.5 max-w-[42ch]">
+                    <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+                        <div class="space-y-3">
+                            <span class="folio-label text-rubric">I · O Método</span>
+                            <h2 class="section-title text-ink">Fé, Razão &amp; Arquitetura Lógica</h2>
+                            <p class="editorial-prose text-ink-muted max-w-[44ch]">
+                                Um dogma é considerado <strong class="font-medium text-ink">resistente nos dados</strong> quando
+                                sua definição, documentada na base, liga-se a revelações base e pressupostos — incluindo a
+                                autoridade do Magistério — sem objeções registradas sem resposta. Tudo está mapeado em
+                                <strong class="font-medium text-ink">Prolog</strong> para que qualquer pessoa possa verificar e
+                                validar essas inferências no motor lógico: quem acolhe esses pressupostos encontra um caminho
+                                coerente e auditável para acolher também o&nbsp;dogma.
+                            </p>
+                        </div>
+
+                        <nav class="metodo-toc" aria-label="Etapas do método">
+                            <a href="#metodo-01" class="metodo-toc-link"><span class="metodo-toc-num">01</span><span>O que é um Dogma</span></a>
+                            <a href="#metodo-02" class="metodo-toc-link"><span class="metodo-toc-num">02</span><span>As 4 Camadas Epistêmicas</span></a>
+                            <a href="#metodo-03" class="metodo-toc-link"><span class="metodo-toc-num">03</span><span>O Motor &amp; os Vereditos</span></a>
+                            <a href="#metodo-04" class="metodo-toc-link"><span class="metodo-toc-num">04</span><span>Como o Prolog Raciocina</span></a>
+                        </nav>
+
+                        <div class="callout-rubric p-5 space-y-2.5 max-w-[44ch]">
                             <span class="folio-label text-xs text-rubric block">Princípio Patrístico</span>
                             <p class="font-reading italic text-sm text-ink leading-relaxed">
                                 «A razão não é chamada a exprimir um juízo sobre os conteúdos da fé; a sua tarefa é
@@ -173,14 +178,13 @@
                         </div>
                     </div>
 
-                    <div class="lg:col-span-7 divide-y divide-rule border-t border-b border-rule">
-                        <article class="py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
+                    <div class="lg:col-span-7 space-y-14">
+                        <article id="metodo-01" class="scroll-mt-28 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
                             <div class="sm:col-span-2 folio-label text-rubric pt-1">01</div>
                             <div class="sm:col-span-10 space-y-3">
                                 <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">O que é um Dogma</h3>
                                 <p class="editorial-prose text-ink-muted max-w-[60ch]">
-                                    Uma verdade divinamente revelada e proposta de modo definitivo pelo Magistério. No
-                                    formalismo lógico, comporta-se como axioma&nbsp;estável:
+                                    Verdade divinamente revelada e proposta de modo definitivo pelo&nbsp;Magistério:
                                 </p>
                                 <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2 text-sm">
                                     <div class="bg-sheet border border-rule border-t-2 border-t-rubric p-4">
@@ -199,98 +203,168 @@
                             </div>
                         </article>
 
-                        <article class="py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
+                        <article id="metodo-02" class="scroll-mt-28 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
                             <div class="sm:col-span-2 folio-label text-rubric pt-1">02</div>
-                            <div class="sm:col-span-10 space-y-3">
+                            <div class="sm:col-span-10 space-y-4">
                                 <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">As 4 Camadas Epistêmicas</h3>
-                                <ol class="space-y-3 text-sm text-ink-muted max-w-[60ch]">
-                                    <li class="flex gap-3"><span class="font-mono text-xs text-rubric font-semibold pt-0.5">1.</span><span><strong class="text-ink">Pressupostos de assentimento:</strong> condições naturais, históricas, revelacionais e eclesiais.</span></li>
-                                    <li class="flex gap-3"><span class="font-mono text-xs text-rubric font-semibold pt-0.5">2.</span><span><strong class="text-ink">Revelações base:</strong> verdades elementares que o dogma explicita.</span></li>
-                                    <li class="callout-abbey px-4 py-3 flex gap-3 items-start"><span class="font-mono text-xs text-abbey font-semibold pt-0.5">3.</span><span><strong class="key-abbey">Definição magisterial:</strong> <span class="badge-abbey ml-1.5 mr-1 align-middle">Núcleo</span> núcleo doutrinário vinculado a fonte aprovada.</span></li>
-                                    <li class="flex gap-3"><span class="font-mono text-xs text-rubric font-semibold pt-0.5">4.</span><span><strong class="text-ink">Sustentações &amp; Objeções:</strong> Escritura, concílios e resoluções históricas.</span></li>
-                                </ol>
+                                <p class="editorial-prose text-ink-muted max-w-[60ch]">
+                                    Cada dogma é modelado da base racional até as provas e objeções&nbsp;históricas:
+                                </p>
+                                <div class="cl-v1-wrap">
+                                    <div class="cl-v1-step is-expanded">
+                                        <span class="cl-v1-node" aria-hidden="true"></span>
+                                        <div class="cl-v1-top">
+                                            <span class="cl-v1-head"><span class="cl-v1-num">01</span>Pressupostos de assentimento</span>
+                                            <p class="cl-v1-desc">O que torna o dogma inteligível antes da definição.</p>
+                                        </div>
+                                        <div class="cl-v1-subgrid">
+                                            <div class="cl-v1-subitem">
+                                                <span class="dogma-cat-dot cat-dot-abbey shrink-0 translate-y-[5px]" aria-hidden="true"></span>
+                                                <span><strong>Naturais:</strong> razão filosófica — Deus existe e pode comunicar-se.</span>
+                                            </div>
+                                            <div class="cl-v1-subitem">
+                                                <span class="dogma-cat-dot cat-dot-gold shrink-0 translate-y-[5px]" aria-hidden="true"></span>
+                                                <span><strong>Históricos:</strong> fatos mínimos — Jesus de Nazaré existiu na história.</span>
+                                            </div>
+                                            <div class="cl-v1-subitem">
+                                                <span class="dogma-cat-dot cat-dot-rubric shrink-0 translate-y-[5px]" aria-hidden="true"></span>
+                                                <span><strong>Revelacionais:</strong> Deus revelou verdades e a Escritura as transmite.</span>
+                                            </div>
+                                            <div class="cl-v1-subitem">
+                                                <span class="dogma-cat-dot cat-dot-marian shrink-0 translate-y-[5px]" aria-hidden="true"></span>
+                                                <span><strong>Eclesiais:</strong> a Igreja guarda a fé e o Magistério a propõe.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="cl-v1-step is-expanded">
+                                        <span class="cl-v1-node" aria-hidden="true"></span>
+                                        <div class="cl-v1-top">
+                                            <span class="cl-v1-head"><span class="cl-v1-num">02</span>Revelações base</span>
+                                            <p class="cl-v1-desc">Verdades elementares que o dogma explicita.</p>
+                                        </div>
+                                        <div class="cl-v1-kinds">
+                                            <div class="cl-v1-kind"><strong>Explícita</strong>Enunciada diretamente na Escritura ou Tradição.</div>
+                                            <div class="cl-v1-kind"><strong>Implícita</strong>Contida de modo implícito no depósito da fé.</div>
+                                            <div class="cl-v1-kind"><strong>Virtual</strong>Conectada necessariamente a verdades reveladas.</div>
+                                        </div>
+                                    </div>
+                                    <div class="cl-v1-step is-core">
+                                        <span class="cl-v1-node" aria-hidden="true"></span>
+                                        <span class="cl-v1-head"><span class="cl-v1-num">03 · NÚCLEO</span>Definição magisterial</span>
+                                        <p class="cl-v1-desc">Texto solene vinculado a fonte aprovada manualmente (Catecismo, concílios, DH).</p>
+                                    </div>
+                                    <div class="cl-v1-split">
+                                        <span class="cl-v1-node" aria-hidden="true"></span>
+                                        <div class="cl-v1-branch">
+                                            <span class="cl-v1-bhead">
+                                                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="#1e3a2f"/></svg>
+                                                04 · Sustentações &amp; conexões
+                                            </span>
+                                            <p class="cl-v1-desc">Escritura, concílios e ligações entre dogmas (<em>pressupõe</em>, <em>iluminado por</em>, <em>desenvolvido em</em>).</p>
+                                        </div>
+                                        <div class="cl-v1-branch">
+                                            <span class="cl-v1-bhead">
+                                                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true"><polygon points="8,2.5 13.5,8 8,13.5 2.5,8" fill="#a8432f"/></svg>
+                                                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="#fbf9f4" stroke="#1e3a2f" stroke-width="1.4"/><path d="M5.4 8.1l1.8 1.8 3.4-3.6" stroke="#1e3a2f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                                Objeções &amp; Resoluções
+                                            </span>
+                                            <p class="cl-v1-desc">Heresias históricas catalogadas e respondidas.</p>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </article>
 
-                        <article class="py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
+                        <article id="metodo-03" class="scroll-mt-28 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
                             <div class="sm:col-span-2 folio-label text-rubric pt-1">03</div>
-                            <div class="sm:col-span-10 space-y-3">
-                                <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Vereditos de Modelagem</h3>
+                            <div class="sm:col-span-10 space-y-4">
+                                <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">O Motor de Inferência &amp; Vereditos</h3>
                                 <p class="editorial-prose text-ink-muted max-w-[60ch]">
-                                    O motor Prolog avalia apenas o <strong class="font-medium text-ink">estado dos dados modelados</strong>
-                                    — <span class="key-highlight">nunca a verdade objetiva da fé católica</span>. Um veredito distingue
-                                    <em>inferência local</em>, <em>conferência documental</em> e <em>cobertura de objeções</em>: um item sem dados
-                                    recebe <code class="badge-gold mx-1 align-middle">nao_modelado</code>; uma definição aprovada ainda sem objeções
-                                    registradas recebe <code class="badge-gold mx-1 align-middle">definicao_magisterial_presente</code>; e
-                                    <code class="badge-abbey mx-1 align-middle">definicao_magisterial_resistente</code> indica apenas que a definição
-                                    e as objeções cadastradas atendem às regras atuais — sem demonstrar toda a doutrina nem garantir que todas as
-                                    objeções possíveis foram&nbsp;examinadas.
+                                    O motor percorre a base verificando se toda definição aponta para uma fonte revisada manualmente,
+                                    se as conexões entre dogmas são válidas e se alguma objeção ficou sem resposta. O veredito mede apenas o
+                                    <strong class="font-medium text-ink">estado atual dos dados</strong> —
+                                    <span class="key-highlight">nunca a verdade objetiva da&nbsp;fé</span>.
+                                </p>
+                                <ul class="space-y-3 max-w-[60ch]">
+                                    <li class="py-1.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                                        <div class="flex items-center gap-3 sm:w-48 shrink-0">
+                                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                                <circle cx="8" cy="8" r="5.5" fill="#fbf9f4" stroke="#45524c" stroke-width="1.3" stroke-dasharray="2.6 2.4" />
+                                            </svg>
+                                            <span class="badge-gold">Não modelado</span>
+                                        </div>
+                                        <span class="text-sm text-ink-muted leading-relaxed">Enunciado catalogado, ainda sem definição ou evidências na base.</span>
+                                    </li>
+                                    <li class="py-1.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                                        <div class="flex items-center gap-3 sm:w-48 shrink-0">
+                                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                                <circle cx="8" cy="8" r="5.75" fill="#fbf9f4" stroke="#1e3a2f" stroke-width="1.5" />
+                                                <path d="M5.2 8.1l1.9 1.9 3.7-3.9" stroke="#1e3a2f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                            </svg>
+                                            <span class="badge-gold">Definição presente</span>
+                                        </div>
+                                        <span class="text-sm text-ink-muted leading-relaxed">Definição e fonte aprovadas, ainda sem objeções cadastradas.</span>
+                                    </li>
+                                    <li class="py-1.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                                        <div class="flex items-center gap-3 sm:w-48 shrink-0">
+                                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                                <circle cx="8" cy="8" r="5.75" fill="#1e3a2f" />
+                                            </svg>
+                                            <span class="badge-abbey">Resistente nos dados</span>
+                                        </div>
+                                        <span class="text-sm text-ink-muted leading-relaxed">Definição aprovada e objeções registradas respondidas pelas regras atuais.</span>
+                                    </li>
+                                </ul>
+                                <p class="text-xs text-ink-muted leading-relaxed max-w-[60ch]">
+                                    Cada veredito mede apenas a cobertura atual da base — não pretende esgotar a doutrina nem todas as objeções possíveis.
                                 </p>
                             </div>
                         </article>
 
-                        <article class="py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
+                        <article id="metodo-04" class="scroll-mt-28 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
                             <div class="sm:col-span-2 folio-label text-rubric pt-1">04</div>
                             <div class="sm:col-span-10 space-y-4">
                                 <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Como o Prolog Raciocina</h3>
                                 <p class="editorial-prose text-ink-muted max-w-[60ch]">
-                                    Prolog é uma linguagem de programação lógica. Em vez de ditar instruções passo a passo,
-                                    <strong class="font-medium text-ink">descreve-se o que é verdade e pergunta-se o que decorre&nbsp;disso</strong>.
-                                    Toda a base do projeto é feita de três&nbsp;peças:
+                                    Em vez de ditar passos, o Prolog <strong class="font-medium text-ink">descreve o que foi afirmado e deduz o que decorre&nbsp;disso</strong>.
+                                    Toda a base usa três&nbsp;peças:
                                 </p>
 
-                                <dl class="space-y-6 pt-1 max-w-[60ch]">
-                                    <div class="space-y-2">
-                                        <dt class="text-sm text-ink-muted"><strong class="text-ink">Fato</strong> — uma afirmação cadastrada na&nbsp;base.</dt>
-                                        <dd class="space-y-2">
-<pre class="bg-sheet border border-rule px-3.5 py-2.5 font-mono text-xs text-ink leading-relaxed overflow-x-auto"><code>suporte(trindade, passagem(mateus, 28, 19)).</code></pre>
-                                            <p class="text-xs text-ink-muted leading-relaxed">Lê-se: a Trindade tem apoio em Mateus&nbsp;28,19. Não há cálculo; é só um dado.</p>
-                                        </dd>
+                                <div class="max-w-[60ch] space-y-4">
+                                    <div class="flex flex-wrap gap-6 border-b border-rule" role="tablist" aria-label="Peças do raciocínio em Prolog">
+                                        <button type="button" class="prolog-piece-tab tab-underline text-sm" data-piece="fato" aria-pressed="true">01 Fato</button>
+                                        <button type="button" class="prolog-piece-tab tab-underline text-sm" data-piece="regra" aria-pressed="false">02 Regra</button>
+                                        <button type="button" class="prolog-piece-tab tab-underline text-sm" data-piece="consulta" aria-pressed="false">03 Consulta</button>
                                     </div>
 
-                                    <div class="space-y-2">
-                                        <dt class="text-sm text-ink-muted"><strong class="text-ink">Regra</strong> — uma conclusão que depende de outras&nbsp;afirmações.</dt>
-                                        <dd class="space-y-2">
-<pre class="bg-sheet border border-rule px-3.5 py-2.5 font-mono text-xs text-ink leading-relaxed overflow-x-auto"><code>falha_encontrada(Dogma, Argumento, Ref) :-
+                                    <div class="prolog-piece-panel bg-sheet border border-rule p-4 sm:p-5 space-y-2.5" data-piece-panel="fato">
+                                        <pre class="bg-paper border border-rule px-3.5 py-2.5 font-mono text-xs text-ink leading-relaxed overflow-x-auto"><code>suporte(trindade, passagem(mateus, 28, 19)).</code></pre>
+                                        <p class="text-sm text-ink-muted leading-relaxed">Afirmação simples cadastrada na base: a Trindade tem apoio em Mateus&nbsp;28,19.</p>
+                                    </div>
+
+                                    <div class="prolog-piece-panel bg-sheet border border-rule p-4 sm:p-5 space-y-2.5 hidden" data-piece-panel="regra">
+                                        <pre class="bg-paper border border-rule px-3.5 py-2.5 font-mono text-xs text-ink leading-relaxed overflow-x-auto"><code>falha_encontrada(Dogma, Argumento, Ref) :-
     objecao(Dogma, Ref, Argumento),
     \+ resolucao(Argumento, _).</code></pre>
-                                            <p class="text-xs text-ink-muted leading-relaxed">
-                                                Lê-se: há uma falha <strong class="text-ink">se</strong> existe uma objeção ao dogma <strong class="text-ink">e</strong> não se encontra resposta para&nbsp;ela.
-                                            </p>
-                                            <ul class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-ink-muted">
-                                                <li><code class="font-mono text-ink">:-</code> lê-se «se»</li>
-                                                <li><code class="font-mono text-ink">,</code> lê-se «e»</li>
-                                                <li><code class="font-mono text-ink">\+</code> lê-se «não se prova»</li>
-                                                <li>inicial maiúscula indica uma variável</li>
-                                            </ul>
-                                        </dd>
+                                        <p class="text-sm text-ink-muted leading-relaxed">Há uma falha <strong class="text-ink">se</strong> existe uma objeção ao dogma <strong class="text-ink">e</strong> ainda não há resposta cadastrada para ela.</p>
+                                        <p class="text-xs text-ink-muted leading-relaxed pt-1">
+                                            <code class="font-mono text-ink">:-</code> «se» ·
+                                            <code class="font-mono text-ink">,</code> «e» ·
+                                            <code class="font-mono text-ink">\+</code> «não se prova» ·
+                                            <strong class="text-ink font-medium">Maiúscula</strong> variável
+                                        </p>
                                     </div>
 
-                                    <div class="space-y-2">
-                                        <dt class="text-sm text-ink-muted"><strong class="text-ink">Consulta</strong> — uma pergunta feita à&nbsp;base.</dt>
-                                        <dd class="space-y-2">
-<pre class="bg-sheet border border-rule px-3.5 py-2.5 font-mono text-xs text-ink leading-relaxed overflow-x-auto"><code>?- veredito_modelagem(trindade, V).
+                                    <div class="prolog-piece-panel bg-sheet border border-rule p-4 sm:p-5 space-y-2.5 hidden" data-piece-panel="consulta">
+                                        <pre class="bg-paper border border-rule px-3.5 py-2.5 font-mono text-xs text-ink leading-relaxed overflow-x-auto"><code>?- veredito_modelagem(trindade, V).
 V = definicao_magisterial_resistente.</code></pre>
-                                            <p class="text-xs text-ink-muted leading-relaxed">
-                                                O Prolog procura valores para as variáveis (aqui, <code class="font-mono text-ink">V</code>) que tornem a
-                                                pergunta verdadeira, combinando fatos e regras e tentando cada alternativa até achar uma que&nbsp;sirva.
-                                            </p>
-                                        </dd>
+                                        <p class="text-sm text-ink-muted leading-relaxed">O motor combina fatos e regras para encontrar o valor de <code class="font-mono text-ink">V</code> que responde à pergunta.</p>
                                     </div>
-                                </dl>
-
-                                <div class="callout-abbey px-4 py-3.5 space-y-1.5 max-w-[60ch]">
-                                    <span class="folio-label text-xs text-abbey block">O que o «não» quer dizer</span>
-                                    <p class="text-sm text-ink leading-relaxed">
-                                        Para o Prolog, o que não está na base não é falso: apenas <strong>não pôde ser provado</strong>.
-                                        Por isso um dogma ainda sem dados recebe <code class="badge-gold mx-1 align-middle">nao_modelado</code>,
-                                        e nunca uma&nbsp;negação.
-                                    </p>
                                 </div>
 
                                 <p class="text-sm text-ink-muted max-w-[60ch]">
-                                    Os exemplos abaixo deixam experimentar. Para ver cada passo do raciocínio sobre a base real, use o
-                                    <a href="terminalWeb.html" class="font-semibold text-abbey hover:text-rubric underline underline-offset-4">Terminal Web com o passo a passo ligado</a>.
+                                    Experimente abaixo ou acompanhe cada passo da dedução no
+                                    <a href="terminalWeb.html" class="font-semibold text-abbey hover:text-rubric underline underline-offset-4">Terminal Web com o passo a passo ligado →</a>
                                 </p>
                             </div>
                         </article>
@@ -301,13 +375,13 @@ V = definicao_magisterial_resistente.</code></pre>
             <!-- Lower Dark Band — Interactive Prolog Laboratory -->
             <div class="bg-studio text-studio-ink py-16 sm:py-24">
                 <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
-                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#2a3d34] pb-6">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-2">
                         <div class="space-y-2 max-w-2xl">
                             <span class="folio-label text-studio-code">Laboratório Interativo · SWI-Prolog</span>
                             <h3 class="section-title text-studio-ink">Consultas em Tempo Real</h3>
                             <p class="text-sm text-studio-muted leading-relaxed">
                                 Alterne entre os três exemplos didáticos e execute uma consulta para observar como fatos
-                                e regras de Horn respondem a consultas sobre um recorte didático da&nbsp;base.
+                                e regras operam na&nbsp;prática.
                             </p>
                         </div>
 
@@ -321,19 +395,25 @@ V = definicao_magisterial_resistente.</code></pre>
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                         <!-- Source buffer -->
                         <div class="lg:col-span-7 space-y-3">
-                            <div class="flex items-center justify-between border-b border-[#2a3d34] pb-2 folio-label text-xs text-studio-muted">
+                            <div class="flex items-center justify-between pb-1 folio-label text-xs text-studio-muted">
                                 <span id="lab-filename">modelo_trindade.pl</span>
-                                <span>Fatos &amp; Regras de Horn</span>
+                                <span>Fatos &amp; Regras</span>
                             </div>
                             <pre id="prolog-code-display" class="prolog-buffer text-[13px] py-2 overflow-x-auto"></pre>
-                            <p id="lab-note" class="text-xs text-studio-muted leading-relaxed border-t border-[#2a3d34] pt-3"></p>
+                            <details class="monograph-note pt-2">
+                                <summary class="min-h-[44px] flex items-center justify-between gap-4 text-xs font-medium text-studio-muted hover:text-studio-ink transition-colors">
+                                    <span>Nota didática sobre este exemplo</span>
+                                    <span class="disc-sign font-mono text-sm text-[#e8c982] shrink-0" aria-hidden="true"></span>
+                                </summary>
+                                <p id="lab-note" class="text-xs text-studio-muted leading-relaxed pb-1"></p>
+                            </details>
                         </div>
 
                         <!-- Query list & output -->
                         <div class="lg:col-span-5 space-y-6">
                             <div>
-                                <div class="folio-label text-xs text-studio-muted border-b border-[#2a3d34] pb-2 mb-1">Consultas sugeridas</div>
-                                <div id="queries-container" class="divide-y divide-[#2a3d34]"></div>
+                                <div class="folio-label text-xs text-studio-muted pb-2">Consultas sugeridas</div>
+                                <div id="queries-container" class="space-y-1"></div>
                             </div>
 
                             <div class="bg-[#1a2a23] border border-[#2a3d34] border-t-2 border-t-[#c5a059] p-5 space-y-2 min-h-[124px]">
@@ -354,9 +434,11 @@ V = definicao_magisterial_resistente.</code></pre>
                 <div class="max-w-3xl space-y-4">
                     <span class="folio-label text-rubric">II · Estudos &amp; Leitura</span>
                     <h2 class="section-title text-ink">Como o Estudo é Feito na Prática</h2>
-                    <p class="editorial-prose text-ink-muted max-w-[62ch]">
-                        Nenhum dogma é promovido por automação. Cada ficha nasce da leitura direta das fontes, passa
-                        por verificação documental e revisão humana manual antes de se tornar código&nbsp;Prolog.
+                    <p class="editorial-prose text-ink-muted max-w-[66ch]">
+                        Este é um <strong class="font-medium text-ink">caderno aberto</strong> para mostrar o que significa crer em cada dogma e quais outras
+                        afirmações é preciso compreender para acolhê-lo. Seja para estudar e viver a fé com mais fervor ou para
+                        entender por dentro «a mente de um católico», o projeto mapeia as «sinapses» que ligam a doutrina — até os
+                        axiomas fundamentais que todo seguidor de Cristo&nbsp;partilha.
                     </p>
                 </div>
 
@@ -364,42 +446,40 @@ V = definicao_magisterial_resistente.</code></pre>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-rule divide-y sm:divide-y-0 lg:divide-x divide-rule">
                     <article class="py-7 lg:pr-7 space-y-2.5">
                         <div class="font-display text-4xl font-medium text-rubric">01</div>
-                        <h3 class="font-display text-xl font-semibold text-ink">Leitura nas fontes</h3>
+                        <h3 class="font-display text-xl font-semibold text-ink">Mapeamento nas fontes</h3>
                         <p class="text-sm text-ink-muted leading-relaxed">
-                            Estudo das passagens em Ott, Denzinger, Catecismo, encíclicas e obras clássicas do acervo do&nbsp;projeto.
+                            Identifica o enunciado central em Ott, Denzinger e no Catecismo e levanta seus
+                            pressupostos, raízes bíblicas e objeções&nbsp;históricas.
                         </p>
                     </article>
                     <article class="py-7 sm:pl-6 lg:px-7 space-y-2.5">
                         <div class="font-display text-4xl font-medium text-rubric">02</div>
-                        <h3 class="font-display text-xl font-semibold text-ink">Verificação documental</h3>
+                        <h3 class="font-display text-xl font-semibold text-ink">Conferência documental</h3>
                         <p class="text-sm text-ink-muted leading-relaxed">
-                            Apoio da Magisterium API para localizar referências, sempre conferidas diretamente nos
-                            textos e URLs oficiais do&nbsp;Vaticano.
+                            Rastreia cada citação nos cânones conciliares (DH), no Catecismo (CIC) e nos documentos
+                            oficiais do Vaticano — sempre conferida no texto&nbsp;original.
                         </p>
                     </article>
-                    <article class="callout-rubric p-6 lg:px-7 space-y-2.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="font-display text-4xl font-medium text-rubric">03</div>
-                            <span class="badge-rubric">Regra de ouro</span>
-                        </div>
+                    <article class="py-7 sm:pr-6 lg:px-7 space-y-2.5">
+                        <div class="font-display text-4xl font-medium text-rubric">03</div>
                         <h3 class="font-display text-xl font-semibold text-ink">Curadoria humana</h3>
                         <p class="text-sm text-ink-muted leading-relaxed">
-                            Apenas registros revisados pelo autor recebem o selo
-                            <code class="badge-abbey ml-1 mt-1">aprovado_manual</code>.
+                            Nenhum registro entra por automação: o autor revisa definições, fontes e respostas antes
+                            de aprová-las, separando o que já foi conferido do que segue em&nbsp;pesquisa.
                         </p>
                     </article>
                     <article class="py-7 sm:pl-6 lg:pl-7 space-y-2.5">
                         <div class="font-display text-4xl font-medium text-rubric">04</div>
-                        <h3 class="font-display text-xl font-semibold text-ink">Formalização &amp; Grafo</h3>
+                        <h3 class="font-display text-xl font-semibold text-ink">Ligações lógicas &amp; Grafo</h3>
                         <p class="text-sm text-ink-muted leading-relaxed">
-                            Modelagem nas bases Prolog, verificação automática de consistência e publicação no Dossiê
-                            e no Grafo&nbsp;Geral.
+                            Converte axiomas, dependências entre dogmas e refutações em regras Prolog testadas
+                            automaticamente, gerando a árvore causal e o grafo&nbsp;interativo.
                         </p>
                     </article>
                 </div>
 
                 <!-- Library & Sources -->
-                <div class="space-y-8">
+                <div>
                     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-rule pb-4">
                         <div>
                             <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Biblioteca &amp; Fontes</h3>
@@ -413,7 +493,7 @@ V = definicao_magisterial_resistente.</code></pre>
                         </div>
                     </div>
 
-                    <div id="reading-shelf" class="grid grid-cols-1 md:grid-cols-2 gap-x-12 divide-y divide-rule border-b border-rule"></div>
+                    <div id="reading-shelf" class="grid grid-cols-1 md:grid-cols-2 gap-x-12"></div>
                 </div>
 
                 <!-- Reading Room — Tufte-style Monograph Sheet -->
@@ -439,52 +519,73 @@ V = definicao_magisterial_resistente.</code></pre>
 
         <!-- 4. DOGMAS INDEX — III · ÍNDICE DOS 44 DOGMAS -->
         <section id="dogmas" class="scroll-mt-20 py-16 sm:py-24 sacred-band border-t border-rule">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
                 <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                     <div class="space-y-2 max-w-2xl">
                         <span class="folio-label text-rubric">III · Catálogo Doutrinário</span>
                         <h2 class="section-title text-ink">Índice dos 44 Dogmas</h2>
                         <p class="editorial-prose text-ink-muted">
-                            Este catálogo organiza 44 enunciados para fins de estudo (recorte editorial inspirado em manuais clássicos como
-                            Ott e Denzinger–Hünermann, e não uma lista fechada oficial do Magistério). Busque por título, passagem ou código
-                            DH/CIC, ou filtre pelas oito categorias&nbsp;dogmáticas.
+                            Busque por título, passagem ou código DH/CIC, ou navegue pelas oito categorias&nbsp;dogmáticas.
                         </p>
                     </div>
                     <div class="w-full lg:w-80">
                         <label for="dogma-search" class="sr-only">Buscar dogma</label>
                         <input id="dogma-search" type="search"
                             placeholder="Buscar dogma, CIC ou DH…"
-                            class="w-full min-h-[46px] px-4 bg-sheet border border-rule text-sm text-ink placeholder-ink-muted/70 focus:border-abbey">
+                            class="w-full min-h-[46px] px-4 bg-sheet border border-rule text-sm text-ink placeholder-ink-muted focus:border-abbey">
                     </div>
                 </div>
 
-                <!-- Category underline filters -->
-                <div id="dogma-categories" class="flex flex-wrap gap-x-6 gap-y-1 border-b border-rule pb-2" role="group" aria-label="Filtrar por categoria"></div>
+                <!-- Two-column Editorial Catalog: Vertical Category Rail + Compact Dogma List -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                    <aside class="lg:col-span-3 lg:sticky lg:top-24">
+                        <p class="folio-label text-xs text-ink-muted mb-2.5">Categorias</p>
+                        <div id="dogma-categories" class="dogma-cat-rail" role="group" aria-label="Filtrar por categoria"></div>
+                    </aside>
 
-                <!-- Count -->
-                <div id="dogma-count" class="folio-label text-xs text-ink-muted"></div>
+                    <div class="lg:col-span-9 space-y-5">
+                        <!-- Count -->
+                        <div id="dogma-count" class="folio-label text-xs text-ink-muted"></div>
 
-                <!-- Indexed Editorial List -->
-                <div id="dogma-grid" class="divide-y divide-rule border-t border-b border-rule"></div>
+                        <!-- Indexed Editorial List -->
+                        <div id="dogma-grid" class="divide-y divide-rule/45"></div>
 
-                <!-- Expand/Collapse Toggle -->
-                <div id="dogma-toggle-wrap" class="pt-4 hidden">
-                    <button id="dogma-show-all" type="button"
-                        class="min-h-[46px] px-7 border border-ink text-ink text-sm font-semibold hover:bg-ink hover:text-sheet transition-colors">
-                        Mostrar todos os 44 dogmas
-                    </button>
+                        <!-- Expand/Collapse Toggle -->
+                        <div id="dogma-toggle-wrap" class="pt-2 hidden">
+                            <button id="dogma-show-all" type="button"
+                                class="min-h-[46px] px-7 border border-ink text-ink text-sm font-semibold hover:bg-ink hover:text-sheet transition-colors">
+                                Mostrar todos os 44 dogmas
+                            </button>
+                        </div>
+
+                        <!-- Editorial scope note -->
+                        <details class="monograph-note max-w-2xl">
+                            <summary class="min-h-[44px] inline-flex items-center gap-2 text-xs font-medium text-ink-muted hover:text-ink transition-colors">
+                                <span>Nota sobre o recorte editorial dos 44 enunciados</span>
+                                <span class="disc-sign font-mono text-sm text-rubric shrink-0" aria-hidden="true"></span>
+                            </summary>
+                            <p class="text-xs text-ink-muted leading-relaxed pb-1">
+                                Este catálogo organiza 44 enunciados para fins de estudo — recorte editorial inspirado em manuais clássicos como Ludwig Ott e Denzinger–Hünermann, e não uma lista fechada oficial do&nbsp;Magistério.
+                            </p>
+                        </details>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- 5. ECOSYSTEM — IV · ECOSSISTEMA & PESQUISA -->
         <section id="ecossistema" class="scroll-mt-20 py-16 sm:py-24 border-t border-rule">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+                <div class="space-y-2 max-w-3xl">
+                    <span class="folio-label text-rubric">IV · Ecossistema &amp; Pesquisa</span>
+                    <h2 class="section-title text-ink">Ferramentas, Pesquisa &amp; Fontes</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
                 <!-- Primary highlight (5 cols) -->
                 <div class="lg:col-span-5 space-y-6">
                     <div class="focal-abbey p-7 sm:p-9 space-y-6">
-                        <span class="folio-label text-[#e8c982]">IV · Ecossistema &amp; Pesquisa</span>
-                        <h2 class="section-title text-[#f6f2e9]">Dossiê Epistêmico &amp; Grafo Geral</h2>
+                        <h3 class="section-title text-[#f6f2e9]">Dossiê Epistêmico &amp; Grafo Geral</h3>
                         <p class="editorial-prose text-[#e7e2d6]">
                             Explore as árvores de causalidade e o grafo doutrinário interativo com filtros
                             simultâneos para <strong class="font-medium text-[#f0d796]">dogmas, revelações base e pressupostos de assentimento</strong>.
@@ -503,7 +604,7 @@ V = definicao_magisterial_resistente.</code></pre>
                                 loading="lazy"
                                 class="w-full aspect-[16/10] object-cover block">
                         </div>
-                        <figcaption class="flex items-start justify-between gap-4 pt-1 border-t border-rule text-xs text-ink-muted">
+                        <figcaption class="flex items-start justify-between gap-4 pt-1 text-xs text-ink-muted">
                             <span class="font-reading italic text-[0.9rem] text-ink">Prancha II — A Catedral da Lógica Teológica.</span>
                             <span class="folio-label text-xs shrink-0 pt-0.5">Fig. 02</span>
                         </figcaption>
@@ -511,8 +612,8 @@ V = definicao_magisterial_resistente.</code></pre>
                 </div>
 
                 <!-- Hairline-ruled editorial list (7 cols) -->
-                <div class="lg:col-span-7 divide-y divide-rule border-t border-b border-rule">
-                    <article class="py-8 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div class="lg:col-span-7 space-y-12">
+                    <article class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                         <div class="space-y-2 max-w-[54ch]">
                             <span class="folio-label text-xs text-ink-muted">Console no Navegador</span>
                             <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Terminal Web Prolog</h3>
@@ -527,27 +628,30 @@ V = definicao_magisterial_resistente.</code></pre>
                         </a>
                     </article>
 
-                    <article class="py-8 space-y-2 max-w-[60ch]">
-                        <span class="badge-marian">Estado da Arte</span>
-                        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Pesquisa Acadêmica Correlata</h3>
-                        <p class="text-sm text-ink-muted leading-relaxed">
-                            O projeto dialoga com quatro frentes consolidadas: <span class="key-highlight">Teologia Analítica</span>
-                            (Pawl, Leftow, Stump), <span class="key-abbey">Metafísica Computacional</span> (Benzmüller
-                            / Gödel), o <span class="key-rubric">Círculo de Cracóvia</span> (Bocheński, Salamucha) e a
-                            <span class="key-abbey">Ontologia Formal</span> (UFO / OntoUML — NEMO/UFES).
-                        </p>
+                    <article class="pa-v1">
+                        <div class="pa-v1-head">
+                            <h3 class="pa-v1-title">Pesquisa Acadêmica Correlata</h3>
+                            <span class="badge-marian">Estado da Arte</span>
+                        </div>
+                        <p class="pa-v1-lead">O projeto dialoga com quatro frentes consolidadas:</p>
+                        <ul class="pa-v1-list">
+                            <li class="pa-v1-item"><span class="pa-v1-dot is-gold" aria-hidden="true"></span><span><strong>Teologia Analítica</strong> — Pawl, Leftow e Stump</span></li>
+                            <li class="pa-v1-item"><span class="pa-v1-dot" aria-hidden="true"></span><span><strong>Metafísica Computacional</strong> — Benzmüller / Gödel</span></li>
+                            <li class="pa-v1-item"><span class="pa-v1-dot is-rubric" aria-hidden="true"></span><span><strong>Círculo de Cracóvia</strong> — Bocheński e Salamucha</span></li>
+                            <li class="pa-v1-item"><span class="pa-v1-dot is-marian" aria-hidden="true"></span><span><strong>Ontologia Formal</strong> — UFO / OntoUML (NEMO/UFES)</span></li>
+                        </ul>
                     </article>
 
-                    <article class="py-8 space-y-3 max-w-[60ch]">
-                        <span class="badge-gold">Rigor Documental</span>
-                        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Fontes Primárias &amp; Magisterium API</h3>
+                    <article class="space-y-3 max-w-[60ch]">
+                        <div class="pa-v1-head">
+                            <h3 class="pa-v1-title">Fontes Primárias &amp; Concílios</h3>
+                            <span class="badge-gold">Rigor Documental</span>
+                        </div>
                         <p class="text-sm text-ink-muted leading-relaxed">
-                            As definições apoiam-se em <span class="key-abbey">Denzinger–Hünermann (DH)</span>,
-                            <span class="key-abbey">Catecismo da Igreja Católica (CIC)</span> e
-                            <span class="key-abbey">Ludwig Ott</span>. A API do Magisterium apoia a pesquisa sem
-                            substituir a revisão&nbsp;humana.
+                            Definições ancoradas em <strong class="font-medium text-ink">Denzinger–Hünermann (DH)</strong>,
+                            no <strong class="font-medium text-ink">Catecismo (CIC)</strong> e nos sete grandes concílios&nbsp;dogmáticos:
                         </p>
-                        <div class="pt-3 border-t border-rule flex flex-wrap gap-2">
+                        <div class="pt-1 flex flex-wrap gap-2">
                             <span class="folio-label text-[11px] bg-paper-alt border border-rule px-2.5 py-1 text-rubric">Niceia (325)</span>
                             <span class="folio-label text-[11px] bg-paper-alt border border-rule px-2.5 py-1 text-rubric">Éfeso (431)</span>
                             <span class="folio-label text-[11px] bg-paper-alt border border-rule px-2.5 py-1 text-rubric">Calcedônia (451)</span>
@@ -558,58 +662,48 @@ V = definicao_magisterial_resistente.</code></pre>
                         </div>
                     </article>
                 </div>
+                </div>
             </div>
         </section>
 
-        <!-- 6. CONTACT -->
-        <section id="contato" class="scroll-mt-20 py-16 sm:py-24 border-t border-rule">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-                <div class="lg:col-span-5 space-y-3">
-                    <span class="folio-label text-rubric">Diálogo &amp; Colaboração</span>
+        <!-- 6. CONTACT — V · DIÁLOGO & COLABORAÇÃO -->
+        <section id="contato" class="scroll-mt-20 ct-v1 bg-sheet border-t border-rule">
+            <div class="ct-v1-inner">
+                <div class="space-y-3">
+                    <span class="folio-label text-rubric">V · Diálogo &amp; Colaboração</span>
                     <h2 class="section-title text-ink">Entre em Contato</h2>
-                    <p class="editorial-prose text-ink-muted max-w-[44ch]">
-                        Sugestões teológicas, referências do Magistério, correções de tradução ou melhorias na
-                        modelagem em Prolog são sempre&nbsp;bem-vindas.
+                    <p class="editorial-prose text-ink-muted max-w-[40ch]">
+                        Sugestões teológicas, referências do Magistério, correções de tradução ou melhorias em Prolog são sempre&nbsp;bem-vindas.
                     </p>
                 </div>
 
-                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 border-t border-b border-rule divide-y sm:divide-y-0 sm:divide-x divide-rule">
-                    <div class="py-7 sm:pr-8 space-y-4">
-                        <h3 class="font-display text-2xl font-semibold text-ink flex items-center gap-2.5">
-                            <svg class="w-5 h-5 text-rubric shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="3" y="5" width="18" height="14"/>
-                                <path d="M3 7l9 6 9-6"/>
-                            </svg>
-                            <span>E-mail</span>
-                        </h3>
-                        <p class="text-sm text-ink-muted leading-relaxed">
-                            Para dialogar sobre fontes oficiais, estudo dos dogmas ou colaboração&nbsp;editorial.
-                        </p>
-                        <a href="mailto:joao30henrique@gmail.com?subject=Logica%20Dogmatum%20-%20Contato"
-                            class="inline-flex items-center gap-2 min-h-[44px] px-5 bg-abbey text-sheet text-sm font-semibold hover:bg-abbey-dark transition-colors">
-                            <span>Enviar e-mail</span><span aria-hidden="true">→</span>
-                        </a>
-                        <p class="font-mono text-xs text-ink-muted break-all">joao30henrique@gmail.com</p>
+                <div class="ct-v1-channels">
+                    <div class="ct-v1-col">
+                        <div class="ct-v1-top">
+                            <h3 class="font-display text-2xl font-semibold text-ink flex items-center gap-2.5">
+                                <svg class="w-5 h-5 text-rubric shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>
+                                <span>E-mail</span>
+                            </h3>
+                            <p class="text-sm text-ink-muted leading-relaxed">Para dialogar sobre fontes oficiais, estudo dos dogmas ou colaboração&nbsp;editorial.</p>
+                        </div>
+                        <div class="ct-v1-act">
+                            <a href="mailto:joao30henrique@gmail.com?subject=Logica%20Dogmatum%20-%20Contato" class="ct-v1-btn-pri"><span>Enviar e-mail</span><span aria-hidden="true">→</span></a>
+                            <p class="ct-v1-meta">joao30henrique@gmail.com</p>
+                        </div>
                     </div>
 
-                    <div class="py-7 sm:pl-8 space-y-4">
-                        <h3 class="font-display text-2xl font-semibold text-ink flex items-center gap-2.5">
-                            <svg class="w-5 h-5 text-abbey shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="6" cy="6" r="2.2"/>
-                                <circle cx="18" cy="6" r="2.2"/>
-                                <circle cx="6" cy="18" r="2.2"/>
-                                <path d="M6 8.2v7.6M18 8.2c0 4-6 3.5-12 7.6"/>
-                            </svg>
-                            <span>GitHub</span>
-                        </h3>
-                        <p class="text-sm text-ink-muted leading-relaxed">
-                            Explore o código-fonte em Prolog, abra issues ou contribua via Pull&nbsp;Requests.
-                        </p>
-                        <a href="https://github.com/jhvlima/logicaDogmatum" target="_blank" rel="noopener noreferrer"
-                            class="inline-flex items-center gap-2 min-h-[44px] px-5 border border-ink text-ink text-sm font-semibold hover:bg-ink hover:text-sheet transition-colors">
-                            <span>Ver repositório</span><span aria-hidden="true">↗</span>
-                        </a>
-                        <p class="font-mono text-xs text-ink-muted break-all">github.com/jhvlima/logicaDogmatum</p>
+                    <div class="ct-v1-col">
+                        <div class="ct-v1-top">
+                            <h3 class="font-display text-2xl font-semibold text-ink flex items-center gap-2.5">
+                                <svg class="w-5 h-5 text-abbey shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M6 8.2v7.6M18 8.2c0 4-6 3.5-12 7.6"/></svg>
+                                <span>GitHub</span>
+                            </h3>
+                            <p class="text-sm text-ink-muted leading-relaxed">Explore o código-fonte em Prolog, abra issues ou contribua via Pull&nbsp;Requests.</p>
+                        </div>
+                        <div class="ct-v1-act">
+                            <a href="https://github.com/jhvlima/logicaDogmatum" target="_blank" rel="noopener noreferrer" class="ct-v1-btn-sec"><span>Ver repositório</span><span aria-hidden="true">↗</span></a>
+                            <p class="ct-v1-meta">github.com/jhvlima/logicaDogmatum</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -665,7 +759,7 @@ V = definicao_magisterial_resistente.</code></pre>
                     <p id="modal-dogma-def" class="text-ink max-w-[64ch]"></p>
                 </div>
 
-                <div class="border-t border-b border-rule py-4 space-y-2">
+                <div class="py-2 space-y-2">
                     <h3 class="folio-label text-xs text-rubric">Fonte / Citação</h3>
                     <blockquote id="modal-dogma-quote" class="italic text-ink max-w-[62ch]"></blockquote>
                 </div>
