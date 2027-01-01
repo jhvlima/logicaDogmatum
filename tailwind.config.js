@@ -4,6 +4,7 @@ module.exports = {
     './index.html',
     './prova.html',
     './terminalWeb.html',
+    './motor.html',
     './src/js/**/*.js',
     './assets/conteudo.js',
   ],

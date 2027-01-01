@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="page-landing scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Manual do Motor Prolog — Logica Dogmatum</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Editorial Header -->
+    <header class="sticky top-0 z-30 bg-paper border-b border-rule">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 h-[70px] flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3 min-h-[44px] shrink-0">
+                <img src="assets/logo-header.png" alt="Brasão Logica Dogmatum" class="w-10 h-10 object-contain shrink-0">
+                <div class="leading-none">
+                    <span class="block font-display text-xl font-semibold text-ink">Logica Dogmatum</span>
+                    <span class="block folio-label text-xs text-rubric mt-0.5">Manual do Motor</span>
+                </div>
+            </a>
+
+            <nav aria-label="Navegação do manual" class="hidden md:flex items-center gap-6 text-sm font-medium text-ink-muted">
+                <a href="#esquema" class="hover:text-ink min-h-[44px] inline-flex items-center">Esquema</a>
+                <a href="#vereditos" class="hover:text-ink min-h-[44px] inline-flex items-center">Vereditos</a>
+                <a href="#predicados" class="hover:text-ink min-h-[44px] inline-flex items-center">Predicados</a>
+                <a href="#auditoria" class="hover:text-ink min-h-[44px] inline-flex items-center">Auditoria Local</a>
+            </nav>
+
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="prova.html"
+                    class="hidden sm:inline-flex items-center min-h-[44px] text-sm font-medium text-ink-muted hover:text-ink transition-colors">
+                    Provas &amp; Grafo
+                </a>
+                <a href="terminalWeb.html"
+                    class="inline-flex items-center gap-1.5 min-h-[44px] px-4 bg-abbey text-sheet text-xs font-semibold hover:bg-abbey-dark transition-colors">
+                    <span>Abrir Terminal</span><span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <!-- Intro -->
+        <section class="sacred-band border-b border-rule py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 space-y-5">
+                <h1 class="hero-title text-ink">Manual do <span class="text-rubric font-normal">Motor Prolog</span></h1>
+                <p class="editorial-prose text-ink-muted max-w-[66ch]">
+                    Toda a arquitetura lógica do <strong>Logica Dogmatum</strong> é aberta, documentada e auditável por qualquer pessoa. Esta referência detalha o esquema ontológico, a precedência exata dos vereditos em <code class="font-mono text-sm text-ink">motor/validador.pl</code> e as consultas prontas para execução no Terminal Web ou localmente em SWI-Prolog.
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <a href="https://github.com/jhvlima/logicaDogmatum/tree/main/motor" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center min-h-[44px] px-5 bg-sheet border border-rule text-sm font-semibold text-ink hover:border-abbey transition-colors">
+                        Pasta <code class="font-mono text-xs ml-1.5">/motor</code> no GitHub ↗
+                    </a>
+                    <a href="https://github.com/jhvlima/logicaDogmatum/tree/main/bases" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center min-h-[44px] px-5 bg-sheet border border-rule text-sm font-semibold text-ink hover:border-abbey transition-colors">
+                        Pasta <code class="font-mono text-xs ml-1.5">/bases</code> no GitHub ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- I · Esquema Ontológico -->
+        <section id="esquema" class="py-16 sm:py-24 scroll-mt-20">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 space-y-8">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="folio-label text-rubric">I · Esquema Ontológico</span>
+                    <h2 class="section-title text-ink">Como os Fatos se Conectam</h2>
+                    <p class="editorial-prose text-ink-muted">
+                        Cada dogma (<code class="font-mono text-sm text-ink">dogma/2</code>) articula predicados declarativos carregados por <code class="font-mono text-sm text-ink">main.pl</code> e <code class="font-mono text-sm text-ink">bases/load.pl</code>:
+                    </p>
+                </div>
+
+                <div class="motor-schema-flow">
+                    <div class="motor-schema-node">
+                        <span class="folio-label text-xs text-rubric">Base Racional &amp; Revelação</span>
+                        <div class="motor-schema-code">pressuposto_assentimento/4</div>
+                        <div class="motor-schema-code">pressuposto_essencial/2</div>
+                        <p class="text-xs text-ink-muted leading-relaxed">Níveis: <code class="font-mono">natural</code>, <code class="font-mono">historico</code>, <code class="font-mono">revelacional</code> e <code class="font-mono">eclesial</code>.</p>
+                        <div class="motor-schema-code">revelacao_base/3</div>
+                        <div class="motor-schema-code">dogma_explica_revelacao/4</div>
+                        <p class="text-xs text-ink-muted leading-relaxed">Tipos: <code class="font-mono">explicita</code>, <code class="font-mono">implicita</code> e <code class="font-mono">virtual</code>.</p>
+                    </div>
+
+                    <div class="motor-schema-node is-core">
+                        <span class="folio-label text-xs text-[#e8c982]">Núcleo Dogmático</span>
+                        <div class="motor-schema-code">dogma(Id, Nome).</div>
+                        <div class="motor-schema-code">definicao_dogmatica/5</div>
+                        <p class="text-xs text-[#e7e2d6] leading-relaxed">Vincula o enunciado solene a uma fonte revisada manualmente:</p>
+                        <div class="motor-schema-code">fonte_magisterial/6</div>
+                        <div class="motor-schema-code">status_revisao(Id, aprovado_manual)</div>
+                    </div>
+
+                    <div class="motor-schema-node">
+                        <span class="folio-label text-xs text-abbey">Sustentação, Debate &amp; Grafo</span>
+                        <div class="motor-schema-code">objecao(Dogma, Ref, Arg).</div>
+                        <div class="motor-schema-code">resolucao(Arg, Texto).</div>
+                        <p class="text-xs text-ink-muted leading-relaxed">Uma objeção sem <code class="font-mono">resolucao/2</code> gera <code class="font-mono">falha_encontrada/3</code>.</p>
+                        <div class="motor-schema-code">relacao_dogmatica/6</div>
+                        <p class="text-xs text-ink-muted leading-relaxed"><code class="font-mono">pressupoe_dogma</code> · <code class="font-mono">iluminado_por</code> · <code class="font-mono">desenvolvido_em</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- II · Precedência dos Vereditos -->
+        <section id="vereditos" class="sacred-band border-t border-rule py-16 sm:py-24 scroll-mt-20">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 space-y-6">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="folio-label text-rubric">II · Regras de Decisão</span>
+                    <h2 class="section-title text-ink">Ordem de Precedência em <code class="font-mono text-2xl sm:text-3xl text-abbey">validador.pl</code></h2>
+                    <p class="editorial-prose text-ink-muted">
+                        <code class="font-mono text-sm text-ink">veredito_calculado/2</code> avalia as cinco condições de cima para baixo e devolve sempre o primeiro caso aplicável:
+                    </p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="motor-verdict-table">
+                        <thead>
+                            <tr>
+                                <th>Ordem</th>
+                                <th>Veredito</th>
+                                <th>Condição Lógica</th>
+                                <th>Significado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-mono text-rubric font-semibold">01</td>
+                                <td class="font-mono text-xs text-rubric">conflito_nos_dados</td>
+                                <td class="text-xs text-ink-muted"><code class="font-mono">integridade_erro/1</code> ou <code class="font-mono">falha_encontrada/3</code></td>
+                                <td class="text-xs text-ink-muted">Inconsistência estrutural ou objeção sem resposta cadastrada.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-abbey font-semibold">02</td>
+                                <td class="font-mono text-xs text-abbey">definicao_magisterial_resistente</td>
+                                <td class="text-xs text-ink-muted"><code class="font-mono">definicao_magisterial_aprovada</code> e <code class="font-mono">tem_objecoes</code></td>
+                                <td class="text-xs text-ink-muted">Definição aprovada e todas as objeções registradas respondidas.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-abbey font-semibold">03</td>
+                                <td class="font-mono text-xs text-[#6e5013]">definicao_magisterial_presente</td>
+                                <td class="text-xs text-ink-muted"><code class="font-mono">definicao_magisterial_aprovada</code></td>
+                                <td class="text-xs text-ink-muted">Definição e fonte aprovadas, ainda sem objeções cadastradas.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-ink-muted font-semibold">04</td>
+                                <td class="font-mono text-xs text-ink">incompleto</td>
+                                <td class="text-xs text-ink-muted"><code class="font-mono">dados_parciais(Dogma)</code></td>
+                                <td class="text-xs text-ink-muted">Há suportes, pressupostos ou relações, mas falta definição aprovada.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-ink-muted font-semibold">05</td>
+                                <td class="font-mono text-xs text-ink-muted">nao_modelado</td>
+                                <td class="text-xs text-ink-muted">Regra de fallback</td>
+                                <td class="text-xs text-ink-muted">Enunciado catalogado, ainda sem modelagem na base Prolog.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- III · Dicionário de Predicados & Receitas -->
+        <section id="predicados" class="border-t border-rule py-16 sm:py-24 scroll-mt-20">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 space-y-6">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="folio-label text-rubric">III · Dicionário &amp; Receitas</span>
+                    <h2 class="section-title text-ink">Consultas de Auditoria</h2>
+                    <p class="editorial-prose text-ink-muted">
+                        Clique em qualquer receita para abrir o Terminal Web já preenchido e executar a verificação ao vivo:
+                    </p>
+                </div>
+
+                <div class="border-t border-rule">
+                    <div class="motor-recipe-row">
+                        <div class="space-y-1">
+                            <code class="font-mono text-sm font-semibold text-abbey">veredito_modelagem(D, V).</code>
+                            <p class="text-xs text-ink-muted">Calcula o veredito de todos os dogmas cadastrados.</p>
+                        </div>
+                        <span class="text-xs text-ink-muted font-mono">motor/validador.pl</span>
+                        <a href="terminalWeb.html?q=veredito_modelagem(D%2C%20V)." class="motor-recipe-link">Executar no Terminal ↗</a>
+                    </div>
+                    <div class="motor-recipe-row">
+                        <div class="space-y-1">
+                            <code class="font-mono text-sm font-semibold text-abbey">integridade_erro(E).</code>
+                            <p class="text-xs text-ink-muted">Auditoria global: retorna <code class="font-mono">false.</code> quando não há falhas nem vínculos quebrados.</p>
+                        </div>
+                        <span class="text-xs text-ink-muted font-mono">motor/validador.pl</span>
+                        <a href="terminalWeb.html?q=integridade_erro(E)." class="motor-recipe-link">Executar no Terminal ↗</a>
+                    </div>
+                    <div class="motor-recipe-row">
+                        <div class="space-y-1">
+                            <code class="font-mono text-sm font-semibold text-abbey">falha_encontrada(D, Arg, Ref).</code>
+                            <p class="text-xs text-ink-muted">Procura objeções registradas que ainda não possuem resolução correspondente.</p>
+                        </div>
+                        <span class="text-xs text-ink-muted font-mono">motor/validador.pl</span>
+                        <a href="terminalWeb.html?q=falha_encontrada(D%2C%20Arg%2C%20Ref)." class="motor-recipe-link">Executar no Terminal ↗</a>
+                    </div>
+                    <div class="motor-recipe-row">
+                        <div class="space-y-1">
+                            <code class="font-mono text-sm font-semibold text-abbey">pressuposto_assentimento(Id, Nivel, _, Prop).</code>
+                            <p class="text-xs text-ink-muted">Lista os pressupostos naturais, históricos, revelacionais e eclesiais.</p>
+                        </div>
+                        <span class="text-xs text-ink-muted font-mono">bases/revelacao/pressupostos.pl</span>
+                        <a href="terminalWeb.html?q=pressuposto_assentimento(Id%2C%20Nivel%2C%20_%2C%20Prop)." class="motor-recipe-link">Executar no Terminal ↗</a>
+                    </div>
+                    <div class="motor-recipe-row">
+                        <div class="space-y-1">
+                            <code class="font-mono text-sm font-semibold text-abbey">pressuposto_essencial(trindade, P).</code>
+                            <p class="text-xs text-ink-muted">Mostra os pressupostos ligados à inteligibilidade da Trindade.</p>
+                        </div>
+                        <span class="text-xs text-ink-muted font-mono">bases/revelacao/pressupostos.pl</span>
+                        <a href="terminalWeb.html?q=pressuposto_essencial(trindade%2C%20P)." class="motor-recipe-link">Executar no Terminal ↗</a>
+                    </div>
+                    <div class="motor-recipe-row">
+                        <div class="space-y-1">
+                            <code class="font-mono text-sm font-semibold text-abbey">revelacao_base(Id, Prop, Tipo).</code>
+                            <p class="text-xs text-ink-muted">Exibe verdades base classificadas como <code class="font-mono">explicita</code>, <code class="font-mono">implicita</code> ou <code class="font-mono">virtual</code>.</p>
+                        </div>
+                        <span class="text-xs text-ink-muted font-mono">bases/revelacao/revelacao.pl</span>
+                        <a href="terminalWeb.html?q=revelacao_base(Id%2C%20Prop%2C%20Tipo)." class="motor-recipe-link">Executar no Terminal ↗</a>
+                    </div>
+                    <div class="motor-recipe-row">
+                        <div class="space-y-1">
+                            <code class="font-mono text-sm font-semibold text-abbey">dogma_explica_revelacao(trindade, R, Via, Exp).</code>
+                            <p class="text-xs text-ink-muted">Mostra quais verdades base a definição trinitária explicita e por qual via.</p>
+                        </div>
+                        <span class="text-xs text-ink-muted font-mono">bases/revelacao/revelacao.pl</span>
+                        <a href="terminalWeb.html?q=dogma_explica_revelacao(trindade%2C%20R%2C%20Via%2C%20Exp)." class="motor-recipe-link">Executar no Terminal ↗</a>
+                    </div>
+                    <div class="motor-recipe-row">
+                        <div class="space-y-1">
+                            <code class="font-mono text-sm font-semibold text-abbey">relacao_dogmatica(A, B, Tipo, _, _, _).</code>
+                            <p class="text-xs text-ink-muted">Percorre as conexões tipadas entre dogmas no grafo.</p>
+                        </div>
+                        <span class="text-xs text-ink-muted font-mono">bases/sustentacao/</span>
+                        <a href="terminalWeb.html?q=relacao_dogmatica(A%2C%20B%2C%20Tipo%2C%20_%2C%20_%2C%20_)." class="motor-recipe-link">Executar no Terminal ↗</a>
+                    </div>
+                    <div class="motor-recipe-row">
+                        <div class="space-y-1">
+                            <code class="font-mono text-sm font-semibold text-abbey">objecao(trindade, Ref, Arg).</code>
+                            <p class="text-xs text-ink-muted">Lista as objeções e heresias históricas registradas para a Trindade.</p>
+                        </div>
+                        <span class="text-xs text-ink-muted font-mono">bases/debate/objecoes.pl</span>
+                        <a href="terminalWeb.html?q=objecao(trindade%2C%20Ref%2C%20Arg)." class="motor-recipe-link">Executar no Terminal ↗</a>
+                    </div>
+                    <div class="motor-recipe-row">
+                        <div class="space-y-1">
+                            <code class="font-mono text-sm font-semibold text-abbey">analisar_tracado(trindade).</code>
+                            <p class="text-xs text-ink-muted">Imprime o rastreio completo argumento por argumento.</p>
+                        </div>
+                        <span class="text-xs text-ink-muted font-mono">motor/validador.pl</span>
+                        <a href="terminalWeb.html?q=analisar_tracado(trindade)." class="motor-recipe-link">Executar no Terminal ↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IV · Auditoria Local & Teste de Estresse -->
+        <section id="auditoria" class="bg-sheet border-t border-rule py-16 sm:py-24 scroll-mt-20">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-6 space-y-4">
+                    <span class="folio-label text-rubric">IV · Reprodutibilidade</span>
+                    <h2 class="section-title text-ink">Validar Fora do Navegador</h2>
+                    <p class="editorial-prose text-ink-muted">
+                        Qualquer pessoa com SWI-Prolog e Node instalados pode reproduzir todas as inferências e testes localmente:
+                    </p>
+                    <pre class="motor-cmd-box"><code>git clone https://github.com/jhvlima/logicaDogmatum.git
+cd logicaDogmatum
+swipl main.pl
+# ou rodar todas as suítes automatizadas:
+npm test</code></pre>
+                </div>
+
+                <div class="lg:col-span-6 space-y-4">
+                    <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Teste de Estresse ao Vivo (Falseabilidade)</h3>
+                    <p class="text-sm text-ink-muted leading-relaxed">
+                        Como o SWI-Prolog roda isolado na aba do visitante, você pode inserir temporariamente uma relação inválida apontando para um dogma inexistente e confirmar que <code class="font-mono text-ink">integridade_erro/1</code> detecta a falha imediatamente — sem alterar o repositório:
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-1">
+                        <a href="terminalWeb.html?q=assertz(relacao_dogmatica(trindade%2C%20dogma_inexistente%2C%20pressupoe_dogma%2C%20'Teste'%2C%20'Teste'%2C%20'sim'))%2C%20integridade_erro(E)."
+                            class="motor-recipe-link">Testar erro simulado no Terminal ↗</a>
+                    </div>
+                    <p class="text-xs text-ink-muted leading-relaxed">
+                        Para desfazer na mesma sessão, basta executar <code class="font-mono text-ink">retract(relacao_dogmatica(trindade, dogma_inexistente, pressupoe_dogma, 'Teste', 'Teste', 'sim')).</code> ou recarregar a página.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="sacred-band border-t border-rule py-8">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-wrap items-center justify-between gap-4 text-xs text-ink-muted">
+            <span class="font-mono">Logica Dogmatum · Manual do Motor Prolog</span>
+            <nav aria-label="Links do rodapé" class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-abbey">
+                <a href="index.html" class="inline-flex items-center min-h-[44px] hover:text-rubric underline underline-offset-4">Página Inicial</a>
+                <a href="prova.html" class="inline-flex items-center min-h-[44px] hover:text-rubric underline underline-offset-4">Provas &amp; Grafo</a>
+                <a href="terminalWeb.html" class="inline-flex items-center min-h-[44px] hover:text-rubric underline underline-offset-4">Terminal Web</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+
+</html>

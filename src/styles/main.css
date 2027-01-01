@@ -1716,6 +1716,121 @@ details.monograph-note[open] > summary .disc-sign::after {
 }
 
 /* =====================================================================
+   Manual do Motor Prolog (motor.html)
+   ===================================================================== */
+.motor-schema-flow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .motor-schema-flow {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.motor-schema-node {
+    background-color: var(--sheet);
+    border: 1px solid var(--rule);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.motor-schema-node.is-core {
+    background-color: var(--abbey);
+    border-color: var(--abbey-dark);
+    border-top: 2px solid var(--gold);
+    color: #f6f2e9;
+}
+
+.motor-schema-code {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.78rem;
+    color: var(--abbey);
+    background-color: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 0.35rem 0.55rem;
+}
+
+.motor-schema-node.is-core .motor-schema-code {
+    background-color: var(--abbey-dark);
+    border-color: #355949;
+    color: #e8c982;
+}
+
+.motor-verdict-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--sheet);
+    border: 1px solid var(--rule);
+    font-size: 0.9rem;
+}
+
+.motor-verdict-table th,
+.motor-verdict-table td {
+    padding: 0.9rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+}
+
+.motor-verdict-table th {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    background-color: var(--paper-alt);
+}
+
+.motor-recipe-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem 1.5rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .motor-recipe-row {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+    }
+}
+
+.motor-recipe-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    background-color: var(--abbey);
+    color: var(--sheet);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.motor-recipe-link:hover {
+    background-color: var(--abbey-dark);
+}
+
+.motor-cmd-box {
+    background-color: var(--studio);
+    color: #9fe6c3;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    padding: 1.15rem 1.35rem;
+    overflow-x: auto;
+    border: 1px solid var(--studio-rule);
+}
+
+/* =====================================================================
    Scrollbars
    ===================================================================== */
 ::-webkit-scrollbar {

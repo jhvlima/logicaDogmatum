@@ -232,6 +232,11 @@
                 linha('Dica: digite "analisar(trindade)." ou escolha um dos atalhos à esquerda. Marque "Mostrar passo a passo" para ver como o Prolog chega à resposta.', 'text-[#e8c982] font-mono text-xs mt-1');
                 setupAutocomplete();
                 setupQueryControls();
+                const urlQuery = new URLSearchParams(window.location.search).get('q');
+                if (urlQuery && urlQuery.trim()) {
+                    setQuery(urlQuery.trim());
+                    runQueryFromInput();
+                }
             } catch (error) {
                 prolog = null;
                 handleError('Erro na Carga', `Erro ao carregar a base de conhecimento: ${error.message}.`);
